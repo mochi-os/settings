@@ -134,23 +134,37 @@ function availabilityReason(reason: string): string {
 
 // The check an input runs as the user types, and its answer.
 function useAvailability(name: string, domain: string) {
+  const { t } = useLingui()
   const check = useHandleAvailable()
   const debounced = useDebounce(name, 400)
   const [result, setResult] = useState<Availability | null>(null)
+  // Why the server could not say, for the name it was asked about.
+  const [failure, setFailure] = useState<{
+    name: string
+    reason: string
+  } | null>(null)
   const [checking, setChecking] = useState(false)
   useEffect(() => {
     if (!debounced) {
       setResult(null)
+      setFailure(null)
       return
     }
     let cancelled = false
     setChecking(true)
     check(debounced, domain)
       .then((answer) => {
-        if (!cancelled) setResult(answer)
+        if (cancelled) return
+        setResult(answer)
+        setFailure(null)
       })
-      .catch(() => {
-        if (!cancelled) setResult(null)
+      .catch((error) => {
+        if (cancelled) return
+        setResult(null)
+        setFailure({
+          name: debounced,
+          reason: getErrorMessage(error, t`Could not check the name`),
+        })
       })
       .finally(() => {
         if (!cancelled) setChecking(false)
@@ -162,14 +176,21 @@ function useAvailability(name: string, domain: string) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debounced, domain])
   const current = result && result.name === debounced ? result : null
-  return { result: current, checking: checking || debounced !== name }
+  const failed = failure && failure.name === debounced ? failure.reason : null
+  return {
+    result: current,
+    failure: failed,
+    checking: checking || debounced !== name,
+  }
 }
 
 function AvailabilityNote({
   result,
+  failure,
   checking,
 }: {
   result: Availability | null
+  failure: string | null
   checking: boolean
 }) {
   if (checking) {
@@ -178,6 +199,9 @@ function AvailabilityNote({
         <Trans>Checking…</Trans>
       </p>
     )
+  }
+  if (failure) {
+    return <p className='text-destructive text-sm'>{failure}</p>
   }
   if (!result) return null
   if (result.available) {
@@ -213,7 +237,7 @@ export function HandleChooser({
   const [domain, setDomain] = useState(domains[0] ?? '')
   const [confirming, setConfirming] = useState(false)
   const reserve = useHandleReserve()
-  const { result, checking } = useAvailability(name, domain)
+  const { result, failure, checking } = useAvailability(name, domain)
   const address = domain ? `${name}@${domain}` : name
 
   const handleReserve = async () => {
@@ -276,7 +300,11 @@ export function HandleChooser({
         </Button>
       </div>
       <div className='mt-2 min-h-5'>
-        <AvailabilityNote result={result} checking={checking && !!name} />
+        <AvailabilityNote
+          result={result}
+          failure={failure}
+          checking={checking && !!name}
+        />
       </div>
       <ConfirmDialog
         open={confirming}
@@ -307,7 +335,7 @@ function AddNameDialog({
   const { t } = useLingui()
   const [suffix, setSuffix] = useState('')
   const name = suffix ? `${parent.name}_${suffix}` : ''
-  const { result, checking } = useAvailability(name, parent.domain)
+  const { result, failure, checking } = useAvailability(name, parent.domain)
   const reserve = useHandleReserve()
 
   const handleAdd = async () => {
@@ -352,7 +380,11 @@ function AddNameDialog({
             />
           </div>
           <div className='min-h-5'>
-            <AvailabilityNote result={result} checking={checking && !!suffix} />
+            <AvailabilityNote
+              result={result}
+              failure={failure}
+              checking={checking && !!suffix}
+            />
           </div>
         </div>
         <ResponsiveDialogFooter>
@@ -828,9 +860,16 @@ export function HomeDialog({
   const update = useAccountHome()
   const save = async () => {
     try {
+      // A new feed names the home it replaces, so a retry whose first attempt
+      // made one keeps it instead of making another.
       await update.mutateAsync(
         choice === 'new'
-          ? { id: account.id, feed: '', create: 'true' }
+          ? {
+              id: account.id,
+              feed: '',
+              create: 'true',
+              previous: account.home ?? '',
+            }
           : { id: account.id, feed: choice === 'none' ? '' : choice }
       )
       toast.success(t`Home feed saved`)
@@ -1050,10 +1089,17 @@ function KeysDialog({
   const keys = useAccountKeys(account.id)
   const replace = useAccountKeysReplace()
   const recovery = useAccountKeysRecovery()
+  const stepUp = useStepUp()
   const [confirmReplace, setConfirmReplace] = useState(false)
   const [confirmRecovery, setConfirmRecovery] = useState(!!offer)
   const [secret, setSecret] = useState('')
   const list = Array.isArray(keys.data) ? keys.data : []
+  // The key is shown once: while it shows, only the Close button closes the
+  // dialog, as a click beside it, Escape or a swipe would lose it for good.
+  const close = (open: boolean) => {
+    if (!open && secret) return
+    onOpenChange(open)
+  }
 
   const handleReplace = async () => {
     try {
@@ -1063,14 +1109,17 @@ function KeysDialog({
       toast.error(getErrorMessage(error, t`Could not replace the keys`))
     }
   }
-  const handleRecovery = async () => {
-    try {
-      const made = await recovery.mutateAsync(account.id)
-      setSecret(made.private)
-    } catch (error) {
-      toast.error(getErrorMessage(error, t`Could not make the recovery key`))
-    }
-  }
+  // The key can move the account away, so it takes a step-up, whose proof
+  // the request spends.
+  const handleRecovery = () =>
+    stepUp.request(async (token) => {
+      try {
+        const made = await recovery.mutateAsync({ id: account.id, token })
+        setSecret(made.private)
+      } catch (error) {
+        toast.error(getErrorMessage(error, t`Could not make the recovery key`))
+      }
+    })
   const copySecret = async () => {
     try {
       await navigator.clipboard.writeText(secret)
@@ -1081,8 +1130,11 @@ function KeysDialog({
   }
 
   return (
-    <ResponsiveDialog open onOpenChange={onOpenChange}>
-      <ResponsiveDialogContent className='sm:max-w-[520px]'>
+    <ResponsiveDialog open onOpenChange={close}>
+      <ResponsiveDialogContent
+        className='sm:max-w-[520px]'
+        showCloseButton={!secret}
+      >
         <ResponsiveDialogHeader>
           <ResponsiveDialogTitle>
             <Trans context='cryptographic'>Keys</Trans>
@@ -1091,6 +1143,13 @@ function KeysDialog({
         <div className='grid gap-4 py-4'>
           {keys.isLoading ? (
             <ListSkeleton />
+          ) : keys.isError ? (
+            <GeneralError
+              error={keys.error}
+              minimal
+              mode='inline'
+              reset={() => void keys.refetch()}
+            />
           ) : (
             <Table>
               <TableHeader>
@@ -1109,7 +1168,7 @@ function KeysDialog({
               <TableBody>
                 {list.map((key) => (
                   <TableRow key={key.kind}>
-                    <TableCell>{key.kind}</TableCell>
+                    <TableCell>{keyKind(key.kind)}</TableCell>
                     <TableCell>{key.algorithm}</TableCell>
                     <TableCell className='text-muted-foreground'>
                       {formatTimestamp(key.created)}
@@ -1183,14 +1242,28 @@ function KeysDialog({
           desc={t`A recovery key lets you move the account or undo what a compromised server did. It replaces any earlier one and is shown once.`}
           confirmText={t`Make key`}
           icon={<KeyRound className='size-4' />}
-          handleConfirm={async () => {
+          handleConfirm={() => {
             setConfirmRecovery(false)
-            await handleRecovery()
+            handleRecovery()
           }}
         />
+        {stepUp.dialog}
       </ResponsiveDialogContent>
     </ResponsiveDialog>
   )
+}
+
+// A key's kind in the user's words, never the stored value.
+function keyKind(kind: string): string {
+  switch (kind) {
+    case 'signing':
+      return i18n._(msg`Signing key`)
+    case 'rotation':
+      return i18n._(msg`Rotation key`)
+    case 'recovery':
+      return i18n._(msg`Recovery key`)
+  }
+  return i18n._(msg({ message: 'Key', context: 'cryptographic' }))
 }
 
 // Signing in from another app (decision 7): the server to give it, the
@@ -1217,39 +1290,57 @@ export function PasswordDialog({
   const { t } = useLingui()
   const mint = useAccountPassword()
   const update = useAccountHome()
+  const stepUp = useStepUp()
   const [name, setName] = useState('')
   const [password, setPassword] = useState('')
+  // The home feed the server last answered for the account: one an attempt
+  // whose password then failed saved stands, so a retry does not ask again.
+  const [saved, setSaved] = useState(account.home ?? '')
   // A Bluesky app posts as the account, and its posts land in the account's
   // home feed (decision 42), which an app given a password is never asked
   // for: an account with none chooses one here, as the consent page has an
   // app signing in there choose.
-  const homeless =
-    account.type === 'bluesky' && !!account.hosted && !account.home
+  const homeless = account.type === 'bluesky' && !!account.hosted && !saved
   const choices = feeds
     .filter((f) => f.privacy === 'public')
     .sort((a, b) => naturalCompare(a.name, b.name))
   const [home, setHome] = useState(choices[0]?.id ?? 'new')
-
-  const handleMint = async () => {
-    if (homeless) {
-      try {
-        await update.mutateAsync(
-          home === 'new'
-            ? { id: account.id, feed: '', create: 'true' }
-            : { id: account.id, feed: home }
-        )
-      } catch (error) {
-        toast.error(getErrorMessage(error, t`Could not save the home feed`))
-        return
-      }
-    }
-    try {
-      const made = await mint.mutateAsync({ id: account.id, name: name.trim() })
-      setPassword(made.password)
-    } catch (error) {
-      toast.error(getErrorMessage(error, t`Could not make the password`))
-    }
+  // The password is shown once: while it shows, only the Close button closes
+  // the dialog, as a click beside it, Escape or a swipe would lose it for
+  // good.
+  const close = (open: boolean) => {
+    if (!open && password) return
+    onOpenChange(open)
   }
+
+  // The password signs in as the account and does not expire, so it takes a
+  // step-up, whose proof the mint spends.
+  const handleMint = () =>
+    stepUp.request(async (token) => {
+      if (homeless) {
+        try {
+          const answered = await update.mutateAsync(
+            home === 'new'
+              ? { id: account.id, feed: '', create: 'true', previous: saved }
+              : { id: account.id, feed: home }
+          )
+          setSaved(answered?.home || (home === 'new' ? '' : home))
+        } catch (error) {
+          toast.error(getErrorMessage(error, t`Could not save the home feed`))
+          return
+        }
+      }
+      try {
+        const made = await mint.mutateAsync({
+          id: account.id,
+          name: name.trim(),
+          token,
+        })
+        setPassword(made.password)
+      } catch (error) {
+        toast.error(getErrorMessage(error, t`Could not make the password`))
+      }
+    })
   const copy = async (value: string) => {
     try {
       await navigator.clipboard.writeText(value)
@@ -1260,8 +1351,11 @@ export function PasswordDialog({
   }
 
   return (
-    <ResponsiveDialog open onOpenChange={onOpenChange}>
-      <ResponsiveDialogContent className='sm:max-w-[480px]'>
+    <ResponsiveDialog open onOpenChange={close}>
+      <ResponsiveDialogContent
+        className='sm:max-w-[480px]'
+        showCloseButton={!password}
+      >
         <ResponsiveDialogHeader>
           <ResponsiveDialogTitle>
             <Trans>Sign in from another app</Trans>
@@ -1365,7 +1459,7 @@ export function PasswordDialog({
           {!password && (
             <Button
               disabled={!name.trim() || mint.isPending || update.isPending}
-              onClick={() => void handleMint()}
+              onClick={handleMint}
             >
               {mint.isPending || update.isPending ? (
                 <Loader2 className='size-4 animate-spin' />
@@ -1376,6 +1470,7 @@ export function PasswordDialog({
             </Button>
           )}
         </ResponsiveDialogFooter>
+        {stepUp.dialog}
       </ResponsiveDialogContent>
     </ResponsiveDialog>
   )

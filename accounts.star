@@ -46,15 +46,40 @@ def action_accounts_add(a):
                 break
     if not provider:
         return a.error.label(400, "errors.invalid_type")
+    # Only a form's account, or a browser's push subscription, is added here:
+    # a sign-in provider's is linked through its consent, and a network's is
+    # made or linked on the Networks page.
+    flow = provider.get("flow")
+    if flow != "form" and flow != "browser":
+        return a.error.label(400, "errors.invalid_type")
+
+    # The fields the provider declares, so a field it gains reaches core, and
+    # the label core reads for every kind. A browser push subscription comes
+    # from the browser rather than a form, so its provider declares none.
+    keys = ["label"]
+    for field in provider.get("fields") or []:
+        if field.get("name") not in keys:
+            keys.append(field.get("name"))
+    if flow == "browser":
+        keys.extend(["endpoint", "auth", "p256dh"])
 
     # Build fields dict from form inputs. Bound each field like the
     # notifications app's add path - core's own validation accepts up to 1MB.
+    # An optional field left at its placeholder means its default: the forms
+    # start an AI account's model at the placeholder, which names the default
+    # in the user's language, and core knows only the English word.
+    placeholders = {}
+    for field in provider.get("fields") or []:
+        if not field.get("required") and field.get("placeholder"):
+            placeholders[field.get("name")] = field.get("placeholder")
     fields = {}
-    for key in ["label", "address", "token", "api_key", "url", "endpoint", "auth", "p256dh", "secret", "topic", "server", "username", "password"]:
+    for key in keys:
         val = a.input(key)
         if val:
             if len(val) > 4096:
                 return a.error.label(400, "errors.value_too_long", maximum=4096)
+            if placeholders.get(key) == val:
+                continue
             fields[key] = val
 
     # Core refuses a missing required field with an abort (a 500 that mails the

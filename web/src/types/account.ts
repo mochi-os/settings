@@ -121,6 +121,9 @@ export interface OAuthIdentity {
   name: string
   created: number
   used: number
+  // For a network's sign-in, the address of the linked account it signs in
+  // with; absent from an older server.
+  account?: string
 }
 
 export interface OAuthIdentitiesResponse {

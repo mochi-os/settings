@@ -337,6 +337,7 @@ function PasskeysSection() {
     // Re-authenticate first (adding a login credential is a security
     // change), then run the registration ceremony with the proof token.
     setRegisterDialogOpen(false)
+    if (passkeyDisabled) return
     stepUp.request(async (token) => {
       setIsRegistering(true)
       try {
@@ -495,6 +496,10 @@ function PasskeysSection() {
 function AuthenticatorSection() {
   const { t } = useLingui()
   const { data, isLoading, error, refetch } = useTotpStatus()
+  const { data: methodsData } = useMethods()
+  // Turned off server-wide: the server refuses a new authenticator, so none
+  // is offered. One already set up can still be removed.
+  const totpDisabled = methodsData?.methods?.totp?.system === 'disabled'
   const setupTotp = useTotpSetup()
   const verifyTotp = useTotpVerify()
   const disableTotp = useTotpDisable()
@@ -505,6 +510,7 @@ function AuthenticatorSection() {
   const [isVerifying, setIsVerifying] = useState(false)
 
   const handleSetup = () => {
+    if (totpDisabled) return
     // Re-authenticate before enabling a new factor.
     stepUp.request(async (token) => {
       try {
@@ -564,6 +570,7 @@ function AuthenticatorSection() {
       size='sm'
       onClick={handleSetup}
       loading={setupTotp.isPending}
+      disabled={totpDisabled}
       icon={<Plus className='me-2 h-4 w-4' />}
     >
       <Trans>Set up</Trans>
@@ -573,6 +580,13 @@ function AuthenticatorSection() {
   return (
     <>
       <Section title={t`Authenticator app`} action={action}>
+        {totpDisabled && (
+          <p className='text-muted-foreground mb-2 px-4 text-sm leading-relaxed'>
+            <Trans>
+              The authenticator app is turned off by the server administrator.
+            </Trans>
+          </p>
+        )}
         {error ? (
           <GeneralError error={error} minimal mode='inline' reset={refetch} />
         ) : isLoading ? (
@@ -668,12 +682,16 @@ function AuthenticatorSection() {
 function RecoveryCodesSection() {
   const { t } = useLingui()
   const { data, isLoading, error, refetch } = useRecoveryStatus()
+  const { data: methodsData } = useMethods()
+  // Turned off server-wide: the server refuses new codes, so none are offered.
+  const recoveryDisabled = methodsData?.methods?.recovery?.system === 'disabled'
   const generateCodes = useRecoveryGenerate()
   const stepUp = useStepUp()
   const [showGenerateDialog, setShowGenerateDialog] = useState(false)
   const [showCodes, setShowCodes] = useState<string[] | null>(null)
 
   const handleGenerate = () => {
+    if (recoveryDisabled) return
     stepUp.request(async (token) => {
       try {
         const result = await generateCodes.run(token)
@@ -691,6 +709,7 @@ function RecoveryCodesSection() {
       variant='outline'
       size='sm'
       onClick={() => setShowGenerateDialog(true)}
+      disabled={recoveryDisabled}
     >
       {count > 0 ? (
         <RefreshCw className='me-2 h-4 w-4' />
@@ -704,6 +723,13 @@ function RecoveryCodesSection() {
   return (
     <>
       <Section title={t`Recovery codes`} action={action}>
+        {recoveryDisabled && (
+          <p className='text-muted-foreground mb-2 px-4 text-sm leading-relaxed'>
+            <Trans>
+              Recovery codes are turned off by the server administrator.
+            </Trans>
+          </p>
+        )}
         {error ? (
           <GeneralError error={error} minimal mode='inline' reset={refetch} />
         ) : isLoading ? (
@@ -820,6 +846,12 @@ function OauthIdentityRow({
   const { t } = useLingui()
   const { formatTimestamp } = useFormat()
   const [showDeleteDialog, setShowDeleteDialog] = useState(false)
+  // A network's sign-in names the linked account it signs in with, which
+  // stays linked when the sign-in goes.
+  const account = identity.account ?? ''
+  const unlinkMessage = account
+    ? t`You won't be able to sign in with ${account} anymore. The account stays linked. Make sure you still have another way to log in.`
+    : t`You won't be able to sign in with ${providerName(identity.provider)} anymore. Make sure you still have another way to log in.`
 
   return (
     <TableRow>
@@ -827,7 +859,7 @@ function OauthIdentityRow({
         <span className='font-medium'>{providerName(identity.provider)}</span>
       </TableCell>
       <TableCell className='text-muted-foreground text-sm'>
-        {identity.email || '—'}
+        {account || identity.email || '—'}
       </TableCell>
       <TableCell className='text-muted-foreground text-sm'>
         {formatTimestamp(identity.used, t`Never`)}
@@ -845,7 +877,7 @@ function OauthIdentityRow({
           open={showDeleteDialog}
           onOpenChange={setShowDeleteDialog}
           title={t`Unlink provider?`}
-          desc={t`You won't be able to sign in with ${providerName(identity.provider)} anymore. Make sure you still have another way to log in.`}
+          desc={unlinkMessage}
           confirmText={t`Unlink`}
           icon={<Trash2 className='size-4' />}
           destructive

@@ -463,13 +463,40 @@ export function useOauthUnlink() {
 // Data export
 // ============================================================================
 
+// How the user's export stands. A bundle the server built and nobody has
+// downloaded yet is "ready" with its file; a failure carries its reason.
+export interface ExportStatus {
+  state: 'building' | 'ready' | 'failed' | 'none'
+  file: string
+  error?: string
+}
+
+// How often the page asks again while a bundle is being built.
+export const EXPORT_POLL_MILLISECONDS = 3000
+
+export function exportStatusQuery() {
+  return queryOptions({
+    queryKey: ['account', 'export'],
+    queryFn: () =>
+      requestHelpers.get<ExportStatus>(endpoints.user.accountExportStatus),
+    refetchInterval: (query) =>
+      query.state.data?.state === 'building' ? EXPORT_POLL_MILLISECONDS : false,
+  })
+}
+
+export function useExportStatus() {
+  return useQuery(exportStatusQuery())
+}
+
 // Build the export bundle. Gated by step-up re-authentication: the caller
 // runs the StepUpDialog to earn a proof token (passed here) and supplies
 // the passphrase that encrypts the keys, so it runs as a secret mutation.
+// The server answers ready with the bundle's file when it was built within a
+// few seconds, else building.
 export function useExportData() {
   return useSecretMutation(
     ({ passphrase, token }: { passphrase: string; token: string }) =>
-      requestHelpers.post<{ filename: string }>(
+      requestHelpers.post<ExportStatus>(
         endpoints.user.accountExport,
         { passphrase, token },
         NO_GLOBAL_ERROR_TOAST_CONFIG

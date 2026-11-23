@@ -28,8 +28,10 @@ describe('useAccountKeysRecovery', () => {
     )
     const { result } = renderHook(() => useAccountKeysRecovery(), { wrapper })
     await act(async () => {
-      await result.current.mutateAsync('b1')
+      await result.current.mutateAsync({ id: 'b1', token: 'proof' })
     })
+    // The step-up's proof goes with the request.
+    expect(post.mock.calls[0][1]).toEqual({ id: 'b1', token: 'proof' })
     expect(client.getQueryState(['networks'])?.isInvalidated).toBe(true)
     expect(client.getQueryState(['networks', 'keys', 'b1'])?.isInvalidated).toBe(true)
   })

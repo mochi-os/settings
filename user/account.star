@@ -51,10 +51,29 @@ def action_user_account_code_verify(a):
         return
     a.json(result)
 
+# How long the export action waits for the build before answering that it is
+# still being built, so a small account's bundle comes back at once.
+_EXPORT_WAIT = 20
+
+def export_answer(status):
+    """The clients' form of an export status: state, the bundle's file once it
+    is ready (also as filename, which released Android clients read), and a
+    failure's reason in the user's language."""
+    state = status.get("state", "none")
+    answer = {"state": state, "file": status.get("file", "")}
+    if state == "ready":
+        answer["filename"] = answer["file"]
+    if state == "failed":
+        answer["error"] = mochi.app.label("errors.export_failed", reason=status.get("error", ""))
+    return answer
+
 def action_user_account_export(a):
-    """Build a backup bundle (data plus passphrase-encrypted private keys) and
-    return its filename. Step-up gated because it can extract identity keys;
-    export/download streams it so multi-GB files go straight to disk."""
+    """Build a backup bundle (data plus passphrase-encrypted private keys).
+    Step-up gated because it can extract identity keys. The build runs in the
+    background: the answer is ready with the bundle's file when it finished
+    within _EXPORT_WAIT seconds, else building, and schedule_export_finished
+    tells the user when it ends. export/download streams the bundle so
+    multi-GB files go straight to disk."""
     if not mochi.user.session.reauthenticate(a.input("token", "")):
         a.error.label(400, "errors.reauthentication_required")
         return
@@ -66,8 +85,44 @@ def action_user_account_export(a):
         a.error.label(400, "errors.passphrase_too_short", minimum=_PASSPHRASE_MINIMUM)
         return
 
-    path = mochi.user.export(passphrase)
-    a.json({"filename": path.split("/")[-1]})
+    # A core without background exports builds inside this action.
+    if not hasattr(mochi.user.export, "start"):
+        file = mochi.user.export(passphrase).split("/")[-1]
+        a.json({"state": "ready", "file": file, "filename": file})
+        return
+
+    status = mochi.user.export.start(passphrase, "schedule_export_finished", wait=_EXPORT_WAIT)
+    if status.get("state") == "failed":
+        a.error.label(500, "errors.export_failed", reason=status.get("error", ""))
+        return
+    a.json(export_answer(status))
+
+def action_user_account_export_status(a):
+    """How the user's export stands: building, ready (with the bundle's file),
+    failed (with the reason) or none."""
+    if not hasattr(mochi.user.export, "status"):
+        a.json({"state": "none", "file": ""})
+        return
+    a.json(export_answer(mochi.user.export.status()))
+
+def schedule_export_finished(e):
+    """Tell the user a background export has ended: ready links to the account
+    page, where the bundle is downloaded; failed says why."""
+    state = e.content("state", "")
+    if state == "ready":
+        title = mochi.app.label("notifications.export.ready.title")
+        body = mochi.app.label("notifications.export.ready.body")
+        key = e.content("file", "")
+    elif state == "failed":
+        title = mochi.app.label("notifications.export.failed.title")
+        body = e.content("error", "") or title
+        key = "failed:" + str(e.created)
+    else:
+        return
+    # Keyed by the bundle, or by when the failure was queued, so a retried send
+    # is the same notification.
+    mochi.service.call("notifications", "send", "export", "", title, body, "/settings/user/account",
+        mochi.app.label("notifications.topic.export"), event="export:" + key)
 
 def action_user_account_close(a):
     """Close the current user's account: step-up gated soft delete after a grace
@@ -250,13 +305,26 @@ def action_user_account_passkeys(a):
     """List user's passkeys"""
     a.json({"passkeys": mochi.user.passkey.list()})
 
+def method_disabled(a, method):
+    """Refuse, and answer True, when the server administrator has turned the
+    login method off. Core refuses the enrolment too, but in English as a
+    server error, and only once the step-up proof is spent."""
+    if mochi.user.methods.states().get(method, {}).get("system") == "disabled":
+        a.error.label(400, "errors.method_disabled")
+        return True
+    return False
+
 def action_user_account_passkey_register_begin(a):
     """Begin passkey registration"""
+    if method_disabled(a, "passkey"):
+        return
     result = mochi.user.passkey.register.begin()
     a.json(result)
 
 def action_user_account_passkey_register_finish(a):
     """Complete passkey registration. Step-up gated."""
+    if method_disabled(a, "passkey"):
+        return
     if not mochi.user.session.reauthenticate(a.input("token", "")):
         a.error.label(400, "errors.reauthentication_required")
         return
@@ -354,6 +422,8 @@ def action_user_account_totp(a):
 
 def action_user_account_totp_setup(a):
     """Setup TOTP - returns secret and QR URL. Step-up gated."""
+    if method_disabled(a, "totp"):
+        return
     if not mochi.user.session.reauthenticate(a.input("token", "")):
         a.error.label(400, "errors.reauthentication_required")
         return
@@ -394,6 +464,8 @@ def action_user_account_recovery(a):
 
 def action_user_account_recovery_generate(a):
     """Generate new recovery codes. Step-up gated."""
+    if method_disabled(a, "recovery"):
+        return
     if not mochi.user.session.reauthenticate(a.input("token", "")):
         a.error.label(400, "errors.reauthentication_required")
         return

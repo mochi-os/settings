@@ -93,11 +93,12 @@ export function useSystemAccountTakedown() {
 }
 
 // Releasing a handle changes the registry and, where the handle was the
-// owner's own, the Networks page too.
+// owner's own, the Networks page too. Step-up gated, as the owner's other
+// destructive actions are: token is the proof, spent by this one call.
 export function useSystemHandleRelease() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (data: { name: string; domain: string }) =>
+    mutationFn: (data: { name: string; domain: string; token: string }) =>
       requestHelpers.post(endpoints.system.handlesRelease, data, {
         mochi: { showGlobalErrorToast: false },
       }),

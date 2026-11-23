@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // This file is part of Mochi, licensed under the GNU AGPL v3 with the
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import { useLingui, Trans } from '@lingui/react/macro'
 import {
   Button,
@@ -18,7 +19,12 @@ import {
 } from '@mochi/web'
 import { Download, RefreshCw } from 'lucide-react'
 import { stepUpClient } from '@/lib/step-up-client'
-import { useExportData } from '@/hooks/use-account'
+import {
+  type ExportStatus,
+  exportStatusQuery,
+  useExportData,
+  useExportStatus,
+} from '@/hooks/use-account'
 import WORDS from './data-words'
 
 // ============================================================================
@@ -95,9 +101,12 @@ function startDownload(filename: string): void {
 function DownloadDialog({
   open,
   onOpenChange,
+  onStatus,
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
+  // Told how the export stands once the server has answered.
+  onStatus: (status: ExportStatus) => void
 }) {
   const { t } = useLingui()
   const exportData = useExportData()
@@ -112,16 +121,22 @@ function DownloadDialog({
 
   // The StepUpDialog hands back a proof token once the user has re-verified
   // their login factor(s); combine it with the passphrase to build the
-  // bundle and stream it down.
+  // bundle. A small one is ready at once and streams down; a larger one goes
+  // on being built after the dialog closes.
   const onVerified = async (token: string) => {
     try {
-      const { filename } = await exportData.run({
+      const status = await exportData.run({
         passphrase: passphrase.trim(),
         token,
       })
-      startDownload(filename)
       handleOpenChange(false)
-      toast.success(t`Your data is downloading`)
+      if (status.state === 'ready') {
+        startDownload(status.file)
+        onStatus({ state: 'none', file: '' })
+        toast.success(t`Your data is downloading`)
+      } else {
+        onStatus(status)
+      }
     } catch (err) {
       toast.error(getErrorMessage(err, t`Export failed`))
     }
@@ -189,24 +204,65 @@ function DownloadDialog({
 
 export function DataSection() {
   const { t } = useLingui()
+  const queryClient = useQueryClient()
   const [dialogOpen, setDialogOpen] = useState(false)
+  // The status query asks again every few seconds while the bundle is built,
+  // and a bundle built while the page was closed is offered when it opens.
+  const { data } = useExportStatus()
+  const state = data?.state
+  const setStatus = (status: ExportStatus) =>
+    queryClient.setQueryData(exportStatusQuery().queryKey, status)
+
+  // Said only for a build this page saw under way: a failure held from an
+  // earlier visit was already told by its notification.
+  const watching = useRef(false)
+  useEffect(() => {
+    if (state === 'building') {
+      watching.current = true
+      return
+    }
+    if (!watching.current) return
+    watching.current = false
+    if (state === 'ready') {
+      toast.success(t`Your data is ready to download`)
+    } else if (state === 'failed') {
+      toast.error(data?.error || t`Export failed`)
+    }
+  }, [state, data?.error, t])
+
+  const action =
+    state === 'building' ? (
+      <Button variant='outline' size='sm' loading>
+        <Trans>Preparing your data</Trans>
+      </Button>
+    ) : state === 'ready' && data?.file ? (
+      <Button
+        variant='outline'
+        size='sm'
+        onClick={() => {
+          // The download consumes the bundle.
+          startDownload(data.file)
+          setStatus({ state: 'none', file: '' })
+        }}
+      >
+        <Download className='me-2 h-4 w-4' />
+        <Trans>Download</Trans>
+      </Button>
+    ) : (
+      <Button variant='outline' size='sm' onClick={() => setDialogOpen(true)}>
+        <Download className='me-2 h-4 w-4' />
+        <Trans>Download</Trans>
+      </Button>
+    )
 
   return (
     <>
-      <Section
-        title={t`Your data`}
-        action={
-          <Button
-            variant='outline'
-            size='sm'
-            onClick={() => setDialogOpen(true)}
-          >
-            <Download className='me-2 h-4 w-4' />
-            <Trans>Download</Trans>
-          </Button>
-        }
+      <Section title={t`Your data`} action={action} />
+      <DownloadDialog
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+        onStatus={setStatus}
       />
-      <DownloadDialog open={dialogOpen} onOpenChange={setDialogOpen} />
     </>
   )
 }

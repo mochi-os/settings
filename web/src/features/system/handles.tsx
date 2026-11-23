@@ -53,6 +53,7 @@ import {
 } from 'lucide-react'
 import { HandleChooser } from '@/features/user/networks'
 import { networkLabel } from '@/lib/networks'
+import { useStepUp } from '@/lib/use-step-up'
 import {
   useSystemAccountTakedown,
   useSystemHandleRelease,
@@ -86,6 +87,7 @@ export function SystemHandles() {
     debouncedSearch
   )
   const release = useSystemHandleRelease()
+  const stepUp = useStepUp()
   const takedown = useSystemAccountTakedown()
   const [releasing, setReleasing] = useState<RegistryHandle | null>(null)
   const [takingDown, setTakingDown] = useState<RegistryAccount | null>(null)
@@ -111,14 +113,21 @@ export function SystemHandles() {
     }
   }
 
-  const handleRelease = async (handle: RegistryHandle) => {
-    try {
-      await release.mutateAsync({ name: handle.name, domain: handle.domain })
-      toast.success(t`Handle released`)
-    } catch (err) {
-      toast.error(getErrorMessage(err, t`Could not release the handle`))
-    }
-  }
+  // A release removes the holder's accounts on the handle with all they
+  // published, so it takes a step-up, whose proof the release spends.
+  const handleRelease = (handle: RegistryHandle) =>
+    stepUp.request(async (token) => {
+      try {
+        await release.mutateAsync({
+          name: handle.name,
+          domain: handle.domain,
+          token,
+        })
+        toast.success(t`Handle released`)
+      } catch (err) {
+        toast.error(getErrorMessage(err, t`Could not release the handle`))
+      }
+    })
 
   // The server answers the page in the table's order: by domain, a name
   // under a handle after its handle, then by name.
@@ -313,13 +322,14 @@ export function SystemHandles() {
           confirmText={t`Release`}
           icon={<Trash2 className='size-4' />}
           destructive
-          handleConfirm={async () => {
+          handleConfirm={() => {
             const handle = releasing
             setReleasing(null)
-            await handleRelease(handle)
+            handleRelease(handle)
           }}
         />
       )}
+      {stepUp.dialog}
     </>
   )
 }

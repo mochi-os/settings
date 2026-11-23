@@ -21,6 +21,7 @@ import { suggestHandle } from '@/lib/handles'
 import { networkSwitchId } from '@/lib/networks'
 import {
   AliasesDialog,
+  HandleChooser,
   HomeDialog,
   LabelersDialog,
   MoveDialog,
@@ -184,7 +185,11 @@ describe('Networks', () => {
     state.error.mockReset()
     state.navigate.mockReset()
     state.external.mockReset()
-    state.stepUp.mockClear()
+    // A step-up a test dismisses with a one-off is not carried into the next.
+    state.stepUp.mockReset()
+    state.stepUp.mockImplementation((run: (token: string) => void) =>
+      run('proof')
+    )
   })
 
   it('offers Keys only on the hosted accounts that have keys of their own', async () => {
@@ -474,7 +479,107 @@ describe('Networks', () => {
     const made = state.post.mock.calls.find(
       (call) => call[0] === '-/user/networks/account/keys/recovery'
     )
-    expect(made?.[1]).toEqual({ id: 'b1' })
+    // The key can move the account away, so it carries a step-up's proof.
+    expect(state.stepUp).toHaveBeenCalled()
+    expect(made?.[1]).toEqual({ id: 'b1', token: 'proof' })
+  })
+
+  // The keys dialog of a new Bluesky account, opened by its switch, with the
+  // server answering each call by its path.
+  async function keysOf(
+    answers: Record<string, (body: Record<string, string>) => unknown>
+  ) {
+    state.post.mockImplementation(
+      async (path: string, body: Record<string, string>) => {
+        if (path === '-/user/networks/account/create') {
+          return { id: 'b1', type: 'bluesky', identifier: 'alice.example.com' }
+        }
+        const answer = answers[path]
+        return answer ? answer(body) : {}
+      }
+    )
+    show()
+    await screen.findByText('Handle on example.com')
+    await act(async () => {
+      fireEvent.click(screen.getAllByRole('switch')[1])
+    })
+    await screen.findByText('Make a recovery key?')
+  }
+
+  it("names each key's kind in the user's words, never as stored", async () => {
+    await keysOf({
+      '-/user/networks/account/keys': () => [
+        { kind: 'signing', algorithm: 'p256', created: 1 },
+        { kind: 'rotation', algorithm: 'p256', created: 1 },
+        { kind: 'recovery', algorithm: 'p256', created: 1 },
+        { kind: 'future', algorithm: 'ed25519', created: 1 },
+      ],
+    })
+    expect(await screen.findByText('Signing key')).toBeTruthy()
+    expect(screen.getByText('Rotation key')).toBeTruthy()
+    expect(screen.getByText('Key')).toBeTruthy()
+    // "Recovery key" is also the button's name; the cell is the table's.
+    expect(
+      screen
+        .getAllByRole('cell', { hidden: true })
+        .map((cell) => cell.textContent)
+    ).toContain('Recovery key')
+    for (const raw of ['signing', 'rotation', 'recovery', 'future']) {
+      expect(screen.queryByText(raw)).toBeNull()
+    }
+  })
+
+  it('says why the keys could not be read, instead of an empty list', async () => {
+    await keysOf({
+      '-/user/networks/account/keys': () => {
+        throw new Error('No keys here')
+      },
+    })
+    expect(await screen.findByText(/No keys here/)).toBeTruthy()
+    expect(screen.queryByRole('table', { hidden: true })).toBeNull()
+  })
+
+  it('makes no recovery key without a step-up, and keeps one made on screen until Close', async () => {
+    await keysOf({
+      '-/user/networks/account/keys': () => [],
+      '-/user/networks/account/keys/recovery': () => ({
+        public: 'did:key:z',
+        private: 'deadbeef',
+      }),
+    })
+    const recoveries = () =>
+      state.post.mock.calls.filter(
+        (call) => call[0] === '-/user/networks/account/keys/recovery'
+      )
+    // A step-up dismissed sends nothing.
+    state.stepUp.mockImplementationOnce(() => {})
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Make key' }))
+    })
+    expect(recoveries()).toHaveLength(0)
+    await act(async () => {
+      fireEvent.click(
+        screen.getByRole('button', { name: 'Recovery key', hidden: true })
+      )
+    })
+    await act(async () => {
+      fireEvent.click(await screen.findByRole('button', { name: 'Make key' }))
+    })
+    expect(await screen.findByDisplayValue('deadbeef')).toBeTruthy()
+    expect(recoveries()).toHaveLength(1)
+    // THE POINT: shown once, so Escape does not close it; Close does.
+    await act(async () => {
+      fireEvent.keyDown(document.activeElement ?? document.body, {
+        key: 'Escape',
+      })
+    })
+    expect(screen.getByDisplayValue('deadbeef')).toBeTruthy()
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+    })
+    await waitFor(() =>
+      expect(screen.queryByDisplayValue('deadbeef')).toBeNull()
+    )
   })
 
   it('keeps a network switch busy, not unavailable, while its account is made', async () => {
@@ -575,6 +680,28 @@ describe('Networks', () => {
     await waitFor(() => expect(state.post).toHaveBeenCalled())
     expect(state.post.mock.calls[0][0]).toBe('-/user/networks/account/remove')
     expect(state.post.mock.calls[0][1]).toEqual({ id: 'f1' })
+  })
+
+  it('says why a name could not be checked, and does not offer it', async () => {
+    state.post.mockRejectedValue(new Error('Checks are paused'))
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <I18nProvider i18n={i18n}>
+          <HandleChooser
+            domains={['example.com']}
+            suggestion='alice'
+            onReserved={() => {}}
+          />
+        </I18nProvider>
+      </QueryClientProvider>
+    )
+    // THE POINT: a check that failed is told apart from one still coming.
+    expect(await screen.findByText('Checks are paused')).toBeTruthy()
+    expect(screen.queryByText('Checking…')).toBeNull()
+    expect(
+      (screen.getByRole('button', { name: 'Reserve' }) as HTMLButtonElement)
+        .disabled
+    ).toBe(true)
   })
 
   it('offers the chooser with the suggestion while a handle may be reserved', async () => {
@@ -895,10 +1022,11 @@ describe('Networks', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Make password' }))
     })
+    // The password does not expire, so it carries a step-up's proof.
     await waitFor(() =>
       expect(state.post).toHaveBeenCalledWith(
         '-/user/networks/account/password',
-        { id: 'f1', name: 'Laptop' },
+        { id: 'f1', name: 'Laptop', token: 'proof' },
         expect.anything()
       )
     )
@@ -906,6 +1034,104 @@ describe('Networks', () => {
       ((await screen.findByLabelText('Password')) as HTMLInputElement).value
     ).toBe('mochi-secret')
     expect(screen.queryByRole('button', { name: 'Make password' })).toBeNull()
+  })
+
+  it('makes no password without a step-up, and keeps one made on screen until Close', async () => {
+    state.post.mockResolvedValue({ password: 'mochi-secret' })
+    const onOpenChange = vi.fn()
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <I18nProvider i18n={i18n}>
+          <PasswordDialog
+            account={{ ...data.accounts[0], domain: 'example.com' }}
+            feeds={[]}
+            onOpenChange={onOpenChange}
+          />
+        </I18nProvider>
+      </QueryClientProvider>
+    )
+    await act(async () => {
+      fireEvent.change(screen.getByLabelText('Device'), {
+        target: { value: 'Laptop' },
+      })
+    })
+    // A step-up dismissed sends nothing.
+    state.stepUp.mockImplementationOnce(() => {})
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Make password' }))
+    })
+    expect(state.post).not.toHaveBeenCalled()
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Make password' }))
+    })
+    await screen.findByDisplayValue('mochi-secret')
+    // THE POINT: shown once, so Escape does not close it; Close does.
+    await act(async () => {
+      fireEvent.keyDown(document.activeElement ?? document.body, {
+        key: 'Escape',
+      })
+    })
+    expect(onOpenChange).not.toHaveBeenCalled()
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+    })
+    expect(onOpenChange).toHaveBeenCalledWith(false)
+  })
+
+  it('asks no second home feed of a password retried after a failed mint', async () => {
+    let refuse = true
+    state.post.mockImplementation(async (path: string) => {
+      if (path === '-/user/networks/account/home') {
+        return { ...data.accounts[0], id: 'b1', home: 'made' }
+      }
+      if (refuse) throw new Error('Not now')
+      return { password: 'mochi-secret' }
+    })
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <I18nProvider i18n={i18n}>
+          <PasswordDialog
+            account={{
+              ...data.accounts[0],
+              id: 'b1',
+              type: 'bluesky',
+              identifier: 'alice.example.com',
+              domain: 'example.com',
+            }}
+            feeds={[]}
+            onOpenChange={() => {}}
+          />
+        </I18nProvider>
+      </QueryClientProvider>
+    )
+    await act(async () => {
+      fireEvent.change(screen.getByLabelText('Device'), {
+        target: { value: 'Phone' },
+      })
+    })
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Make password' }))
+    })
+    await waitFor(() => expect(state.error).toHaveBeenCalledWith('Not now'))
+    // A new feed names the home it replaces, none, so the server keeps one
+    // an earlier attempt made rather than making another.
+    expect(state.post.mock.calls[0].slice(0, 2)).toEqual([
+      '-/user/networks/account/home',
+      { id: 'b1', feed: '', create: 'true', previous: '' },
+    ])
+    // THE POINT: the home feed the first attempt saved stands: the retry
+    // is not asked for one, and saves none.
+    expect(screen.queryByLabelText('Home feed')).toBeNull()
+    refuse = false
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Make password' }))
+    })
+    await screen.findByDisplayValue('mochi-secret')
+    expect(
+      state.post.mock.calls.filter(
+        (call) => call[0] === '-/user/networks/account/home'
+      )
+    ).toHaveLength(1)
   })
 
   it("asks for a hosted Bluesky account's home feed with its first password, and saves it first", async () => {
@@ -954,7 +1180,10 @@ describe('Networks', () => {
     // THE POINT: the home feed is saved, then the password made.
     expect(state.post.mock.calls.map((call) => [call[0], call[1]])).toEqual([
       ['-/user/networks/account/home', { id: 'b1', feed: 'feed2' }],
-      ['-/user/networks/account/password', { id: 'b1', name: 'Phone' }],
+      [
+        '-/user/networks/account/password',
+        { id: 'b1', name: 'Phone', token: 'proof' },
+      ],
     ])
     first.unmount()
 
@@ -1219,10 +1448,12 @@ describe('Networks', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Save' }))
     })
+    // A new feed names the home it replaces, so a retry keeps the one an
+    // earlier attempt made.
     await waitFor(() =>
       expect(state.post).toHaveBeenLastCalledWith(
         '-/user/networks/account/home',
-        { id: 'f1', feed: '', create: 'true' },
+        { id: 'f1', feed: '', create: 'true', previous: 'feed2' },
         expect.anything()
       )
     )

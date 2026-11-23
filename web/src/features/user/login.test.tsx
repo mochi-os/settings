@@ -12,6 +12,8 @@ const state = vi.hoisted(() => ({
   rename: vi.fn(),
   finish: vi.fn(),
   request: vi.fn(),
+  methods: {} as Record<string, unknown>,
+  identities: [] as unknown[],
 }))
 
 vi.mock('@mochi/web', async (original) => ({
@@ -29,9 +31,9 @@ const loaded = (data: unknown) => ({
 
 vi.mock('@/hooks/use-account', () => ({
   useAuthMethods: () => loaded({}),
-  useMethods: () => loaded({ methods: {} }),
+  useMethods: () => loaded({ methods: state.methods }),
   useOauthLink: () => idle,
-  useOauthIdentities: () => loaded({ identities: [] }),
+  useOauthIdentities: () => loaded({ identities: state.identities }),
   useOauthUnlink: () => idle,
   usePasskeyDelete: () => idle,
   usePasskeyRegisterBegin: () => ({
@@ -110,5 +112,86 @@ describe('Passkeys', () => {
     const run = state.request.mock.calls[0][0] as (token: string) => Promise<void>
     await act(async () => run('proof'))
     expect(state.finish.mock.lastCall?.[0].name).toBe('Work key')
+  })
+})
+
+describe('methods the server administrator turned off', () => {
+  const off = { state: 'disabled', system: 'disabled', available: false }
+
+  beforeEach(() => {
+    state.request.mockReset()
+    state.methods = {}
+    state.identities = []
+  })
+
+  it('offers no new passkey, authenticator or recovery codes', () => {
+    state.methods = { passkey: off, totp: off, recovery: off }
+    show()
+    for (const name of [/Add passkey/, /Set up/, /^Generate$/]) {
+      const button = screen.getByRole('button', { name })
+      expect(button).toBeDisabled()
+      fireEvent.click(button)
+    }
+    expect(state.request).not.toHaveBeenCalled()
+    for (const note of [
+      'Passkeys are turned off by the server administrator.',
+      'The authenticator app is turned off by the server administrator.',
+      'Recovery codes are turned off by the server administrator.',
+    ])
+      expect(screen.getByText(note)).toBeInTheDocument()
+  })
+
+  it('offers them while they are allowed', () => {
+    const on = { state: 'allowed', system: 'allowed', available: true }
+    state.methods = { passkey: on, totp: on, recovery: on }
+    show()
+    for (const name of [/Add passkey/, /Set up/, /^Generate$/])
+      expect(screen.getByRole('button', { name })).toBeEnabled()
+    expect(
+      screen.queryByText(/turned off by the server administrator/)
+    ).toBeNull()
+  })
+})
+
+describe('unlinking a sign-in', () => {
+  beforeEach(() => {
+    state.methods = {}
+  })
+
+  // The confirmation's text, once Unlink is pressed.
+  const confirmation = (provider: string, account?: string) => {
+    state.identities = [
+      { provider, email: 'net@example.com', used: 0, account },
+    ]
+    show()
+    fireEvent.click(screen.getByRole('button', { name: 'Unlink provider' }))
+    return screen.getByText(/You won't be able to sign in with/).textContent
+  }
+
+  it('names a network sign-in by its account and says the account stays', () => {
+    const text = confirmation('mastodon', '@alice@mastodon.example')
+    expect(text).toContain(
+      "You won't be able to sign in with @alice@mastodon.example anymore. The account stays linked."
+    )
+  })
+
+  it('shows a network sign-in as its account, not the stored email', () => {
+    state.identities = [
+      {
+        provider: 'bluesky',
+        email: 'net@example.com',
+        used: 0,
+        account: 'alice.bsky.social',
+      },
+    ]
+    show()
+    expect(screen.getByText('alice.bsky.social')).toBeInTheDocument()
+    expect(screen.queryByText('net@example.com')).toBeNull()
+  })
+
+  it('says only the sign-in goes for any other provider', () => {
+    const text = confirmation('github')
+    expect(text).toContain("You won't be able to sign in with GitHub")
+    expect(text).not.toContain('stays linked')
   })
 })

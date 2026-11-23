@@ -49,12 +49,16 @@ def action_system_handles_list(a):
     })
 
 def action_system_handles_release(a):
-    """Release any handle: its accounts and the names under it go with it."""
+    """Release any handle: its accounts and the names under it go with it.
+    Step-up gated, as the administrator's other destructive actions are."""
     if not require_admin(a):
         return
     name = a.input("name", "")
     if not name:
         a.error.label(400, "errors.handle_is_required")
+        return
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        a.error.label(400, "errors.reauthentication_required")
         return
     mochi.handle.release(name, domain=a.input("domain", ""))
     a.json({"released": True})

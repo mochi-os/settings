@@ -269,9 +269,17 @@ def action_networks_account_keys_replace(a):
     a.json({"replaced": mochi.account.key.replace(account["id"])})
 
 def action_networks_account_keys_recovery(a):
-    """Make a Bluesky account's recovery key, shown once"""
+    """Make a Bluesky account's recovery key, shown once. Step-up gated: the
+    key can move the account away from this server."""
     account = networks_account(a)
     if not account:
+        return
+    # Only a Bluesky account has one; refused before the proof is spent.
+    if account.get("type") != "bluesky":
+        a.error.label(400, "errors.invalid_type")
+        return
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        a.error.label(400, "errors.reauthentication_required")
         return
     a.json(mochi.account.key.recovery(account["id"]))
 
@@ -286,6 +294,13 @@ def action_networks_account_home(a):
         return a.error.label(400, "errors.account_not_hosted")
     feed = a.input("feed", "")
     if a.input("create", "") == "true":
+        # A new feed replaces previous, the home the client last saw ("" when
+        # it does not say). A home other than that, still one of the user's
+        # feeds, has been set since - most likely by an earlier attempt whose
+        # answer was lost - so it is kept rather than a second feed made.
+        home = account.get("home") or ""
+        if home and home != a.input("previous", "") and home in [f["id"] for f in networks_feeds()]:
+            return a.json(account)
         made = mochi.service.call("feeds", "create", account.get("label") or account.get("name") or account.get("identifier"), "public", account["id"])
         if not made:
             return a.error.label(500, "errors.feed_not_created")
@@ -297,7 +312,8 @@ def action_networks_account_home(a):
 
 def action_networks_account_password(a):
     """Mint a password for signing in to a hosted account from another app,
-    named for the device it is typed on. Shown once; kept hashed."""
+    named for the device it is typed on. Shown once; kept hashed. Step-up
+    gated: the password signs in as the account and does not expire."""
     account = networks_account(a)
     if not account:
         return
@@ -310,6 +326,9 @@ def action_networks_account_password(a):
         return
     if len(name) > 100:
         a.error.label(400, "errors.value_too_long", field="name", maximum=100)
+        return
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        a.error.label(400, "errors.reauthentication_required")
         return
     a.json({"password": mochi.account.password(account["id"], name)})
 

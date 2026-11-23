@@ -17,6 +17,11 @@ const state = vi.hoisted(() => ({
   calls: [] as [number, number, string][],
   release: vi.fn(),
   takedown: vi.fn(),
+  stepUp: vi.fn((run: (token: string) => void) => run('proof')),
+}))
+
+vi.mock('@/lib/use-step-up', () => ({
+  useStepUp: () => ({ request: state.stepUp, dialog: null }),
 }))
 
 vi.mock('@mochi/web', async (original) => ({
@@ -94,6 +99,46 @@ describe('System handles', () => {
     state.calls = []
     state.release.mockReset()
     state.takedown.mockReset()
+    // A step-up a test dismisses with a one-off is not carried into the next.
+    state.stepUp.mockReset()
+    state.stepUp.mockImplementation((run: (token: string) => void) =>
+      run('proof')
+    )
+  })
+
+  it("releases a handle once confirmed, only with a step-up's proof", async () => {
+    state.release.mockResolvedValue({ released: true })
+    show(page([registry('alice', '', 'Alice', 'alice@example.com')]))
+    const release = async () => {
+      await act(async () => {
+        fireEvent.pointerDown(
+          screen.getAllByRole('button', { name: 'Handle actions' })[0],
+          { button: 0, ctrlKey: false }
+        )
+      })
+      await act(async () => {
+        fireEvent.click(
+          await screen.findByRole('menuitem', { name: 'Release' })
+        )
+      })
+      await act(async () => {
+        fireEvent.click(await screen.findByRole('button', { name: 'Release' }))
+      })
+    }
+    // A step-up dismissed releases nothing.
+    state.stepUp.mockImplementationOnce(() => {})
+    await release()
+    expect(state.stepUp).toHaveBeenCalledTimes(1)
+    expect(state.release).not.toHaveBeenCalled()
+    // THE POINT: the release carries the step-up's proof.
+    await release()
+    await waitFor(() =>
+      expect(state.release).toHaveBeenCalledWith({
+        name: 'alice',
+        domain: 'example.com',
+        token: 'proof',
+      })
+    )
   })
 
   it("names a handle's networks, and takes a Bluesky account down or restores it", async () => {
