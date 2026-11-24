@@ -14,23 +14,24 @@ const NO_TOAST = { mochi: { showGlobalErrorToast: false } } as const
 
 type MethodStateMap = Record<string, { state: string }>
 
-async function fetchMethodStates(): Promise<MethodStateMap> {
-  return (
-    await requestHelpers.get<{ methods: MethodStateMap }>(
-      endpoints.user.accountMethods
-    )
-  ).methods
+type MethodStates = { methods: MethodStateMap; required?: string[] }
+
+async function fetchMethodStates(): Promise<MethodStates> {
+  return requestHelpers.get<MethodStates>(endpoints.user.accountMethods)
 }
 
-// The required step-up factors, mirroring the server's reauthentication_required:
-// the methods whose per-user state is "required", with OAuth re-verified as its
-// own oauth factor and recovery excluded. Empty when nothing is required.
-function requiredFactors(map: MethodStateMap): string[] {
-  const required = Object.entries(map)
+// The required step-up factors, with OAuth re-verified as its own oauth
+// factor. The server names them: a run of wrong authenticator codes adds the
+// emailed code, which no method's state shows. A server that does not name
+// them is read from the states: those "required", recovery excluded. Empty
+// when nothing is required.
+function requiredFactors({ methods, required }: MethodStates): string[] {
+  if (Array.isArray(required)) return Array.from(new Set(required))
+  const derived = Object.entries(methods)
     .filter(([, info]) => info.state === 'required')
     .map(([method]) => method)
     .filter((m) => m !== 'recovery')
-  return Array.from(new Set(required))
+  return Array.from(new Set(derived))
 }
 
 // base64url(bytes), no padding - matches Go's base64.RawURLEncoding so the
@@ -61,8 +62,9 @@ async function challengeFor(verifier: string): Promise<string> {
 // own re-authentication actions, which a lib/web component cannot name itself.
 export const stepUpClient: StepUpClient = {
   methods: async () => {
-    const map = await fetchMethodStates()
-    const required = requiredFactors(map)
+    const states = await fetchMethodStates()
+    const map = states.methods
+    const required = requiredFactors(states)
     // OAuth is surfaced separately via oauthProviders, never as a code field,
     // so drop it here. An oauth-only requirement leaves no code factor - the
     // dialog then shows just the provider button(s).
@@ -110,8 +112,9 @@ export const stepUpClient: StepUpClient = {
     // OAuth satisfies a step-up only when oauth is required, or nothing is
     // required and the user has not disabled it; a required email factor needs
     // a real code, so hide the provider buttons then.
-    const map = await fetchMethodStates()
-    const required = requiredFactors(map)
+    const states = await fetchMethodStates()
+    const map = states.methods
+    const required = requiredFactors(states)
     const acceptable =
       required.includes('oauth') ||
       (required.length === 0 &&

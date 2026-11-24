@@ -55,6 +55,10 @@ def action_user_account_code_verify(a):
 # still being built, so a small account's bundle comes back at once.
 _EXPORT_WAIT = 20
 
+# How long a built bundle can be downloaded, in seconds from when it was
+# built: a day, as long as core keeps one (export_lifetime).
+_EXPORT_LIFETIME = 24 * 3600
+
 def export_answer(status):
     """The clients' form of an export status: state, the bundle's file once it
     is ready (also as filename, which released Android clients read), and a
@@ -138,15 +142,13 @@ def action_user_account_close(a):
 def action_user_account_export_download(a):
     """Stream a built export bundle. Public so a top-window navigation (session
     cookie, no app token) can reach it; served only from the session user's
-    own files."""
+    own files. Serving leaves the bundle in place, so an interrupted download
+    resumes and a HEAD or a ranged request costs nothing; it lasts
+    _EXPORT_LIFETIME from when it was built, and one asked for after that is
+    deleted and answered as gone. Core removes any left at the user's next
+    export."""
     if a.user == None:
         a.error.label(401, "errors.authentication_required")
-        return
-    # Serving consumes the bundle and the session cookie is SameSite=Lax, so a
-    # cross-site navigation could destroy a user's export. Browsers without the
-    # header are allowed through: the risk is loss of a rebuildable bundle.
-    if a.header("Sec-Fetch-Site") == "cross-site":
-        a.error.label(404, "errors.not_found")
         return
     name = a.input("file", "")
     # Allowlist: export bundles are named mochi-export-<stamp>-<fingerprint>-<suffix>.zip,
@@ -162,6 +164,17 @@ def action_user_account_export_download(a):
     if not valid:
         a.error.label(400, "errors.invalid_file")
         return
+    path = "mochi-export/" + name
+    # A bundle is never written to after it is built, so its age is the time
+    # since it was built.
+    age = mochi.file.age(path)
+    if age == None:
+        a.error.label(404, "errors.not_found")
+        return
+    if age >= _EXPORT_LIFETIME:
+        mochi.file.delete(path)
+        a.error.label(410, "errors.not_found")
+        return
     # The browser supplies a friendly download name in the user's local
     # time (the on-disk name is UTC for stability). Fall back to the
     # on-disk name if it's missing or unsafe to place in a header.
@@ -172,11 +185,7 @@ def action_user_account_export_download(a):
         download = name
     a.header("Content-Type", "application/zip")
     a.header("Content-Disposition", 'attachment; filename="' + download + '"')
-    # a.write.file streams synchronously, so by the time it returns the
-    # bundle has been served; delete it so the (multi-GB) backup with
-    # encrypted keys doesn't linger in the user's files.
-    a.write.file("mochi-export/" + name)
-    mochi.file.delete("mochi-export/" + name)
+    a.write.file(path)
 
 def action_user_account_identity(a):
     """Get user identity information"""
@@ -267,8 +276,13 @@ def action_user_account_session_revoke(a):
 # ============================================================================
 
 def action_user_account_methods(a):
-    """Get the user's per-method login state (disabled/allowed/required)."""
-    a.json({"methods": mochi.user.methods.states()})
+    """Get the user's per-method login state (disabled/allowed/required), and
+    the factors a step-up must re-verify, which a run of wrong authenticator
+    codes can raise above what the states say."""
+    answer = {"methods": mochi.user.methods.states()}
+    if hasattr(mochi.user.methods, "required"):
+        answer["required"] = mochi.user.methods.required()
+    a.json(answer)
 
 def action_user_account_methods_set(a):
     """Set one login method's state (disabled/allowed/required). Step-up gated."""
@@ -510,23 +524,35 @@ def action_user_account_oauth_link(a):
     a.json(result)
 
 def action_user_account_oauth_verify_begin(a):
-    """Begin a popup OAuth step-up. challenge = base64url(sha256(verifier));
-    the client keeps the verifier and presents it to the finish action."""
+    """Begin an OAuth step-up. challenge = base64url(sha256(verifier));
+    the client keeps the verifier and presents it to the finish action. A
+    native app sends its scheme and gets the nonce its deep-link return will
+    carry; only a scheme it names is passed on, so a core that knows none
+    still serves the web popup."""
     provider = a.input("provider")
     challenge = a.input("challenge")
     if not provider or not challenge:
         a.error.label(400, "errors.missing_provider")
         return
+    scheme = a.input("scheme")
+    if scheme:
+        a.json(mochi.user.oauth.verify.begin(provider, challenge, scheme=scheme))
+        return
     a.json(mochi.user.oauth.verify.begin(provider, challenge))
 
 def action_user_account_oauth_verify_finish(a):
-    """Poll for the proof the OAuth popup produced: {token} or {remaining}
-    once the callback has stored it, {} while not yet available."""
+    """Poll for the proof the OAuth popup produced, or redeem the code a native
+    app's deep-link return carried: {token} or {remaining} once proved, {}
+    while not yet available or when the code is refused."""
     verifier = a.input("verifier")
     if not verifier:
         a.json({})
         return
-    result = mochi.user.oauth.verify.finish(verifier)
+    code = a.input("code")
+    if code:
+        result = mochi.user.oauth.verify.finish(verifier, code=code)
+    else:
+        result = mochi.user.oauth.verify.finish(verifier)
     if result == None:
         a.json({})
         return

@@ -53,6 +53,25 @@ describe('OAuth step-up verification', () => {
   })
 })
 
+describe('Step-up factors', () => {
+  // After a run of wrong authenticator codes the server adds the emailed code,
+  // which no method's state shows: the dialog asks for what the server names.
+  it('asks for the factors the server names over those the states imply', async () => {
+    state.get.mockResolvedValue({
+      methods: { email: { state: 'allowed' }, totp: { state: 'required' } },
+      required: ['email', 'totp'],
+    })
+    expect(await stepUpClient.methods()).toEqual(['email', 'totp'])
+  })
+
+  it('reads the states when the server names no factors', async () => {
+    state.get.mockResolvedValue({
+      methods: { email: { state: 'allowed' }, totp: { state: 'required' } },
+    })
+    expect(await stepUpClient.methods()).toEqual(['totp'])
+  })
+})
+
 describe('OAuth step-up providers', () => {
   it('offers only the providers the server can confirm an identity through', async () => {
     state.get.mockImplementation((url: string) =>
