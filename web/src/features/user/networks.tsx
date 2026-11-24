@@ -681,7 +681,7 @@ function LinkDialog({
             {provider?.link.flow === 'oauth' ? (
               <Trans>Continue</Trans>
             ) : (
-              <Trans>Link</Trans>
+              <Trans context='verb'>Link</Trans>
             )}
           </Button>
         </ResponsiveDialogFooter>
