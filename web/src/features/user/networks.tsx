@@ -5,7 +5,7 @@
 //
 // The Networks page: the user's handles, the hosted account each network makes
 // of a handle, and the accounts linked on other servers, all in one place.
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type {
   Block,
   Availability,
@@ -51,7 +51,9 @@ import {
   TableHeader,
   TableRow,
   getErrorMessage,
+  localPath,
   naturalCompare,
+  shellNavigateExternal,
   shellNavigateTop,
   toast,
   useDebounce,
@@ -81,7 +83,7 @@ import {
   Zap,
 } from 'lucide-react'
 import { suggestHandle } from '@/lib/handles'
-import { networkLabel } from '@/lib/networks'
+import { arrival, networkLabel, networkSwitchId } from '@/lib/networks'
 import { useStepUp } from '@/lib/use-step-up'
 import {
   useAccountAliases,
@@ -491,9 +493,10 @@ function HandleCard({
               key={key}
               label={row === handle ? network : t`${name} on ${network}`}
               address={row.addresses[type]}
-              status={account ? accountStatus(account, feeds) : null}
+              status={account ? accountStatus(account, feeds, networks) : null}
             >
               <Switch
+                id={networkSwitchId(row, type)}
                 checked={
                   moving &&
                   (moving.key === key ||
@@ -523,15 +526,25 @@ function HandleCard({
 // asks; a server's consent takes the browser away and brings it back.
 function LinkDialog({
   providers,
+  initial,
+  target,
   onOpenChange,
   onLinked,
 }: {
   providers: NetworkProvider[]
+  /** The network chosen when the dialog opens; the first offered if none. */
+  initial?: string
+  /** Where a server's consent returns the browser; this page if none. */
+  target?: string
   onOpenChange: (open: boolean) => void
   onLinked: () => void
 }) {
   const { t } = useLingui()
-  const [type, setType] = useState(providers[0]?.type ?? '')
+  const [type, setType] = useState(
+    providers.some((p) => p.type === initial)
+      ? (initial as string)
+      : (providers[0]?.type ?? '')
+  )
   const [fields, setFields] = useState<Record<string, string>>({})
   const link = useAccountLink()
   const stepUp = useStepUp()
@@ -552,9 +565,12 @@ function LinkDialog({
 
   const submit = async (token?: string) => {
     try {
-      const answer = await link.mutateAsync(
-        token ? { type, ...fields, token } : { type, ...fields }
-      )
+      const answer = await link.mutateAsync({
+        type,
+        ...fields,
+        ...(token ? { token } : {}),
+        ...(target ? { target } : {}),
+      })
       // An OAuth provider answers its consent's address; a form provider
       // answers the account, whose url is its profile.
       if (provider?.link.flow === 'oauth' && answer.url) {
@@ -1431,9 +1447,19 @@ function AccountFailure({ account }: { account: NetworkAccount }) {
 // a linked account is on.
 function accountStatus(
   account: NetworkAccount,
-  feeds: NetworkFeed[]
+  feeds: NetworkFeed[],
+  networks: string[]
 ): ReactNode {
   const chat = account.type === 'xmpp' || account.type === 'matrix'
+  // A hosted account stays listed, so it can be removed, after the server
+  // stops offering its network; nothing reaches it until it is offered again.
+  if (account.hosted && !networks.includes(account.type)) {
+    return (
+      <span className='text-destructive'>
+        <Trans>Turned off by the server administrator</Trans>
+      </span>
+    )
+  }
   const home = account.home
     ? feeds.find((f) => f.id === account.home)
     : undefined
@@ -1614,7 +1640,7 @@ function NetworkRow({
   return (
     <div
       data-slot='network-row'
-      className='flex min-h-9 items-center gap-4 py-2'
+      className='flex min-h-9 items-start gap-4 py-2'
     >
       <div className='flex min-w-0 flex-1 flex-col'>
         <span className='text-muted-foreground text-sm leading-snug font-medium'>
@@ -1629,7 +1655,9 @@ function NetworkRow({
           <span className='text-muted-foreground mt-1 text-xs'>{status}</span>
         )}
       </div>
-      <div className='flex shrink-0 items-center gap-2'>{children}</div>
+      {/* The label's first line high, so the switch and the menu sit level
+          with the label however many lines the address and status add. */}
+      <div className='flex h-5 shrink-0 items-center gap-2'>{children}</div>
     </div>
   )
 }
@@ -1641,6 +1669,7 @@ function AccountsCard({
   action,
   accounts,
   feeds,
+  networks,
   actions,
   busy,
 }: {
@@ -1648,6 +1677,7 @@ function AccountsCard({
   action?: ReactNode
   accounts: NetworkAccount[]
   feeds: NetworkFeed[]
+  networks: string[]
   actions: AccountActions
   busy: string | null
 }) {
@@ -1663,7 +1693,7 @@ function AccountsCard({
                 key={account.id}
                 label={name ? t`${name} on ${network}` : network}
                 address={account.identifier}
-                status={accountStatus(account, feeds)}
+                status={accountStatus(account, feeds, networks)}
               >
                 <AccountMenu
                   account={account}
@@ -1821,7 +1851,8 @@ export function Networks() {
   const test = useAccountTest()
   const shown = useAccountUpdate()
 
-  const [linking, setLinking] = useState(false)
+  // The link dialog, open on a network ('' for the first offered) or closed.
+  const [linking, setLinking] = useState<string | null>(null)
   const [adding, setAdding] = useState<Handle | null>(null)
   const [releasing, setReleasing] = useState<Handle | null>(null)
   const [renaming, setRenaming] = useState<NetworkAccount | null>(null)
@@ -1840,6 +1871,14 @@ export function Networks() {
     null
   )
   const [busy, setBusy] = useState<string | null>(null)
+  // Where an app sent the user from to set up a network, and which network.
+  const [from] = useState(() => {
+    const params = new URLSearchParams(window.location.search)
+    return {
+      back: localPath(params.get('back')),
+      network: params.get('network'),
+    }
+  })
 
   const networks = data?.networks ?? []
   const accounts = useMemo(
@@ -1999,6 +2038,39 @@ export function Networks() {
   const communities = accounts.filter((a) => a.hosted && !carded.has(a.id))
   const linkable = (data?.providers.length ?? 0) > 0
 
+  // Arrived from an app to set up a network: the page goes to that network's
+  // place once loaded, and its back button returns to the app.
+  const arrived = useRef(false)
+  useEffect(() => {
+    if (arrived.current || !data || !from.network) return
+    arrived.current = true
+    const params = new URLSearchParams(window.location.search)
+    params.delete('network')
+    const query = params.toString()
+    window.history.replaceState(
+      window.history.state,
+      '',
+      window.location.pathname +
+        (query ? `?${query}` : '') +
+        window.location.hash
+    )
+    const place = arrival(
+      from.network,
+      data.networks,
+      data.providers,
+      parents[0]
+    )
+    if (place?.kind === 'switch') {
+      const element = document.getElementById(place.id)
+      element?.scrollIntoView({ block: 'center' })
+      element?.focus()
+    } else if (place?.kind === 'handle') {
+      document.getElementById('handle-name')?.focus()
+    } else if (place?.kind === 'link') {
+      setLinking(place.type)
+    }
+  }, [data, from.network, parents])
+
   const handleTest = async (account: NetworkAccount) => {
     setBusy(account.id)
     try {
@@ -2020,6 +2092,14 @@ export function Networks() {
       <PageHeader
         title={t`Networks`}
         icon={<Share2 className='size-4 md:size-5' />}
+        back={
+          from.back
+            ? {
+                label: t`Back`,
+                onFallback: () => shellNavigateExternal(from.back as string),
+              }
+            : undefined
+        }
       />
       <Main>
         {error ? (
@@ -2065,6 +2145,7 @@ export function Networks() {
                 title={t`Linked accounts`}
                 accounts={linked}
                 feeds={data.feeds ?? []}
+                networks={networks}
                 actions={actions}
                 busy={busy}
                 action={
@@ -2072,7 +2153,7 @@ export function Networks() {
                     <Button
                       variant='outline'
                       size='sm'
-                      onClick={() => setLinking(true)}
+                      onClick={() => setLinking('')}
                     >
                       <Link2 className='me-2 h-4 w-4' />
                       <Trans>Link an account</Trans>
@@ -2086,6 +2167,7 @@ export function Networks() {
                 title={t`Communities`}
                 accounts={communities}
                 feeds={data.feeds ?? []}
+                networks={networks}
                 actions={actions}
                 busy={busy}
               />
@@ -2098,10 +2180,18 @@ export function Networks() {
         )}
       </Main>
 
-      {linking && data && (
+      {linking !== null && data && (
         <LinkDialog
           providers={data.providers}
-          onOpenChange={setLinking}
+          initial={linking}
+          target={
+            from.back
+              ? `/settings/user/networks?${new URLSearchParams({ back: from.back })}`
+              : undefined
+          }
+          onOpenChange={(open) => {
+            if (!open) setLinking(null)
+          }}
           onLinked={() => void refetch()}
         />
       )}
