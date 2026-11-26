@@ -340,14 +340,19 @@ def action_networks_account_password(a):
 
 def moderation_people(rows):
     """Blocks or mutes as the page lists them: a person's name and address
-    beside their id, from the lookup core caches, so the page never shows the
-    id alone. A domain block is left as it is."""
+    beside their id, from what core's lookup cache already holds, so the page
+    seldom shows the id alone and never waits on a person's server - most
+    likely a dead one, for someone blocked. A person the cache does not hold
+    is looked up in the background, for the next load. A core without the
+    cache read looks each person up as before. A domain block is left as it
+    is."""
+    known = mochi.account.known if hasattr(mochi.account, "known") else mochi.account.resolve
     out = []
     for row in rows:
         row = dict(row)
         actor = row.get("actor", "") or ""
         if actor:
-            found = mochi.account.resolve(actor) or {}
+            found = known(actor) or {}
             row["name"] = str(found.get("name", "") or "")[:200]
             row["address"] = str(found.get("address", "") or "")[:300]
         out.append(row)
