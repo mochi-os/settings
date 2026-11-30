@@ -353,6 +353,9 @@ def action_user_account_passkey_register_finish(a):
         return
 
     result = mochi.user.passkey.register.finish(ceremony, credential, name)
+    if result == None:
+        a.error.label(400, "errors.passkey_refused")
+        return
     a.json(result)
 
 def action_user_account_passkey_verify_begin(a):
