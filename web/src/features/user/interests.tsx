@@ -253,6 +253,10 @@ function InterestSearch() {
           setShowResults(true)
         },
         onError: (error) => {
+          if (wanted.current !== term) return
+          // The earlier query's results are not this one's.
+          setResults([])
+          setShowResults(false)
           toast.error(getErrorMessage(error, t`Search failed`))
         },
       })

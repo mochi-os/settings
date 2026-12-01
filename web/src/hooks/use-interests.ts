@@ -12,6 +12,8 @@ import { optimistic, requestHelpers } from '@mochi/web'
 import endpoints from '@/api/endpoints'
 import { fresh } from '@/lib/fresh'
 
+const NO_TOAST = { mochi: { showGlobalErrorToast: false } } as const
+
 interface Interest {
   qid: string
   label: string
@@ -89,12 +91,16 @@ export function useInterestRemove() {
   })
 }
 
+// The search box says when a search is refused, once and only for the query
+// it still holds, so the request does not toast as well.
 export function useInterestSearch() {
   return useMutation({
     mutationFn: (query: string) =>
-      requestHelpers.post<SearchResponse>(endpoints.user.interestsSearch, {
-        query,
-      }),
+      requestHelpers.post<SearchResponse>(
+        endpoints.user.interestsSearch,
+        { query },
+        NO_TOAST
+      ),
   })
 }
 
