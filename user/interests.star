@@ -84,6 +84,10 @@ def action_interests_search(a):
         return
 
     results = mochi.qid.search(query, interests_language(a))
+    if results == None:
+        # Wikidata did not answer: the term may still have matches.
+        a.error.label(503, "errors.search_unavailable")
+        return
     a.json({"results": results})
 
 # Force regenerate interest summary
