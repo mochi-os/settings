@@ -17,6 +17,7 @@ const state = vi.hoisted(() => ({
   navigate: vi.fn(),
   success: vi.fn(),
   error: vi.fn(),
+  copied: vi.fn(),
 }))
 
 vi.mock('@mochi/web', async (original) => ({
@@ -27,6 +28,12 @@ vi.mock('@mochi/web', async (original) => ({
   },
   shellNavigateTop: (url: string) => state.navigate(url),
   toast: { success: state.success, error: state.error },
+  // What the copy would put on the clipboard.
+  CopyButton: ({ value, disabled }: { value: string; disabled?: boolean }) => (
+    <button disabled={disabled} onClick={() => state.copied(value)}>
+      Copy
+    </button>
+  ),
   // The step-up ceremony is the library's; here it is a button that hands
   // back a proof.
   StepUpDialog: ({
@@ -167,6 +174,83 @@ describe('the data export', () => {
     fireEvent.click(await screen.findByRole('button', { name: /Download/ }))
     expect(screen.getByRole('button', { name: 'Verify' })).toBeInTheDocument()
     expect(state.error).not.toHaveBeenCalled()
+  })
+
+  it('copies the phrase the bundle is sealed with', async () => {
+    state.get.mockResolvedValue({ state: 'none', file: '' })
+    state.post.mockResolvedValue({ state: 'ready', file: BUNDLE })
+    show()
+    fireEvent.click(await screen.findByRole('button', { name: /Download/ }))
+    fireEvent.change(screen.getByLabelText('Passphrase'), {
+      target: { value: '  correct horse battery staple \n' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Copy' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Verify' }))
+    await waitFor(() => expect(state.post).toHaveBeenCalledTimes(1))
+    const sent = (state.post.mock.calls[0][1] as { passphrase: string })
+      .passphrase
+    expect(sent).toBe('correct horse battery staple')
+    expect(state.copied).toHaveBeenCalledWith(sent)
+  })
+
+  it('keeps line breaks and tabs out of the phrase, which the restore form cannot take', async () => {
+    state.get.mockResolvedValue({ state: 'none', file: '' })
+    state.post.mockResolvedValue({ state: 'ready', file: BUNDLE })
+    show()
+    fireEvent.click(await screen.findByRole('button', { name: /Download/ }))
+    const field = screen.getByLabelText('Passphrase')
+    expect(fireEvent.keyDown(field, { key: 'Enter' })).toBe(false)
+    // The Enter that confirms an IME's composition is the IME's.
+    expect(
+      fireEvent.keyDown(field, { key: 'Enter', isComposing: true })
+    ).toBe(true)
+    // Spelling and correction are off, as in the restore form.
+    expect(field).toHaveAttribute('spellcheck', 'false')
+    expect(field).toHaveAttribute('autocorrect', 'off')
+    expect(field).toHaveAttribute('autocapitalize', 'off')
+    expect(field).toHaveAttribute('data-gramm', 'false')
+    // Every character drawn as a line break becomes a space; a no-break space
+    // stays as typed, since the restore takes it as given.
+    fireEvent.change(field, {
+      target: {
+        value: 'correct horse\nbattery\tstaple\u2028brown\u0085quick\u00a0fox',
+      },
+    })
+    expect(field).toHaveValue(
+      'correct horse battery staple brown quick\u00a0fox'
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Verify' }))
+    await waitFor(() => expect(state.post).toHaveBeenCalledTimes(1))
+    expect(
+      (state.post.mock.calls[0][1] as { passphrase: string }).passphrase
+    ).toBe('correct horse battery staple brown quick\u00a0fox')
+  })
+
+  it('keeps the caret where it was when a pasted line break becomes a space', async () => {
+    state.get.mockResolvedValue({ state: 'none', file: '' })
+    show()
+    fireEvent.click(await screen.findByRole('button', { name: /Download/ }))
+    const field = screen.getByLabelText('Passphrase') as HTMLTextAreaElement
+    // As a paste leaves it: the new value set past React, the caret mid-text.
+    const setter = Object.getOwnPropertyDescriptor(
+      HTMLTextAreaElement.prototype,
+      'value'
+    )!.set!
+    setter.call(field, 'correct\nhorse battery')
+    field.setSelectionRange(8, 8)
+    fireEvent.input(field)
+    expect(field).toHaveValue('correct horse battery')
+    expect(field.selectionStart).toBe(8)
+  })
+
+  it('offers nothing to copy for a blank phrase', async () => {
+    state.get.mockResolvedValue({ state: 'none', file: '' })
+    show()
+    fireEvent.click(await screen.findByRole('button', { name: /Download/ }))
+    fireEvent.change(screen.getByLabelText('Passphrase'), {
+      target: { value: '   ' },
+    })
+    expect(screen.getByRole('button', { name: 'Copy' })).toBeDisabled()
   })
 
   it("shows the server's reason when the export is refused", async () => {

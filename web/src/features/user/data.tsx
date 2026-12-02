@@ -159,13 +159,43 @@ function DownloadDialog({
         </Label>
         {/* A ten-word phrase does not fit one line, and this is the one string
             the user has to copy down before the bundle becomes unrecoverable,
-            so it wraps rather than scrolling its tail out of view. */}
+            so it wraps rather than scrolling its tail out of view. Wrapping is
+            all the lines are for: the restore form is one line, where a line
+            break (any character drawn as one) or a tab cannot be typed and a
+            pasted line break becomes a space, so Enter types nothing here and
+            a pasted one, or a tab, becomes a space (one for one, so the caret
+            stays where it was; the Android client's set is the same). Every
+            other character stays as typed, as the restore takes it. Spelling,
+            correction and capitals are off, as in
+            the restore form: a phrase restyled here would not be typed the
+            same way there, and a spelling service would be sent it. */}
         <div className='flex items-start gap-2'>
           <Textarea
             id='export-passphrase'
             rows={2}
             value={passphrase}
-            onChange={(e) => setPassphrase(e.target.value)}
+            spellCheck={false}
+            autoCorrect='off'
+            autoCapitalize='off'
+            data-gramm='false'
+            onKeyDown={(e) => {
+              // Not the Enter that confirms an IME's composition.
+              if (e.key === 'Enter' && !e.nativeEvent.isComposing)
+                e.preventDefault()
+            }}
+            onChange={(e) => {
+              const field = e.target
+              const spaced = field.value.replace(
+                /[\t\n\v\f\r\u0085\u2028\u2029]/g,
+                ' '
+              )
+              if (spaced !== field.value) {
+                const { selectionStart, selectionEnd } = field
+                field.value = spaced
+                field.setSelectionRange(selectionStart, selectionEnd)
+              }
+              setPassphrase(spaced)
+            }}
             placeholder={t`Enter or generate a passphrase`}
             className='resize-none font-mono'
             autoComplete='off'
@@ -180,9 +210,11 @@ function DownloadDialog({
             >
               <RefreshCw className='h-4 w-4' />
             </Button>
+            {/* The phrase the bundle is sealed with: the export trims it, and
+                the restore takes it as given. */}
             <CopyButton
-              value={passphrase}
-              disabled={!passphrase}
+              value={passphrase.trim()}
+              disabled={!passphrase.trim()}
               variant='outline'
             />
           </div>
