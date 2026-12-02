@@ -161,14 +161,15 @@ function DownloadDialog({
             the user has to copy down before the bundle becomes unrecoverable,
             so it wraps rather than scrolling its tail out of view. Wrapping is
             all the lines are for: the restore form is one line, where a line
-            break (any character drawn as one) or a tab cannot be typed and a
-            pasted line break becomes a space, so Enter types nothing here and
-            a pasted one, or a tab, becomes a space (one for one, so the caret
-            stays where it was; the Android client's set is the same). Every
-            other character stays as typed, as the restore takes it. Spelling,
-            correction and capitals are off, as in
-            the restore form: a phrase restyled here would not be typed the
-            same way there, and a spelling service would be sent it. */}
+            break (any character drawn as one) or a tab cannot be typed, so the
+            phrase sealed holds none. Enter types nothing here, and a pasted
+            one, or a tab, becomes a space (one for one, so the caret stays
+            where it was; the Android client's set is the same). Every other
+            character stays as typed, as the restore takes it but for the
+            phrase's ends, which both trim. Spelling, correction and capitals
+            are off, as in the restore form: a phrase restyled here would not
+            be typed the same way there, and a spelling service would be sent
+            it. */}
         <div className='flex items-start gap-2'>
           <Textarea
             id='export-passphrase'
@@ -210,8 +211,8 @@ function DownloadDialog({
             >
               <RefreshCw className='h-4 w-4' />
             </Button>
-            {/* The phrase the bundle is sealed with: the export trims it, and
-                the restore takes it as given. */}
+            {/* The phrase the bundle is sealed with, trimmed as the export
+                trims it. */}
             <CopyButton
               value={passphrase.trim()}
               disabled={!passphrase.trim()}
