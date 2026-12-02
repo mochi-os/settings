@@ -22,6 +22,7 @@ import { networkSwitchId } from '@/lib/networks'
 import {
   AliasesDialog,
   HandleChooser,
+  HandleDialog,
   HomeDialog,
   LabelersDialog,
   MoveDialog,
@@ -512,11 +513,15 @@ describe('Networks', () => {
         { kind: 'signing', algorithm: 'p256', created: 1 },
         { kind: 'rotation', algorithm: 'p256', created: 1 },
         { kind: 'recovery', algorithm: 'p256', created: 1 },
+        { kind: 'pending', algorithm: 'p256', created: 1 },
+        { kind: 'unconfirmed', algorithm: 'p256', created: 1 },
         { kind: 'future', algorithm: 'ed25519', created: 1 },
       ],
     })
     expect(await screen.findByText('Signing key')).toBeTruthy()
     expect(screen.getByText('Rotation key')).toBeTruthy()
+    expect(screen.getByText('Signing key (unconfirmed)')).toBeTruthy()
+    expect(screen.getByText('Recovery key (unconfirmed)')).toBeTruthy()
     expect(screen.getByText('Key')).toBeTruthy()
     // "Recovery key" is also the button's name; the cell is the table's.
     expect(
@@ -524,7 +529,14 @@ describe('Networks', () => {
         .getAllByRole('cell', { hidden: true })
         .map((cell) => cell.textContent)
     ).toContain('Recovery key')
-    for (const raw of ['signing', 'rotation', 'recovery', 'future']) {
+    for (const raw of [
+      'signing',
+      'rotation',
+      'recovery',
+      'pending',
+      'unconfirmed',
+      'future',
+    ]) {
       expect(screen.queryByText(raw)).toBeNull()
     }
   })
@@ -567,6 +579,7 @@ describe('Networks', () => {
     })
     expect(await screen.findByDisplayValue('deadbeef')).toBeTruthy()
     expect(recoveries()).toHaveLength(1)
+    expect(screen.queryByText(/did not confirm this key/)).toBeNull()
     // THE POINT: shown once, so Escape does not close it; Close does.
     await act(async () => {
       fireEvent.keyDown(document.activeElement ?? document.body, {
@@ -580,6 +593,23 @@ describe('Networks', () => {
     await waitFor(() =>
       expect(screen.queryByDisplayValue('deadbeef')).toBeNull()
     )
+  })
+
+  it('says a recovery key the directory did not confirm may be in use, and shows it all the same', async () => {
+    await keysOf({
+      '-/user/networks/account/keys': () => [],
+      '-/user/networks/account/keys/recovery': () => ({
+        public: 'did:key:z',
+        private: 'cafebabe',
+        confirmed: false,
+      }),
+    })
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Make key' }))
+    })
+    expect(await screen.findByDisplayValue('cafebabe')).toBeTruthy()
+    // THE POINT: the key may be in use, so the user keeps it.
+    expect(screen.getByText(/did not confirm this key/)).toBeTruthy()
   })
 
   it('keeps a network switch busy, not unavailable, while its account is made', async () => {
@@ -1469,6 +1499,700 @@ describe('Networks', () => {
         { id: 'f1', feed: '' },
         expect.anything()
       )
+    )
+  })
+
+  it('says each restored Bluesky account is not moved here yet, and its menu moves it from the handle it would take', async () => {
+    const restoring = (id: string, name: string) => ({
+      ...data.accounts[0],
+      id,
+      type: 'bluesky',
+      identifier: `@${name}.old.example`,
+      recovery: true,
+      restoring: { name, domain: 'example.com' },
+    })
+    // One already here, on its handle's card.
+    const here = {
+      ...data.accounts[0],
+      id: 'b3',
+      type: 'bluesky',
+      identifier: 'alice.example.com',
+      recovery: true,
+    }
+    state.post.mockImplementation((url: string, body: { name?: string }) =>
+      Promise.resolve(
+        url === '-/user/networks/handle/available'
+          ? {
+              available: false,
+              reason: 'taken',
+              domain: 'example.com',
+              name: body.name,
+            }
+          : {}
+      )
+    )
+    let view = show({ ...data, accounts: [here] })
+    await screen.findAllByText('alice.example.com')
+    expect(screen.queryByText('Not moved here yet')).toBeNull()
+    fireEvent.pointerDown(
+      within(rowOf('alice.example.com')).getByRole('button', {
+        name: 'Account actions',
+      }),
+      { button: 0, ctrlKey: false }
+    )
+    await screen.findByText('Labellers')
+    expect(screen.queryByText('Move here')).toBeNull()
+    view.unmount()
+    view = show({
+      ...data,
+      accounts: [here, restoring('b1', 'carol'), restoring('b2', 'dave')],
+    })
+    // Every one, whatever its handle, until it is moved.
+    expect(await screen.findAllByText('Not moved here yet')).toHaveLength(2)
+    for (const address of ['@carol.old.example', '@dave.old.example']) {
+      expect(
+        within(rowOf(address)).getByText('Not moved here yet')
+      ).toBeTruthy()
+    }
+    // In a section of its own, not among a forum's communities.
+    expect(screen.getByText('Moving here')).toBeTruthy()
+    expect(screen.queryByText('Communities')).toBeNull()
+    fireEvent.pointerDown(
+      within(rowOf('@dave.old.example')).getByRole('button', {
+        name: 'Account actions',
+      }),
+      { button: 0, ctrlKey: false }
+    )
+    fireEvent.click(await screen.findByText('Move here'))
+    const dialog = await screen.findByRole('dialog', { name: 'Move here' })
+    expect(within(dialog).getByLabelText('Handle')).toHaveValue('dave')
+    view.unmount()
+  })
+
+  it('asks again for the domain a refused move records, not the one the dialog opened on', async () => {
+    const waiting = (domain: string) => ({
+      ...data.accounts[0],
+      id: 'b1',
+      type: 'bluesky',
+      identifier: '@alice.old.example',
+      recovery: true,
+      restoring: { name: 'alice', domain },
+    })
+    let refused = true
+    state.post.mockImplementation((url: string, body: { name?: string }) => {
+      if (url === '-/user/networks/handle/available') {
+        return Promise.resolve({
+          available: false,
+          reason: 'taken',
+          domain: 'example.com',
+          name: body.name,
+        })
+      }
+      if (url === '-/user/networks/account/update' && refused) {
+        refused = false
+        return Promise.reject(new Error('Where it would go has changed'))
+      }
+      return Promise.resolve({})
+    })
+    show({ ...data, accounts: [waiting('example.com')] })
+    await screen.findByText('@alice.old.example')
+    fireEvent.pointerDown(
+      within(rowOf('@alice.old.example')).getByRole('button', {
+        name: 'Account actions',
+      }),
+      { button: 0, ctrlKey: false }
+    )
+    fireEvent.click(await screen.findByText('Move here'))
+    const dialog = await screen.findByRole('dialog', { name: 'Move here' })
+    // The dialog says where the account would go.
+    expect(within(dialog).getByText('@example.com')).toBeTruthy()
+    // The server records where the account would go now as it refuses.
+    state.get.mockResolvedValue({
+      ...data,
+      handles: {
+        ...data.handles,
+        handles: [
+          ...data.handles.handles,
+          { ...alice, domain: 'own.example', addresses: {} },
+        ],
+      },
+      accounts: [waiting('own.example')],
+    })
+    await act(async () => {
+      fireEvent.click(within(dialog).getByRole('button', { name: 'Move here' }))
+    })
+    await waitFor(() =>
+      expect(state.post).toHaveBeenCalledWith(
+        '-/user/networks/account/update',
+        { id: 'b1', handle: 'alice', domain: 'example.com' },
+        expect.anything()
+      )
+    )
+    // The dialog follows the page: it checks the handle on the new domain.
+    await waitFor(() =>
+      expect(state.post).toHaveBeenCalledWith(
+        '-/user/networks/handle/available',
+        { name: 'alice', domain: 'own.example' },
+        expect.anything()
+      )
+    )
+    // THE POINT: the dialog shows the domain it now moves onto.
+    expect(await within(dialog).findByText('@own.example')).toBeTruthy()
+    expect(within(dialog).queryByText('@example.com')).toBeNull()
+    await act(async () => {
+      fireEvent.click(within(dialog).getByRole('button', { name: 'Move here' }))
+    })
+    // THE POINT: the second ask names the domain the page now shows.
+    await waitFor(() =>
+      expect(state.post).toHaveBeenLastCalledWith(
+        '-/user/networks/account/update',
+        { id: 'b1', handle: 'alice', domain: 'own.example' },
+        expect.anything()
+      )
+    )
+  })
+
+  it('closes the Move here dialog once the list no longer has the account waiting', async () => {
+    const waiting = {
+      ...data.accounts[0],
+      id: 'b1',
+      type: 'bluesky',
+      identifier: '@alice.old.example',
+      recovery: true,
+      restoring: { name: 'alice', domain: 'example.com' },
+    }
+    const moved = { ...waiting, restoring: undefined }
+    for (const after of [[moved], []]) {
+      state.post.mockImplementation((url: string, body: { name?: string }) => {
+        if (url === '-/user/networks/handle/available') {
+          return Promise.resolve({
+            available: false,
+            reason: 'taken',
+            domain: 'example.com',
+            name: body.name,
+          })
+        }
+        return Promise.reject(new Error('Not waiting to be moved'))
+      })
+      const view = show({ ...data, accounts: [waiting] })
+      await screen.findByText('@alice.old.example')
+      fireEvent.pointerDown(
+        within(rowOf('@alice.old.example')).getByRole('button', {
+          name: 'Account actions',
+        }),
+        { button: 0, ctrlKey: false }
+      )
+      fireEvent.click(await screen.findByText('Move here'))
+      const dialog = await screen.findByRole('dialog', { name: 'Move here' })
+      // Moved here from another tab, or removed: the list read after the
+      // refusal shows it so.
+      state.get.mockResolvedValue({ ...data, accounts: after })
+      await act(async () => {
+        fireEvent.click(
+          within(dialog).getByRole('button', { name: 'Move here' })
+        )
+      })
+      // THE POINT: the dialog goes with the account it was open on.
+      await waitFor(() =>
+        expect(screen.queryByRole('dialog', { name: 'Move here' })).toBeNull()
+      )
+      view.unmount()
+    }
+  })
+
+  it('names no domain, and asks with none, where the server names none for the move', async () => {
+    const waiting = {
+      ...data.accounts[0],
+      id: 'b1',
+      type: 'bluesky',
+      identifier: '@alice.old.example',
+      recovery: true,
+      restoring: { name: 'alice', domain: '' },
+    }
+    state.post.mockImplementation((url: string, body: { name?: string }) =>
+      Promise.resolve(
+        url === '-/user/networks/handle/available'
+          ? {
+              available: true,
+              reason: '',
+              domain: 'example.com',
+              name: body.name,
+            }
+          : {}
+      )
+    )
+    show({ ...data, accounts: [waiting] })
+    await screen.findByText('@alice.old.example')
+    fireEvent.pointerDown(
+      within(rowOf('@alice.old.example')).getByRole('button', {
+        name: 'Account actions',
+      }),
+      { button: 0, ctrlKey: false }
+    )
+    fireEvent.click(await screen.findByText('Move here'))
+    const dialog = await screen.findByRole('dialog', { name: 'Move here' })
+    // The server names the domain a move goes to, or none only when it has
+    // no domain of its own: then no other domain stands in for it.
+    await waitFor(() =>
+      expect(state.post).toHaveBeenCalledWith(
+        '-/user/networks/handle/available',
+        { name: 'alice', domain: '' },
+        expect.anything()
+      )
+    )
+    // THE POINT: neither shown nor asked for is a domain the move would not
+    // go to, as the first the user may reserve on would be.
+    expect(within(dialog).queryByText('@example.com')).toBeNull()
+    expect(state.post).not.toHaveBeenCalledWith(
+      '-/user/networks/handle/available',
+      { name: 'alice', domain: 'example.com' },
+      expect.anything()
+    )
+  })
+
+  it('moves a restored account here onto a free handle only once reserving it is confirmed, and says why where refused', async () => {
+    const moving = {
+      ...data.accounts[0],
+      id: 'b1',
+      type: 'bluesky',
+      recovery: true,
+      restoring: { name: 'alice', domain: 'example.com' },
+    }
+    let refusal: Error | null = null
+    state.post.mockImplementation((url: string, body: { name?: string }) => {
+      if (url === '-/user/networks/handle/available') {
+        const name = (body.name ?? '').replace(/-/g, '_')
+        return Promise.resolve({
+          available: name === 'alicia_y',
+          reason: name === 'alicia_y' ? '' : 'taken',
+          domain: 'example.com',
+          name,
+        })
+      }
+      return refusal ? Promise.reject(refusal) : Promise.resolve({})
+    })
+    const opened = vi.fn()
+    const client = new QueryClient()
+    render(
+      <QueryClientProvider client={client}>
+        <I18nProvider i18n={i18n}>
+          <HandleDialog
+            account={moving}
+            accounts={[moving]}
+            handles={[]}
+            domain='example.com'
+            onOpenChange={opened}
+          />
+        </I18nProvider>
+      </QueryClientProvider>
+    )
+    const move = () => screen.getByRole('button', { name: 'Move here' })
+    const confirm = async () => {
+      await act(async () => {
+        fireEvent.click(move())
+      })
+      expect(await screen.findByText('Reserve this handle?')).toBeTruthy()
+      await act(async () => {
+        fireEvent.click(screen.getByRole('button', { name: 'Reserve' }))
+      })
+    }
+    // The handle it would take is checked as any other: taken, so not offered.
+    expect(screen.getByLabelText('Handle')).toHaveValue('alice')
+    expect(await screen.findByText('That name is taken')).toBeTruthy()
+    expect(move()).toBeDisabled()
+    await act(async () => {
+      fireEvent.change(screen.getByLabelText('Handle'), {
+        target: { value: 'Alicia-Y' },
+      })
+    })
+    expect(await screen.findByText('Available')).toBeTruthy()
+    await waitFor(() => expect(move()).not.toBeDisabled())
+    await act(async () => {
+      fireEvent.click(move())
+    })
+    expect(await screen.findByText('Reserve this handle?')).toBeTruthy()
+    // THE POINT: a handle is permanent, so nothing moves until the question is answered.
+    expect(state.post).not.toHaveBeenCalledWith(
+      '-/user/networks/account/update',
+      expect.anything(),
+      expect.anything()
+    )
+    // Refused: the server's words, and the dialog stays open.
+    refusal = new Error('That handle is no longer free')
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Reserve' }))
+    })
+    await waitFor(() =>
+      expect(state.post).toHaveBeenCalledWith(
+        '-/user/networks/account/update',
+        { id: 'b1', handle: 'alicia_y', domain: 'example.com' },
+        expect.anything()
+      )
+    )
+    await waitFor(() =>
+      expect(state.error).toHaveBeenCalledWith('That handle is no longer free')
+    )
+    expect(opened).not.toHaveBeenCalledWith(false)
+    expect(screen.getByRole('dialog', { name: 'Move here' })).toBeTruthy()
+    // A refusal with no words of its own says the move failed.
+    refusal = new Error('')
+    await confirm()
+    await waitFor(() =>
+      expect(state.error).toHaveBeenLastCalledWith('Could not move the account')
+    )
+    expect(opened).not.toHaveBeenCalledWith(false)
+    // Moved: said, and closed.
+    refusal = null
+    await confirm()
+    await waitFor(() =>
+      expect(state.success).toHaveBeenCalledWith('Account moved')
+    )
+    expect(opened).toHaveBeenCalledWith(false)
+  })
+
+  it('moves a restored account here at once onto a handle the user already holds, with no Bluesky account on it', async () => {
+    const held = (name: string, extra = {}) => ({
+      domain: 'example.com',
+      name,
+      parent: '',
+      kind: 'handle',
+      created: 1700000000,
+      addresses: { bluesky: `@${name.replace(/_/g, '-')}.example.com` },
+      ...extra,
+    })
+    const waiting = {
+      ...data.accounts[0],
+      id: 'b1',
+      type: 'bluesky',
+      identifier: '@alice.old.example',
+      restoring: { name: 'alice', domain: 'example.com' },
+    }
+    const other = {
+      ...waiting,
+      id: 'b2',
+      identifier: '@carol.old.example',
+      restoring: { name: 'dave', domain: 'example.com' },
+    }
+    const busy = {
+      ...data.accounts[0],
+      id: 'b3',
+      type: 'bluesky',
+      identifier: '@bob.example.com',
+    }
+    state.post.mockImplementation((url: string, body: { name?: string }) =>
+      Promise.resolve(
+        url === '-/user/networks/handle/available'
+          ? {
+              available: false,
+              reason: 'taken',
+              domain: 'example.com',
+              name: (body.name ?? '').replace(/-/g, '_'),
+            }
+          : {}
+      )
+    )
+    const client = new QueryClient()
+    render(
+      <QueryClientProvider client={client}>
+        <I18nProvider i18n={i18n}>
+          <HandleDialog
+            account={waiting}
+            accounts={[waiting, other, busy]}
+            handles={[
+              held('zoe'),
+              held('alice'),
+              held('alice_x', { parent: 'alice' }),
+              held('bob'),
+              held('dave'),
+              held('group', { kind: 'community' }),
+              held('eve', { domain: 'own.example' }),
+            ]}
+            domain='example.com'
+            onOpenChange={() => {}}
+          />
+        </I18nProvider>
+      </QueryClientProvider>
+    )
+    const move = () => screen.getByRole('button', { name: 'Move here' })
+    // Those free for it, in order: the one it would take among them, but not
+    // one with a Bluesky account, nor one another account would take, nor a
+    // community's, nor another domain's.
+    expect(
+      screen
+        .getAllByRole('button')
+        .map((b) => b.textContent)
+        .filter(
+          (name) => name && !['Cancel', 'Close', 'Move here'].includes(name)
+        )
+    ).toEqual(['alice', 'alice_x', 'zoe'])
+    for (const name of ['bob', 'dave', 'group', 'eve']) {
+      expect(screen.queryByRole('button', { name })).toBeNull()
+    }
+    // The one it would take is theirs already: offered as it opens.
+    expect(screen.getByLabelText('Handle')).toHaveValue('alice')
+    expect(screen.getByText('Available')).toBeTruthy()
+    expect(move()).not.toBeDisabled()
+    // One with an account on it is still taken.
+    await act(async () => {
+      fireEvent.change(screen.getByLabelText('Handle'), {
+        target: { value: 'bob' },
+      })
+    })
+    expect(await screen.findByText('That name is taken')).toBeTruthy()
+    expect(move()).toBeDisabled()
+    // A name a hyphen is typed in is the one an underscore writes.
+    await act(async () => {
+      fireEvent.change(screen.getByLabelText('Handle'), {
+        target: { value: 'alice-x' },
+      })
+    })
+    expect(await screen.findByText('Available')).toBeTruthy()
+    expect(screen.queryByText('That name is taken')).toBeNull()
+    // Theirs already, so nothing is reserved and nothing is asked.
+    await act(async () => {
+      fireEvent.click(move())
+    })
+    await waitFor(() =>
+      expect(state.post).toHaveBeenCalledWith(
+        '-/user/networks/account/update',
+        { id: 'b1', handle: 'alice_x', domain: 'example.com' },
+        expect.anything()
+      )
+    )
+    expect(screen.queryByText('Reserve this handle?')).toBeNull()
+    // Picking one fills the field.
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'zoe' }))
+    })
+    expect(screen.getByLabelText('Handle')).toHaveValue('zoe')
+  })
+
+  it('moves a restored account back onto its own handle, on its own domain, though the handle names the account itself', async () => {
+    const waiting = {
+      ...data.accounts[0],
+      id: 'b1',
+      type: 'bluesky',
+      identifier: 'alice.own.example',
+      restoring: { name: 'alice', domain: 'own.example' },
+    }
+    state.post.mockImplementation((url: string, body: { name?: string }) =>
+      Promise.resolve(
+        url === '-/user/networks/handle/available'
+          ? {
+              available: false,
+              reason: 'taken',
+              domain: 'own.example',
+              name: body.name ?? '',
+            }
+          : {}
+      )
+    )
+    const client = new QueryClient()
+    render(
+      <QueryClientProvider client={client}>
+        <I18nProvider i18n={i18n}>
+          <HandleDialog
+            account={waiting}
+            accounts={[waiting]}
+            handles={[
+              {
+                domain: 'own.example',
+                name: 'alice',
+                parent: '',
+                kind: 'handle',
+                created: 1700000000,
+                addresses: { bluesky: 'alice.own.example' },
+              },
+            ]}
+            domain='own.example'
+            onOpenChange={() => {}}
+          />
+        </I18nProvider>
+      </QueryClientProvider>
+    )
+    const move = () => screen.getByRole('button', { name: 'Move here' })
+    // THE POINT: its own handle is offered and is theirs, not taken.
+    expect(screen.getByRole('button', { name: 'alice' })).toBeTruthy()
+    expect(screen.getByText('Available')).toBeTruthy()
+    expect(move()).not.toBeDisabled()
+    await act(async () => {
+      fireEvent.click(move())
+    })
+    await waitFor(() =>
+      expect(state.post).toHaveBeenCalledWith(
+        '-/user/networks/account/update',
+        // THE POINT: the move names the domain the dialog showed, so the
+        // server can refuse it if the account would now go elsewhere.
+        { id: 'b1', handle: 'alice', domain: 'own.example' },
+        expect.anything()
+      )
+    )
+    expect(screen.queryByText('Reserve this handle?')).toBeNull()
+  })
+
+  it('does not offer its own handle while another hosted Bluesky account is on it, whichever is listed first', async () => {
+    const waiting = {
+      ...data.accounts[0],
+      id: 'b1',
+      type: 'bluesky',
+      identifier: 'alice.own.example',
+      restoring: { name: 'alice', domain: 'own.example' },
+    }
+    const other = {
+      ...data.accounts[0],
+      id: 'b2',
+      type: 'bluesky',
+      identifier: 'alice.own.example',
+    }
+    state.post.mockImplementation((url: string, body: { name?: string }) =>
+      Promise.resolve(
+        url === '-/user/networks/handle/available'
+          ? {
+              available: false,
+              reason: 'taken',
+              domain: 'own.example',
+              name: body.name ?? '',
+            }
+          : {}
+      )
+    )
+    for (const accounts of [
+      [waiting, other],
+      [other, waiting],
+    ]) {
+      const client = new QueryClient()
+      const view = render(
+        <QueryClientProvider client={client}>
+          <I18nProvider i18n={i18n}>
+            <HandleDialog
+              account={waiting}
+              accounts={accounts}
+              handles={[
+                {
+                  domain: 'own.example',
+                  name: 'alice',
+                  parent: '',
+                  kind: 'handle',
+                  created: 1700000000,
+                  addresses: { bluesky: 'alice.own.example' },
+                },
+              ]}
+              domain='own.example'
+              onOpenChange={() => {}}
+            />
+          </I18nProvider>
+        </QueryClientProvider>
+      )
+      // THE POINT: the handle is the other account's, so it is neither
+      // offered nor theirs, whichever account the list names first.
+      expect(screen.queryByRole('button', { name: 'alice' })).toBeNull()
+      expect(await screen.findByText('That name is taken')).toBeTruthy()
+      expect(screen.queryByText('Available')).toBeNull()
+      expect(screen.getByRole('button', { name: 'Move here' })).toBeDisabled()
+      view.unmount()
+    }
+  })
+
+  it('does not offer a handle another restored account waits for under another spelling', async () => {
+    const waiting = {
+      ...data.accounts[0],
+      id: 'b1',
+      type: 'bluesky',
+      identifier: 'alice.old.example',
+      restoring: { name: 'alice', domain: 'own.example' },
+    }
+    const other = {
+      ...data.accounts[0],
+      id: 'b2',
+      type: 'bluesky',
+      identifier: 'bob.old.example',
+      restoring: { name: 'Bob-x', domain: 'own.example' },
+    }
+    state.post.mockResolvedValue({
+      available: false,
+      reason: 'taken',
+      domain: 'own.example',
+      name: 'alice',
+    })
+    const client = new QueryClient()
+    render(
+      <QueryClientProvider client={client}>
+        <I18nProvider i18n={i18n}>
+          <HandleDialog
+            account={waiting}
+            accounts={[waiting, other]}
+            handles={[
+              {
+                domain: 'own.example',
+                name: 'bob_x',
+                parent: '',
+                kind: 'handle',
+                created: 1700000000,
+                addresses: {},
+              },
+              {
+                domain: 'own.example',
+                name: 'carol',
+                parent: '',
+                kind: 'handle',
+                created: 1700000000,
+                addresses: {},
+              },
+            ]}
+            domain='own.example'
+            onOpenChange={() => {}}
+          />
+        </I18nProvider>
+      </QueryClientProvider>
+    )
+    // A free handle of the user's is offered...
+    expect(await screen.findByRole('button', { name: 'carol' })).toBeTruthy()
+    // THE POINT: ...but not the one the other account waits for, though it
+    // spelt the name with a capital and a hyphen.
+    expect(screen.queryByRole('button', { name: 'bob_x' })).toBeNull()
+  })
+
+  it('says what is free of a name typed with a hyphen', async () => {
+    state.post.mockImplementation((url: string, body: { name?: string }) => {
+      const name = (body.name ?? '').replace(/-/g, '_')
+      return Promise.resolve(
+        url === '-/user/networks/handle/available'
+          ? {
+              available: name === 'alice_y',
+              reason: name === 'alice_y' ? '' : 'taken',
+              domain: 'example.com',
+              name,
+            }
+          : {}
+      )
+    })
+    const client = new QueryClient()
+    render(
+      <QueryClientProvider client={client}>
+        <I18nProvider i18n={i18n}>
+          <HandleDialog
+            account={{
+              ...data.accounts[0],
+              restoring: { name: 'alice', domain: 'example.com' },
+            }}
+            accounts={[]}
+            handles={[]}
+            domain='example.com'
+            onOpenChange={() => {}}
+          />
+        </I18nProvider>
+      </QueryClientProvider>
+    )
+    await act(async () => {
+      fireEvent.change(screen.getByLabelText('Handle'), {
+        target: { value: 'alice-y' },
+      })
+    })
+    expect(await screen.findByText('Available')).toBeTruthy()
+    await waitFor(() =>
+      expect(
+        screen.getByRole('button', { name: 'Move here' })
+      ).not.toBeDisabled()
     )
   })
 

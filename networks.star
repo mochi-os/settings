@@ -169,8 +169,9 @@ def action_networks_account_remove(a):
 
 def action_networks_account_update(a):
     """Rename an account - the name its profile shows - switch whether it is
-    shown on the user's profile page, or mark a hosted account as automated:
-    fed by sources rather than the person, which the fediverse shows as such"""
+    shown on the user's profile page, mark a hosted account as automated:
+    fed by sources rather than the person, which the fediverse shows as such,
+    or move a restored Bluesky account here onto a handle"""
     account = networks_account(a)
     if not account:
         return
@@ -178,9 +179,27 @@ def action_networks_account_update(a):
     profile = a.input("profile")
     automated = a.input("automated")
     labelers = a.input("labelers")
-    if label == None and profile == None and automated == None and labelers == None:
+    handle = a.input("handle")
+    if label == None and profile == None and automated == None and labelers == None and handle == None:
         return a.error.label(400, "errors.nothing_to_update")
     fields = {}
+    if handle != None:
+        # Core takes a handle only for a restored Bluesky account not yet
+        # moved here: it moves the account onto that handle, one of the
+        # user's own or a free one it reserves, and refuses it otherwise.
+        handle = handle.strip()
+        if not handle:
+            return a.error.label(400, "errors.handle_is_required")
+        if len(handle) > 100:
+            return a.error.label(400, "errors.value_too_long", maximum=100)
+        # The domain the user was shown the move onto: core refuses the move
+        # if the account would now go elsewhere.
+        domain = (a.input("domain") or "").strip()
+        if len(domain) > 253:
+            return a.error.label(400, "errors.value_too_long", maximum=253)
+        if domain:
+            fields["domain"] = domain
+        fields["handle"] = handle
     if label != None:
         label = label.strip()
         if len(label) > 100:

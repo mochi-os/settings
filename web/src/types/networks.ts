@@ -38,6 +38,12 @@ export interface NetworkAccount extends Account {
   // A hosted fediverse or Bluesky account's home feed, where posts made from
   // other apps signed in to it land.
   home?: string
+  // A restored Bluesky account not yet moved here: the handle it would take,
+  // on this server's domain. It moves when the user names its handle.
+  restoring?: {
+    name: string
+    domain?: string
+  }
 }
 
 export interface NetworkFailure {

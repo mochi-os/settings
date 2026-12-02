@@ -57,7 +57,9 @@ function useNetworksMutation<T, V>(call: (variables: V) => Promise<T>) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: call,
-    onSuccess: () => {
+    // A refusal can change what the page shows too: a move refused for the
+    // account now going elsewhere records where it would go.
+    onSettled: () => {
       void queryClient.invalidateQueries({ queryKey: ['networks'] })
     },
   })
@@ -135,6 +137,8 @@ export function useAccountUpdate() {
       label?: string
       profile?: boolean
       automated?: boolean
+      handle?: string
+      domain?: string
     }) =>
       requestHelpers.post<NetworkAccount>(
         endpoints.networks.accountUpdate,
@@ -229,8 +233,15 @@ export function useAccountKeysReplace() {
 export function useAccountKeysRecovery() {
   const queryClient = useQueryClient()
   return useMutation({
+    // confirmed is false where the identity directory may have taken the key
+    // but neither its answer nor a second look arrived: the key may be in
+    // use, so the user keeps it all the same.
     mutationFn: (data: { id: string; token: string }) =>
-      requestHelpers.post<{ public: string; private: string }>(
+      requestHelpers.post<{
+        public: string
+        private: string
+        confirmed?: boolean
+      }>(
         endpoints.networks.accountKeysRecovery,
         data,
         NO_GLOBAL_ERROR_TOAST_CONFIG

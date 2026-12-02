@@ -82,7 +82,7 @@ import {
   UserRoundPlus,
   Zap,
 } from 'lucide-react'
-import { suggestHandle } from '@/lib/handles'
+import { normaliseHandle, suggestHandle } from '@/lib/handles'
 import { arrival, networkLabel, networkSwitchId } from '@/lib/networks'
 import { useStepUp } from '@/lib/use-step-up'
 import {
@@ -175,7 +175,8 @@ function useAvailability(name: string, domain: string) {
     // check is a stable wrapper around the endpoint.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debounced, domain])
-  const current = result && result.name === debounced ? result : null
+  const current =
+    result && result.name === normaliseHandle(debounced) ? result : null
   const failed = failure && failure.name === debounced ? failure.reason : null
   return {
     result: current,
@@ -1072,6 +1073,142 @@ export function MoveDialog({
   )
 }
 
+// Moving a restored Bluesky account here, onto the handle it would take or
+// another: one the user already holds with no Bluesky account on it, moved at
+// once, or a free one, reserved for it once confirmed.
+export function HandleDialog({
+  account,
+  accounts,
+  handles,
+  domain,
+  onOpenChange,
+}: {
+  account: NetworkAccount
+  accounts: NetworkAccount[]
+  handles: Handle[]
+  domain: string
+  onOpenChange: (open: boolean) => void
+}) {
+  const { t } = useLingui()
+  const [name, setName] = useState(account.restoring?.name ?? '')
+  const [confirming, setConfirming] = useState(false)
+  const update = useAccountUpdate()
+  const { result, failure, checking } = useAvailability(name, domain)
+  const typed = normaliseHandle(name)
+  const address = domain ? `${typed}@${domain}` : typed
+  // The account itself may be the one on its own handle: restored with the
+  // address it had, which that handle names. A handle any other hosted
+  // Bluesky account is on is not, wherever each is listed.
+  const own = handles.filter(
+    (h) =>
+      h.kind === 'handle' &&
+      h.domain === domain &&
+      !accounts.some(
+        (a) =>
+          a.id !== account.id &&
+          (!!handleAccount([a], h, 'bluesky') ||
+            (!!a.restoring && normaliseHandle(a.restoring.name) === h.name))
+      )
+  )
+  const mine = own.some((h) => h.name === typed)
+  const handleMove = async () => {
+    try {
+      await update.mutateAsync({ id: account.id, handle: typed, domain })
+      toast.success(t`Account moved`)
+      onOpenChange(false)
+    } catch (error) {
+      toast.error(getErrorMessage(error, t`Could not move the account`))
+    }
+  }
+  return (
+    <ResponsiveDialog open onOpenChange={onOpenChange}>
+      <ResponsiveDialogContent className='sm:max-w-[480px]'>
+        <ResponsiveDialogHeader>
+          <ResponsiveDialogTitle>
+            <Trans>Move here</Trans>
+          </ResponsiveDialogTitle>
+        </ResponsiveDialogHeader>
+        <div className='grid gap-2 py-4'>
+          <Label htmlFor='account-handle'>
+            <Trans>Handle</Trans>
+          </Label>
+          <div className='flex items-center gap-1'>
+            <Input
+              id='account-handle'
+              value={name}
+              autoComplete='off'
+              onChange={(e) => setName(e.target.value.trim().toLowerCase())}
+            />
+            {domain && (
+              <span className='text-muted-foreground text-sm'>@{domain}</span>
+            )}
+          </div>
+          {own.length > 0 && (
+            <div className='flex flex-wrap gap-2'>
+              {[...own]
+                .sort((a, b) => naturalCompare(a.name, b.name))
+                .map((h) => (
+                  <Button
+                    key={h.name}
+                    type='button'
+                    variant='outline'
+                    size='sm'
+                    onClick={() => setName(h.name)}
+                  >
+                    {h.name}
+                  </Button>
+                ))}
+            </div>
+          )}
+          <div className='min-h-5'>
+            {mine ? (
+              <p className='text-success text-sm'>
+                <Trans>Available</Trans>
+              </p>
+            ) : (
+              <AvailabilityNote
+                result={result}
+                failure={failure}
+                checking={checking && !!name}
+              />
+            )}
+          </div>
+        </div>
+        <ResponsiveDialogFooter>
+          <Button variant='outline' onClick={() => onOpenChange(false)}>
+            <Trans>Cancel</Trans>
+          </Button>
+          <Button
+            disabled={
+              update.isPending || (!mine && (!result?.available || checking))
+            }
+            onClick={() => (mine ? void handleMove() : setConfirming(true))}
+          >
+            {update.isPending ? (
+              <Loader2 className='size-4 animate-spin' />
+            ) : (
+              <ArrowRightLeft className='size-4' />
+            )}
+            <Trans>Move here</Trans>
+          </Button>
+        </ResponsiveDialogFooter>
+        <ConfirmDialog
+          open={confirming}
+          onOpenChange={setConfirming}
+          title={t`Reserve this handle?`}
+          desc={t`"${address}" will be yours on every network this server offers. A handle cannot be renamed; releasing it later removes its accounts and their followers.`}
+          confirmText={t`Reserve`}
+          icon={<Check className='size-4' />}
+          handleConfirm={async () => {
+            setConfirming(false)
+            await handleMove()
+          }}
+        />
+      </ResponsiveDialogContent>
+    </ResponsiveDialog>
+  )
+}
+
 // A hosted account's keys: what it signs with, replaced here, and on Bluesky
 // the recovery key the user keeps - offered as soon as the account is made,
 // with the dialog opening on the question.
@@ -1093,6 +1230,7 @@ function KeysDialog({
   const [confirmReplace, setConfirmReplace] = useState(false)
   const [confirmRecovery, setConfirmRecovery] = useState(!!offer)
   const [secret, setSecret] = useState('')
+  const [unconfirmed, setUnconfirmed] = useState(false)
   const list = Array.isArray(keys.data) ? keys.data : []
   // The key is shown once: while it shows, only the Close button closes the
   // dialog, as a click beside it, Escape or a swipe would lose it for good.
@@ -1116,6 +1254,7 @@ function KeysDialog({
       try {
         const made = await recovery.mutateAsync({ id: account.id, token })
         setSecret(made.private)
+        setUnconfirmed(made.confirmed === false)
       } catch (error) {
         toast.error(getErrorMessage(error, t`Could not make the recovery key`))
       }
@@ -1197,6 +1336,15 @@ function KeysDialog({
                   Shown once. Keep it somewhere safe: it is not stored here.
                 </Trans>
               </p>
+              {unconfirmed && (
+                <p className='text-destructive text-sm'>
+                  <Trans>
+                    The identity directory did not confirm this key, but may be
+                    using it. Keep it, and make another later if the account
+                    still shows no recovery key.
+                  </Trans>
+                </p>
+              )}
             </div>
           )}
         </div>
@@ -1262,6 +1410,12 @@ function keyKind(kind: string): string {
       return i18n._(msg`Rotation key`)
     case 'recovery':
       return i18n._(msg`Recovery key`)
+    // A key the identity directory may have taken, held until a later read
+    // shows whether it did.
+    case 'pending':
+      return i18n._(msg`Signing key (unconfirmed)`)
+    case 'unconfirmed':
+      return i18n._(msg`Recovery key (unconfirmed)`)
   }
   return i18n._(msg({ message: 'Key', context: 'cryptographic' }))
 }
@@ -1537,9 +1691,9 @@ function AccountFailure({ account }: { account: NetworkAccount }) {
 }
 
 // What an account's row says of it beyond its address, where anything needs
-// saying: why a linked account is not working, a move, a home feed gone or
-// private, a missing recovery key, a chat account's connection, or the server
-// a linked account is on.
+// saying: a restored account not yet moved here, why a linked account is not
+// working, a move, a home feed gone or private, a missing recovery key, a chat
+// account's connection, or the server a linked account is on.
 function accountStatus(
   account: NetworkAccount,
   feeds: NetworkFeed[],
@@ -1558,6 +1712,13 @@ function accountStatus(
   const home = account.home
     ? feeds.find((f) => f.id === account.home)
     : undefined
+  if (account.restoring) {
+    return (
+      <span className='text-destructive'>
+        <Trans>Not moved here yet</Trans>
+      </span>
+    )
+  }
   if (account.failure || account.error) {
     return <AccountFailure account={account} />
   }
@@ -1610,6 +1771,7 @@ interface AccountActions {
   onAliases: (account: NetworkAccount) => void
   onLabelers: (account: NetworkAccount) => void
   onMove: (account: NetworkAccount) => void
+  onHandle: (account: NetworkAccount) => void
   onRemove: (account: NetworkAccount) => void
 }
 
@@ -1687,6 +1849,12 @@ function AccountMenu({
               <DropdownMenuItem onClick={() => actions.onLabelers(account)}>
                 <Tags className='me-2 h-4 w-4' />
                 <Trans>Labellers</Trans>
+              </DropdownMenuItem>
+            )}
+            {account.restoring && (
+              <DropdownMenuItem onClick={() => actions.onHandle(account)}>
+                <ArrowRightLeft className='me-2 h-4 w-4' />
+                <Trans>Move here</Trans>
               </DropdownMenuItem>
             )}
           </>
@@ -1955,6 +2123,7 @@ export function Networks() {
   const [labelersFor, setLabelersFor] = useState<NetworkAccount | null>(null)
   const [homeFor, setHomeFor] = useState<NetworkAccount | null>(null)
   const [movingFor, setMovingFor] = useState<NetworkAccount | null>(null)
+  const [handleFor, setHandleFor] = useState<NetworkAccount | null>(null)
   const [keysFor, setKeysFor] = useState<NetworkAccount | null>(null)
   const [offering, setOffering] = useState(false)
   const [passwordFor, setPasswordFor] = useState<NetworkAccount | null>(null)
@@ -1983,6 +2152,15 @@ export function Networks() {
       ),
     [data]
   )
+  // The account the Move here dialog is open on, as the list now has it: a
+  // refused move can change where it would go, and one gone or moved since
+  // closes the dialog.
+  const handling = handleFor
+    ? accounts.find((a) => a.id === handleFor.id && a.restoring)
+    : undefined
+  useEffect(() => {
+    if (handleFor && !handling) setHandleFor(null)
+  }, [handleFor, handling])
   const handles = data?.handles.handles ?? []
   const parents = handles
     .filter((h) => h.kind === 'handle' && !h.parent)
@@ -2115,6 +2293,7 @@ export function Networks() {
     onAliases: setAliasesFor,
     onLabelers: setLabelersFor,
     onMove: setMovingFor,
+    onHandle: setHandleFor,
     onRemove: setRemoving,
   }
 
@@ -2130,7 +2309,14 @@ export function Networks() {
     })
   )
   const linked = accounts.filter((a) => !a.hosted)
-  const communities = accounts.filter((a) => a.hosted && !carded.has(a.id))
+  // A restored Bluesky account not yet moved here, which no handle's card
+  // shows, is listed apart.
+  const arriving = accounts.filter(
+    (a) => a.hosted && !carded.has(a.id) && !!a.restoring
+  )
+  const communities = accounts.filter(
+    (a) => a.hosted && !carded.has(a.id) && !a.restoring
+  )
   const linkable = (data?.providers.length ?? 0) > 0
 
   // Arrived from an app to set up a network: the page goes to that network's
@@ -2257,6 +2443,16 @@ export function Networks() {
                 }
               />
             )}
+            {arriving.length > 0 && (
+              <AccountsCard
+                title={t`Moving here`}
+                accounts={arriving}
+                feeds={data.feeds ?? []}
+                networks={networks}
+                actions={actions}
+                busy={busy}
+              />
+            )}
             {communities.length > 0 && (
               <AccountsCard
                 title={t`Communities`}
@@ -2337,6 +2533,17 @@ export function Networks() {
           account={movingFor}
           onOpenChange={(open) => {
             if (!open) setMovingFor(null)
+          }}
+        />
+      )}
+      {handling && (
+        <HandleDialog
+          account={handling}
+          accounts={accounts}
+          handles={data?.handles.handles ?? []}
+          domain={handling.restoring?.domain ?? ''}
+          onOpenChange={(open) => {
+            if (!open) setHandleFor(null)
           }}
         />
       )}
