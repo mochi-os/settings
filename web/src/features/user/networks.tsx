@@ -580,28 +580,16 @@ function LinkDialog({
   )
   const [fields, setFields] = useState<Record<string, string>>({})
   const link = useAccountLink()
-  const stepUp = useStepUp()
   const provider = providers.find((p) => p.type === type)
   const complete = (provider?.link.fields ?? []).every(
     (f) => !f.required || (fields[f.name] ?? '').trim() !== ''
   )
 
-  // A Mastodon or Bluesky account becomes a way to sign in once linked, so
-  // linking one asks for the step-up first, as linking a sign-in provider does.
-  const handleLink = () => {
-    if (type === 'mastodon' || type === 'bluesky') {
-      stepUp.request((token) => void submit(token))
-      return
-    }
-    void submit()
-  }
-
-  const submit = async (token?: string) => {
+  const submit = async () => {
     try {
       const answer = await link.mutateAsync({
         type,
         ...fields,
-        ...(token ? { token } : {}),
         ...(target ? { target } : {}),
       })
       // An OAuth provider answers its consent's address; a form provider
@@ -672,7 +660,7 @@ function LinkDialog({
           </Button>
           <Button
             disabled={!provider || !complete || link.isPending}
-            onClick={handleLink}
+            onClick={() => void submit()}
           >
             {link.isPending ? (
               <Loader2 className='size-4 animate-spin' />
@@ -686,7 +674,6 @@ function LinkDialog({
             )}
           </Button>
         </ResponsiveDialogFooter>
-        {stepUp.dialog}
       </ResponsiveDialogContent>
     </ResponsiveDialog>
   )

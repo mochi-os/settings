@@ -821,7 +821,6 @@ describe('Networks', () => {
       expect(state.post.mock.calls[0][1]).toEqual({
         type: 'mastodon',
         server: 'mastodon.social',
-        token: 'proof',
         target: '/settings/user/networks?back=%2Ffeeds%2Fabc',
       })
     } finally {
@@ -860,14 +859,12 @@ describe('Networks', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
     })
     await waitFor(() => expect(state.navigate).toHaveBeenCalled())
-    // A Mastodon account becomes a way to sign in, so the link carries the
-    // step-up's proof.
-    expect(state.stepUp).toHaveBeenCalled()
+    // A link is no way to sign in, so it asks for no step-up.
+    expect(state.stepUp).not.toHaveBeenCalled()
     expect(state.post.mock.calls[0][0]).toBe('-/user/networks/account/link')
     expect(state.post.mock.calls[0][1]).toEqual({
       type: 'mastodon',
       server: 'mastodon.social',
-      token: 'proof',
     })
     expect(state.navigate).toHaveBeenCalledWith(
       '/_/auth/oauth/mastodon/start?state=x'
@@ -940,17 +937,17 @@ describe('Networks', () => {
         type: 'bluesky',
         handle: 'alice.bsky.social',
         password: 'abcd-efgh-ijkl-mnop',
-        token: 'proof',
       },
       expect.anything()
     )
+    expect(state.stepUp).not.toHaveBeenCalled()
     expect(state.navigate).not.toHaveBeenCalled()
     await waitFor(() =>
       expect(screen.queryByLabelText('App password')).toBeNull()
     )
   })
 
-  it('links a Lemmy account with no step-up, as it is no way to sign in', async () => {
+  it('links a Lemmy account with no step-up', async () => {
     state.post.mockResolvedValue({
       id: 'l2',
       type: 'lemmy',
