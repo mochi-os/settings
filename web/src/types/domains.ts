@@ -32,6 +32,9 @@ export interface Route {
   created: number
   updated: number
   target_name?: string
+  // Whether the viewer may edit and delete the route: an administrator any,
+  // a delegate only their own, though they see every route under their paths.
+  manageable: boolean
 }
 
 export interface Entity {

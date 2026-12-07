@@ -55,8 +55,18 @@ describe('System blocks', () => {
     show({
       domains: [{ domain: 'spam.example', created: 1700000000 }],
       people: [
-        { actor: 'xmpp:troll@chat.example', created: 1700000000 },
-        { actor: '@bot:matrix.example', created: 1700000000 },
+        {
+          actor: 'xmpp:troll@chat.example',
+          name: '',
+          address: '',
+          created: 1700000000,
+        },
+        {
+          actor: '@bot:matrix.example',
+          name: '',
+          address: '',
+          created: 1700000000,
+        },
       ],
     })
     expect(screen.getByText('spam.example')).toBeTruthy()
@@ -66,12 +76,45 @@ describe('System blocks', () => {
     expect(screen.getAllByText('Person')).toHaveLength(2)
   })
 
+  it('names a blocked person, their address beneath, never their id where either is kept', () => {
+    show({
+      domains: [],
+      people: [
+        {
+          actor: 'did:plc:abcdefghijklmnopqrstuvwx',
+          name: 'Troll',
+          address: '@troll.example.com',
+          created: 1700000000,
+        },
+        {
+          actor: 'https://remote.example/users/loud',
+          name: '',
+          address: '@loud@remote.example',
+          created: 1700000000,
+        },
+      ],
+    })
+    expect(screen.getByText('Troll')).toBeTruthy()
+    expect(screen.getByText('@troll.example.com')).toBeTruthy()
+    expect(screen.getByText('@loud@remote.example')).toBeTruthy()
+    expect(screen.queryByText('did:plc:abcdefghijklmnopqrstuvwx')).toBeNull()
+    expect(screen.queryByText('https://remote.example/users/loud')).toBeNull()
+    expect(screen.getByRole('button', { name: 'Unblock Troll' })).toBeTruthy()
+  })
+
   it('blocks what is typed and lifts a block by its full address', async () => {
     state.add.mockResolvedValue({ domains: [], people: [] })
     state.remove.mockResolvedValue({ domains: [], people: [] })
     show({
       domains: [],
-      people: [{ actor: 'xmpp:troll@chat.example', created: 1700000000 }],
+      people: [
+        {
+          actor: 'xmpp:troll@chat.example',
+          name: '',
+          address: '',
+          created: 1700000000,
+        },
+      ],
     })
     fireEvent.change(
       screen.getByRole('textbox', { name: 'Domain or person to block' }),

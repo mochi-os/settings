@@ -19,13 +19,14 @@ def action_system_networks_key_replace(a):
     servers fetch the new one, and what the old one signed stays verifiable."""
     if not require_admin(a):
         return
-    if not mochi.user.session.reauthenticate(a.input("token", "")):
-        a.error.label(400, "errors.reauthentication_required")
-        return
     domain = a.input("domain", "")
     matrix = (mochi.server.networks().get("networks") or {}).get("matrix") or {}
     if not domain or domain not in [k.get("domain") for k in matrix.get("keys") or []]:
         a.error.label(404, "errors.domain_not_found")
+        return
+    # After the check, since the proof is spent either way.
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        a.error.label(400, "errors.reauthentication_required")
         return
     a.json({"key": mochi.server.key.replace(domain)})
 

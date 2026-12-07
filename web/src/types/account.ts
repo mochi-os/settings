@@ -44,10 +44,24 @@ export interface OtherToken {
   device: string
 }
 
+// A token an app minted for the user (git credentials, a DAV device
+// password, a feed's token), which acts as the user until it expires or is
+// revoked, whatever becomes of the sessions.
+export interface AppToken {
+  hash: string
+  name: string
+  created: number
+  used: number
+  expires: number
+  app: { id: string; name: string }
+}
+
 export interface SessionsResponse {
   sessions: Session[]
   signins: OtherToken[]
   passwords: OtherToken[]
+  // Absent where the server's core cannot list every app's tokens.
+  tokens?: AppToken[]
 }
 
 // Login methods — per-method tri-state, plus the operator policy and

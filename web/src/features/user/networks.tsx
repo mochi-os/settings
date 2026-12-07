@@ -53,6 +53,7 @@ import {
   getErrorMessage,
   localPath,
   naturalCompare,
+  shellClipboardWrite,
   shellNavigateExternal,
   shellNavigateTop,
   toast,
@@ -409,8 +410,6 @@ function AddNameDialog({
   )
 }
 
-// One handle with the names under it: a switch per network, each naming the
-// address switching it on creates.
 // The hosted account a handle has on a network, if any.
 function handleAccount(
   accounts: NetworkAccount[],
@@ -444,6 +443,8 @@ function handleNetworks(
   return [...networks, ...new Set(extra)]
 }
 
+// One handle with the names under it: a switch per network, each naming the
+// address switching it on creates.
 function HandleCard({
   handle,
   children,
@@ -587,10 +588,14 @@ function LinkDialog({
 
   const submit = async () => {
     try {
+      // The consent returns to this page wherever the app is mounted: its
+      // path is a binding, not a constant.
       const answer = await link.mutateAsync({
         type,
         ...fields,
-        ...(target ? { target } : {}),
+        ...(provider?.link.flow === 'oauth'
+          ? { target: target ?? window.location.pathname }
+          : {}),
       })
       // An OAuth provider answers its consent's address; a form provider
       // answers the account, whose url is its profile.
@@ -823,9 +828,6 @@ export function AliasesDialog({
   )
 }
 
-// The labellers a hosted Bluesky account reads beside the server's: each a
-// labelling service on Bluesky by its identifier, whose labels then hide or
-// warn on what the account reads (phase 19).
 // Choosing where posts made from other apps signed in to an account land:
 // one of the user's public feeds, a new one named after the account, or none
 // (decision 42).
@@ -912,6 +914,9 @@ export function HomeDialog({
   )
 }
 
+// The labellers a hosted Bluesky account reads beside the server's: each a
+// labelling service on Bluesky by its identifier, whose labels then hide or
+// warn on what the account reads (phase 19).
 export function LabelersDialog({
   account,
   onOpenChange,
@@ -1005,15 +1010,23 @@ export function MoveDialog({
   const { t } = useLingui()
   const [address, setAddress] = useState('')
   const move = useAccountMove()
-  const handleMove = async () => {
-    try {
-      await move.mutateAsync({ id: account.id, address: address.trim() })
-      toast.success(t`Account moved`)
-      onOpenChange(false)
-    } catch (error) {
-      toast.error(getErrorMessage(error, t`Could not move the account`))
-    }
-  }
+  const stepUp = useStepUp()
+  // The followers are moved for good, so it takes a step-up, whose proof the
+  // move spends.
+  const handleMove = () =>
+    stepUp.request(async (token) => {
+      try {
+        await move.mutateAsync({
+          id: account.id,
+          address: address.trim(),
+          token,
+        })
+        toast.success(t`Account moved`)
+        onOpenChange(false)
+      } catch (error) {
+        toast.error(getErrorMessage(error, t`Could not move the account`))
+      }
+    })
   return (
     <ResponsiveDialog open onOpenChange={onOpenChange}>
       <ResponsiveDialogContent className='sm:max-w-[480px]'>
@@ -1045,7 +1058,7 @@ export function MoveDialog({
           </Button>
           <Button
             disabled={move.isPending || !address.trim()}
-            onClick={() => void handleMove()}
+            onClick={handleMove}
           >
             {move.isPending ? (
               <Loader2 className='size-4 animate-spin' />
@@ -1055,6 +1068,7 @@ export function MoveDialog({
             <Trans>Move</Trans>
           </Button>
         </ResponsiveDialogFooter>
+        {stepUp.dialog}
       </ResponsiveDialogContent>
     </ResponsiveDialog>
   )
@@ -1226,14 +1240,17 @@ function KeysDialog({
     onOpenChange(open)
   }
 
-  const handleReplace = async () => {
-    try {
-      await replace.mutateAsync(account.id)
-      toast.success(t`Keys replaced`)
-    } catch (error) {
-      toast.error(getErrorMessage(error, t`Could not replace the keys`))
-    }
-  }
+  // Replacing changes what the account is known by elsewhere, so it takes a
+  // step-up, as the recovery key does.
+  const handleReplace = () =>
+    stepUp.request(async (token) => {
+      try {
+        await replace.mutateAsync({ id: account.id, token })
+        toast.success(t`Keys replaced`)
+      } catch (error) {
+        toast.error(getErrorMessage(error, t`Could not replace the keys`))
+      }
+    })
   // The key can move the account away, so it takes a step-up, whose proof
   // the request spends.
   const handleRecovery = () =>
@@ -1246,13 +1263,10 @@ function KeysDialog({
         toast.error(getErrorMessage(error, t`Could not make the recovery key`))
       }
     })
+  // Copied inside the click: the shell's frame refuses the Clipboard API.
   const copySecret = async () => {
-    try {
-      await navigator.clipboard.writeText(secret)
-      toast.success(t`Copied`)
-    } catch {
-      toast.error(t`Could not copy`)
-    }
+    if (await shellClipboardWrite(secret)) toast.success(t`Copied`)
+    else toast.error(t`Could not copy`)
   }
 
   return (
@@ -1365,9 +1379,9 @@ function KeysDialog({
           confirmText={t`Replace`}
           icon={<KeyRound className='size-4' />}
           destructive
-          handleConfirm={async () => {
+          handleConfirm={() => {
             setConfirmReplace(false)
-            await handleReplace()
+            handleReplace()
           }}
         />
         <ConfirmDialog
@@ -1417,6 +1431,22 @@ function serverAddress(account: NetworkAccount): string {
     default:
       return domain ? `https://${domain}` : ''
   }
+}
+
+// A value cut to the bytes the server takes, as UTF-8 and never inside a
+// character: core bounds a device name at 100 bytes, which a name in a
+// non-Latin script reaches well before 100 characters.
+function clipBytes(value: string, maximum: number): string {
+  const encoder = new TextEncoder()
+  if (encoder.encode(value).length <= maximum) return value
+  let out = ''
+  let used = 0
+  for (const character of value) {
+    used += encoder.encode(character).length
+    if (used > maximum) break
+    out += character
+  }
+  return out
 }
 
 export function PasswordDialog({
@@ -1482,13 +1512,10 @@ export function PasswordDialog({
         toast.error(getErrorMessage(error, t`Could not make the password`))
       }
     })
+  // Copied inside the click: the shell's frame refuses the Clipboard API.
   const copy = async (value: string) => {
-    try {
-      await navigator.clipboard.writeText(value)
-      toast.success(t`Copied`)
-    } catch {
-      toast.error(t`Could not copy`)
-    }
+    if (await shellClipboardWrite(value)) toast.success(t`Copied`)
+    else toast.error(t`Could not copy`)
   }
 
   return (
@@ -1566,7 +1593,7 @@ export function PasswordDialog({
                 id='password-device'
                 value={name}
                 autoComplete='off'
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) => setName(clipBytes(e.target.value, 100))}
               />
               {homeless && (
                 <>
@@ -2100,6 +2127,7 @@ export function Networks() {
   const release = useHandleRelease()
   const test = useAccountTest()
   const shown = useAccountUpdate()
+  const stepUp = useStepUp()
 
   // The link dialog, open on a network ('' for the first offered) or closed.
   const [linking, setLinking] = useState<string | null>(null)
@@ -2220,11 +2248,11 @@ export function Networks() {
     }
   }
 
-  const handleRemove = async (account: NetworkAccount) => {
+  const removeWith = async (account: NetworkAccount, token?: string) => {
     setBusy(account.id)
     setMoving({ key: account.id, on: false })
     try {
-      await remove.mutateAsync(account.id)
+      await remove.mutateAsync({ id: account.id, token })
       toast.success(t`Account removed`)
       await refetch()
     } catch (err) {
@@ -2235,14 +2263,31 @@ export function Networks() {
     }
   }
 
-  const handleRelease = async (handle: Handle) => {
-    try {
-      await release.mutateAsync({ name: handle.name, domain: handle.domain })
-      toast.success(t`Handle released`)
-    } catch (err) {
-      toast.error(getErrorMessage(err, t`Could not release the handle`))
+  // A hosted account goes with everything it published and its followers,
+  // which signing in again does not bring back, so its removal takes a
+  // step-up; unlinking a linked account leaves all that on its server.
+  const handleRemove = (account: NetworkAccount) => {
+    if (account.hosted) {
+      stepUp.request((token) => void removeWith(account, token))
+    } else {
+      void removeWith(account)
     }
   }
+
+  // The handle's accounts go with it, so its release takes a step-up too.
+  const handleRelease = (handle: Handle) =>
+    stepUp.request(async (token) => {
+      try {
+        await release.mutateAsync({
+          name: handle.name,
+          domain: handle.domain,
+          token,
+        })
+        toast.success(t`Handle released`)
+      } catch (err) {
+        toast.error(getErrorMessage(err, t`Could not release the handle`))
+      }
+    })
 
   // Whether the account is linked from the profile page with rel="me".
   const handleProfile = async (account: NetworkAccount) => {
@@ -2464,7 +2509,7 @@ export function Networks() {
           initial={linking}
           target={
             from.back
-              ? `/settings/user/networks?${new URLSearchParams({ back: from.back })}`
+              ? `${window.location.pathname}?${new URLSearchParams({ back: from.back })}`
               : undefined
           }
           onOpenChange={(open) => {
@@ -2566,10 +2611,10 @@ export function Networks() {
           confirmText={t`Release`}
           icon={<Trash2 className='size-4' />}
           destructive
-          handleConfirm={async () => {
+          handleConfirm={() => {
             const handle = releasing
             setReleasing(null)
-            await handleRelease(handle)
+            handleRelease(handle)
           }}
         />
       )}
@@ -2590,13 +2635,14 @@ export function Networks() {
           confirmText={removing.hosted ? t`Remove` : t`Unlink`}
           icon={<Trash2 className='size-4' />}
           destructive
-          handleConfirm={async () => {
+          handleConfirm={() => {
             const account = removing
             setRemoving(null)
-            await handleRemove(account)
+            handleRemove(account)
           }}
         />
       )}
+      {stepUp.dialog}
     </>
   )
 }

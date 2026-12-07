@@ -16,18 +16,6 @@ def action_accounts_list(a):
     capability = a.input("capability")
     a.json(mochi.account.list(capability))
 
-def action_accounts_get(a):
-    """Get a single connected account"""
-    id = a.input("id")
-    if not id:
-        a.error.label(400, "errors.id_is_required")
-        return
-    result = mochi.account.get(id)
-    if not result:
-        a.error.label(404, "errors.account_not_found")
-        return
-    a.json(result)
-
 def action_accounts_add(a):
     """Add a new connected account"""
     type = a.input("type")
@@ -94,6 +82,14 @@ def action_accounts_add(a):
         # cannot accept an address the add would then reject, or the reverse.
         if value and field.get("type") == "email" and not mochi.text.valid(value, "email"):
             return a.error.label(400, "errors.field_invalid", field=shown)
+        # A server's address as core takes one (account_address_valid): a
+        # scheme it can reach, then the URL's characters. The add form's
+        # field is plain text, and a core from before this refusal was
+        # translated aborts with a server error.
+        if value and field.get("type") == "url":
+            address = value.strip()
+            if not (address.startswith("https://") or address.startswith("http://")) or not mochi.text.valid(address, "url"):
+                return a.error.label(400, "errors.field_invalid", field=shown)
 
     # The browser provider declares no fields at all - its endpoint comes from
     # the JavaScript push subscription rather than a form - so the loop above
@@ -190,18 +186,26 @@ def action_accounts_default(a):
     mochi.account.update(id, default=type)
     a.json({"ok": True})
 
+def account_remove(id):
+    """Remove an account with what the notifications hold of it: its
+    destination rows and queued push payloads, which a bare
+    mochi.account.remove left in every category list and in the push queue
+    on a core from before it announced each removal to the notifications app.
+    Until every server runs that core the removal goes through the
+    notifications service, and straight to core where that does not answer."""
+    removed = mochi.service.call("notifications", "accounts/remove", id=id)
+    if removed == None:
+        return mochi.account.remove(id)
+    return removed
+
 def action_accounts_remove(a):
-    """Remove a connected account. Routed through the notifications service
-    so the account's destination rows and queued push payloads are cleaned
-    with it - a bare mochi.account.remove left ghost destinations in every
-    category list and stale rows in the push queue."""
+    """Remove a connected account, and what the notifications hold of it."""
     id = a.input("id")
     if not id:
         a.error.label(400, "errors.id_is_required")
         return
 
-    result = mochi.service.call("notifications", "accounts/remove", id=id)
-    a.json(result)
+    a.json(account_remove(id))
 
 def action_accounts_verify(a):
     """Verify an account or resend verification code"""
@@ -220,13 +224,6 @@ def action_accounts_verify(a):
         return
     result = mochi.account.verify(id, code)
     a.json(result)
-
-def action_accounts_vapid(a):
-    """Return VAPID public key for browser push subscription"""
-    key = mochi.webpush.key()
-    if not key:
-        return a.error.label(503, "errors.push_notifications_not_available")
-    a.json({"key": key})
 
 def action_accounts_test(a):
     """Test a connected account"""

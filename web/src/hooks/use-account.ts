@@ -67,12 +67,32 @@ export function useAgentName(): (agent: string | undefined) => string {
   const { t } = useLingui()
   return (agent) => {
     const value = agent || ''
+    // The Android client signs in through its HTTP library, which names
+    // itself and nothing else.
+    if (value.startsWith('okhttp/')) return t`Android client`
     if (value.includes('Chrome')) return 'Chrome'
     if (value.includes('Firefox')) return 'Firefox'
     if (value.includes('Safari')) return 'Safari'
     return t`Unknown browser`
   }
 }
+
+// The operating system a session's user-agent names, '' where it names none
+// known here; each is a proper name, the same in every language. Checked in
+// this order since Android's agent also names Linux, and an iPhone's names
+// Mac OS X.
+/* eslint-disable lingui/no-unlocalized-strings -- operating systems' own names, kept in every language */
+export function agentPlatform(agent: string | undefined): string {
+  const value = agent || ''
+  if (value.includes('Android')) return 'Android'
+  if (/iPhone|iPad|iPod/.test(value)) return 'iOS'
+  if (value.includes('CrOS')) return 'ChromeOS'
+  if (value.includes('Windows')) return 'Windows'
+  if (value.includes('Macintosh') || value.includes('Mac OS X')) return 'macOS'
+  if (value.includes('Linux')) return 'Linux'
+  return ''
+}
+/* eslint-enable lingui/no-unlocalized-strings */
 
 // Each query's options are shared by its hook and the route loaders that start
 // it, so a loader's answer is the one the hook mounts on.

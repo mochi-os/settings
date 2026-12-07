@@ -713,7 +713,7 @@ export function SystemUsers() {
             <Trans>Users</Trans>
             {data?.count !== undefined && (
               <span className='text-muted-foreground font-normal'>
-                ({data.count})
+                ({formatNumber(data.count)})
               </span>
             )}
           </div>

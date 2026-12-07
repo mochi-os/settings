@@ -84,13 +84,16 @@ export function useHandleReserve() {
   )
 }
 
+// Step-up gated, since the handle's accounts go with it: token is the proof,
+// spent by this one call.
 export function useHandleRelease() {
-  return useNetworksMutation((data: { name: string; domain: string }) =>
-    requestHelpers.post(
-      endpoints.networks.handleRelease,
-      data,
-      NO_GLOBAL_ERROR_TOAST_CONFIG
-    )
+  return useNetworksMutation(
+    (data: { name: string; domain: string; token: string }) =>
+      requestHelpers.post(
+        endpoints.networks.handleRelease,
+        data,
+        NO_GLOBAL_ERROR_TOAST_CONFIG
+      )
   )
 }
 
@@ -120,11 +123,13 @@ export function useAccountLink() {
   )
 }
 
+// A hosted account's removal is step-up gated: token is the proof, spent by
+// this one call. Unlinking a linked account takes none.
 export function useAccountRemove() {
-  return useNetworksMutation((id: string) =>
+  return useNetworksMutation((data: { id: string; token?: string }) =>
     requestHelpers.post(
       endpoints.networks.accountRemove,
-      { id },
+      data.token ? { id: data.id, token: data.token } : { id: data.id },
       NO_GLOBAL_ERROR_TOAST_CONFIG
     )
   )
@@ -160,10 +165,9 @@ export function useAccountAliases() {
   )
 }
 
-// The labellers a hosted Bluesky account reads, by identifier (phase 19).
-// With create, a new feed replaces previous, the home the page last saw (''
-// for none); a home the account has been given since is kept, so a retry
-// makes no second feed.
+// A hosted account's home feed. With create, a new feed replaces previous,
+// the home the page last saw ('' for none); a home the account has been given
+// since is kept, so a retry makes no second feed.
 export function useAccountHome() {
   return useNetworksMutation(
     (data: { id: string; feed: string; create?: string; previous?: string }) =>
@@ -175,6 +179,7 @@ export function useAccountHome() {
   )
 }
 
+// The labellers a hosted Bluesky account reads, by identifier (phase 19).
 export function useAccountLabelers() {
   return useNetworksMutation((data: { id: string; labelers: string[] }) =>
     requestHelpers.post<NetworkAccount>(
@@ -185,13 +190,16 @@ export function useAccountLabelers() {
   )
 }
 
+// Step-up gated, since the followers are moved for good: token is the proof,
+// spent by this one call.
 export function useAccountMove() {
-  return useNetworksMutation((data: { id: string; address: string }) =>
-    requestHelpers.post<NetworkAccount>(
-      endpoints.networks.accountMove,
-      data,
-      NO_GLOBAL_ERROR_TOAST_CONFIG
-    )
+  return useNetworksMutation(
+    (data: { id: string; address: string; token: string }) =>
+      requestHelpers.post<NetworkAccount>(
+        endpoints.networks.accountMove,
+        data,
+        NO_GLOBAL_ERROR_TOAST_CONFIG
+      )
   )
 }
 
@@ -213,13 +221,15 @@ export function useAccountKeys(id: string | null) {
   })
 }
 
+// Step-up gated, as the recovery key is: token is the proof, spent by this
+// one call.
 export function useAccountKeysReplace() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (id: string) =>
+    mutationFn: (data: { id: string; token: string }) =>
       requestHelpers.post(
         endpoints.networks.accountKeysReplace,
-        { id },
+        data,
         NO_GLOBAL_ERROR_TOAST_CONFIG
       ),
     onSuccess: () => {

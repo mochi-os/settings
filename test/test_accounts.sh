@@ -208,6 +208,15 @@ else
     pass "The malformed address does not reach core as a 500"
 fi
 
+# Test: a calendar server typed without its scheme is refused as a 400, not
+# core's 500 abort (#971). Match on status, not the translated message.
+RESULT=$(settings_curl POST "/-/accounts/add" -d "type=caldav&url=calendar.example.com&username=alice&password=secret&label=No scheme")
+if echo "$RESULT" | grep -qE '"error"|Error 4[0-9][0-9]' && ! echo "$RESULT" | grep -qE 'Error 5[0-9][0-9]|server_error'; then
+    pass "Reject a server address with no scheme"
+else
+    fail "Reject a server address with no scheme" "$(echo "$RESULT" | head -c 160)"
+fi
+
 # Test: type=browser with no push subscription endpoint is a 400, not core's
 # 500.
 RESULT=$(settings_curl POST "/-/accounts/add" -d "type=browser&label=No endpoint")
@@ -278,22 +287,26 @@ fi
 echo ""
 echo "--- Get Account Tests ---"
 
+# One account as the list gives it, by id: the page reads no other way.
+account_of() {
+    settings_curl GET "/-/accounts/list" | python3 -c "
+import sys, json
+try:
+    accounts = json.load(sys.stdin)
+except Exception:
+    accounts = []
+print(json.dumps(next((a for a in accounts if str(a.get('id')) == '$1'), None)))
+" 2>/dev/null
+}
+
 # Test: Get existing account
 if [ -n "$ACCOUNT_ID" ]; then
-    RESULT=$(settings_curl GET "/-/accounts/get?id=$ACCOUNT_ID")
-    if echo "$RESULT" | grep -q '"type":"pushbullet"'; then
+    RESULT=$(account_of "$ACCOUNT_ID")
+    if echo "$RESULT" | grep -q '"type": "pushbullet"'; then
         pass "Get existing account"
     else
         fail "Get existing account" "$RESULT"
     fi
-fi
-
-# Test: Get non-existent account answers not found
-RESULT=$(settings_curl GET "/-/accounts/get?id=99999")
-if echo "$RESULT" | grep -q 'Account not found'; then
-    pass "Get non-existent account answers not found"
-else
-    fail "Get non-existent account answers not found" "$RESULT"
 fi
 
 # ============================================================================
@@ -496,10 +509,10 @@ echo "--- Notify Wiring Tests ---"
 # two can never disagree: an enabled account the notifications service has
 # never heard of looks connected and delivers nothing.
 enabled_of() {
-    settings_curl GET "/-/accounts/get?id=$1" | python3 -c "
+    account_of "$1" | python3 -c "
 import sys, json
 try:
-    print(json.load(sys.stdin).get('enabled', 'missing'))
+    print((json.load(sys.stdin) or {}).get('enabled', 'missing'))
 except Exception:
     print('missing')
 " 2>/dev/null

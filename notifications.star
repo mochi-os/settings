@@ -117,8 +117,12 @@ def action_notifications_topics_delete(a):
     a.json({"ok": True})
 
 def action_notifications_destinations(a):
+    # The service answers every kind, empty or not; nothing at all is a
+    # service that did not answer, which is not a user with no destinations.
     result = mochi.service.call("notifications", "destinations/available")
-    a.json(result or {"accounts": [], "feeds": []})
+    if not result:
+        return a.error.label(502, "errors.notifications_unavailable")
+    a.json(result)
 
 # The user's devices, and forgetting one: its push accounts go with it.
 def action_notifications_devices(a):

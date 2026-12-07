@@ -119,13 +119,14 @@ export function useUpdateDomain() {
   })
 }
 
+// Step-up gated: token is the proof, spent by this one call.
 export function useDeleteDomain() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (domain: string) =>
+    mutationFn: (data: { domain: string; token: string }) =>
       requestHelpers.post(
         endpoints.domains.delete,
-        { domain },
+        data,
         NO_GLOBAL_ERROR_TOAST_CONFIG
       ),
     onSuccess: () => {
@@ -208,10 +209,16 @@ export function useDeleteRoute() {
   })
 }
 
+// Step-up gated: token is the proof, spent by this one call.
 export function useCreateDelegation() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (data: { domain: string; path: string; owner: string }) =>
+    mutationFn: (data: {
+      domain: string
+      path: string
+      owner: string
+      token: string
+    }) =>
       requestHelpers.post(
         endpoints.domains.delegationCreate,
         data,

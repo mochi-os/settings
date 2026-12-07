@@ -94,6 +94,7 @@ msgstr "(jūs)"
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-tree-view.tsx
 msgid "[not set]"
 msgstr "[nenustatyta]"
@@ -127,7 +128,7 @@ msgstr "{0, plural, one {pakeistas # failas} few {pakeisti # failai} many {pakei
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# rezultatas} few {# rezultatai} many {# rezultatų} other {# rezultatų}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -203,10 +204,6 @@ msgstr "{count, plural, one {Rodoma {first}–{last} iš {total} vartotojo vardo
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day}, nuo {from} iki {to}"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "{entityLabel} pavadinimas"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -607,10 +604,6 @@ msgstr "Visi komentarai"
 msgid "All day"
 msgstr "Visą dieną"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "Leisti visiems ieškoti: {entityLabel}"
-
 #: src/features/system/settings.tsx
 msgid "Allow new signups"
 msgstr "Leisti naujas registracijas"
@@ -631,6 +624,11 @@ msgstr "Leisti vartotojams diegti programėles"
 msgid "Allowed"
 msgstr "Leidžiama"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "Gintarinė"
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "Įvyko klaida"
@@ -641,6 +639,7 @@ msgid "An unexpected error occurred"
 msgstr "Įvyko netikėta klaida"
 
 #: src/features/user/connected-accounts.tsx
+#: src/hooks/use-account.ts
 msgid "Android client"
 msgstr "Android klientas"
 
@@ -665,7 +664,12 @@ msgstr "Bet kas, kas prisijungęs"
 msgid "Anything subscribed to this feed will stop receiving it. You can copy a new URL afterwards."
 msgstr "Viskas, kas prenumeruoja šį srautą, nustos jį gauti. Vėliau galėsite nukopijuoti naują URL."
 
+#: src/features/user/sessions.tsx
+msgid "Anything using it will no longer act as you."
+msgstr "Niekas, kas jį naudoja, nebegalės veikti jūsų vardu."
+
 #: src/features/domains/index.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "App"
 msgstr "Programėlė"
@@ -814,6 +818,11 @@ msgstr "Reklamjuostė atnaujinta"
 msgid "Binary file not shown"
 msgstr "Dvejetainis failas nerodomas"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "Juoda"
+
 #: src/features/system/blocks.tsx
 #: src/features/system/reports.tsx
 #: src/features/user/networks.tsx
@@ -831,9 +840,12 @@ msgid "Block {0}?"
 msgstr "Blokuoti {0}?"
 
 #: ../../../lib/web/src/components/member-list.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "Blokuoti {name}"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "Blokuoti narį"
 
 #: src/features/system/reports.tsx
 msgid "Block server {host}"
@@ -874,6 +886,11 @@ msgstr "Užblokuota navigacija į nepatikimą nuorodą"
 #: src/features/system/blocks.tsx
 msgid "Blocks"
 msgstr "Blokai"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "Mėlyna"
 
 #: src/features/system/settings.tsx
 msgid "Bluesky labellers"
@@ -1055,9 +1072,15 @@ msgstr "Pasirinkite failą"
 msgid "Choose language"
 msgstr "Pasirinkite kalbą"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "Klasė"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1067,10 +1090,6 @@ msgstr "Pasirinkite kalbą"
 #: src/features/system/settings.tsx
 msgid "Clear"
 msgstr "Išvalyti"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "Išvalyti viską"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -1098,13 +1117,9 @@ msgstr "Uždaryti paskyrą"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "Uždaryti naviganciją"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "Uždaryti skydelį"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1238,10 +1253,6 @@ msgstr "Turinys nerastas."
 #: ../../../lib/web/src/lib/query-client.ts
 msgid "Content not modified"
 msgstr "Turinys nepakeistas"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "Kontekstinė informacija ir detalės."
 
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 #: src/features/user/networks.tsx
@@ -1379,6 +1390,7 @@ msgid "Could not resolve the report"
 msgstr "Nepavyko išspręsti pranešimo"
 
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Could not revoke"
 msgstr "Nepavyko panaikinti"
 
@@ -1426,10 +1438,6 @@ msgstr "Nepavyko patvirtinti su ta paskyra. Bandykite dar kartą."
 msgid "Create"
 msgstr "Sukurti"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "Sukurti {entityLabel}"
-
 #: src/features/domains/index.tsx
 msgid "Create a TXT record for <0>{record}</0>"
 msgstr "Sukurkite TXT įrašą, skirtą <0>{record}</0>"
@@ -1452,6 +1460,7 @@ msgstr "Sukurti vartotoją"
 #: src/features/user/networks.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Created"
 msgstr "Sukurta"
 
@@ -1459,14 +1468,15 @@ msgstr "Sukurta"
 msgid "Created {field}"
 msgstr "{field} sukurta"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "Dabartinė vieta"
-
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "Pasirinktinis"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "Žydra"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -1672,10 +1682,6 @@ msgstr "Aprašymas"
 msgid "Destinations"
 msgstr "Tikslai"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "Detalių skydelis"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1863,6 +1869,10 @@ msgstr "Atsisiųskite Mochi {latest} ir paleiskite serverį iš naujo"
 msgid "Download your data"
 msgstr "Atsisiųskite savo duomenis"
 
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "Dubliuota"
+
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
@@ -2042,6 +2052,10 @@ msgstr "Nepavyko sukurti delegavimo"
 #: src/features/domains/index.tsx
 msgid "Failed to create domain"
 msgstr "Nepavyko sukurti domeno"
+
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "Nepavyko sukurti elemento"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
@@ -2467,6 +2481,11 @@ msgstr "Google kliento ID"
 msgid "Google client secret"
 msgstr "Google kliento paslaptis"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "Žalia"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
 msgstr "Grupė"
@@ -2512,6 +2531,10 @@ msgstr "Vartotojo vardai"
 #: src/features/system/settings.tsx
 msgid "Handles each user may reserve"
 msgstr "Kiek vartotojo vardų gali rezervuoti kiekvienas vartotojas"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "Šešioliktainis kodas"
 
 #: src/features/user/networks.tsx
 msgid "Hide from profile"
@@ -2572,6 +2595,8 @@ msgid "Hot"
 msgstr "Karšta"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "ID"
 
@@ -2747,6 +2772,7 @@ msgstr "Paskutinė sėkmė"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Last used"
 msgstr "Paskutinį kartą naudotas"
 
@@ -2762,6 +2788,10 @@ msgstr "Teisinis"
 #: src/features/user/networks.tsx
 msgid "Letters and digits only, starting with a letter, 3 to 20 characters"
 msgstr "Tik raidės ir skaitmenys, pradedant raide, nuo 3 iki 20 simbolių"
+
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "Tik raidės, skaičiai, brūkšneliai ir pabraukimai"
 
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
@@ -2794,6 +2824,8 @@ msgid "Linked accounts"
 msgstr "Susietos paskyros"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Nuorodos"
@@ -2963,6 +2995,7 @@ msgid "Members"
 msgstr "Nariai"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "Meniu"
 
@@ -3033,6 +3066,11 @@ msgstr "Pirmadienis"
 msgid "Month"
 msgstr "Mėnuo"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "Daugiau veiksmų"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Daugiau parinkčių"
@@ -3050,6 +3088,11 @@ msgstr "Perkelti Bluesky paskyrą čia"
 #: src/features/user/networks.tsx
 msgid "Move here"
 msgstr "Perkelti čia"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "Perkelti į"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
@@ -3089,6 +3132,7 @@ msgstr "Mano slaptaraktis"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 #: src/features/system/handles.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3097,6 +3141,7 @@ msgstr "Mano slaptaraktis"
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/notifications.tsx
+#: src/features/user/sessions.tsx
 msgid "Name"
 msgstr "Pavadinimas"
 
@@ -3154,6 +3199,8 @@ msgstr "Tinklai"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
@@ -3386,6 +3433,7 @@ msgstr "Peržiūrų nėra"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3499,10 +3547,6 @@ msgstr "Skaičių formatas"
 msgid "Oldest queued message"
 msgstr "Seniausia žinutė eilėje"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "Įjungta"
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
 msgstr "Oi! Puslapis nerastas!"
@@ -3520,7 +3564,6 @@ msgstr "Atidaryti veiksmus"
 msgid "Open menu"
 msgstr "Atidaryti meniu"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "Atidaryti naršymą"
@@ -3571,6 +3614,11 @@ msgstr "Parinkties pavadinimas"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Options"
 msgstr "Parinktys"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "Oranžinė"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
@@ -3720,6 +3768,11 @@ msgctxt "block kind"
 msgid "Person"
 msgstr "Asmuo"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "Rožinė"
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -3809,6 +3862,10 @@ msgstr "Apdorojama…"
 #: src/features/user/networks.tsx
 msgid "Profile"
 msgstr "Profilis"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "Užklausa atstatyta į numatytąją"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
@@ -3914,6 +3971,11 @@ msgstr "Atkūrimo raktas"
 #: src/features/user/networks.tsx
 msgid "Recovery key (unconfirmed)"
 msgstr "Atkūrimo raktas (nepatvirtintas)"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "Raudona"
 
 #: src/features/domains/index.tsx
 msgid "Redirect"
@@ -4029,6 +4091,7 @@ msgstr "Priminimas"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/user/connected-accounts.tsx
@@ -4043,12 +4106,6 @@ msgstr "Šalinti"
 msgid "Remove (re-create on next notification)"
 msgstr "Šalinti (sukurti iš naujo per kitą pranešimą)"
 
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "Šalinti filtrą {0}"
-
 #: src/features/user/networks.tsx
 msgid "Remove {alias}"
 msgstr "Šalinti {alias}"
@@ -4058,7 +4115,6 @@ msgid "Remove {labeler}"
 msgstr "Šalinti {labeler}"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -4097,6 +4153,10 @@ msgstr "Šalinti elementą"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Pašalinti nuorodą"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "Šalinti narį"
 
 #: src/features/system/users.tsx
 msgid "Remove suspension"
@@ -4150,10 +4210,11 @@ msgstr "Pakeisti {replacing} Matrix serverio raktą?"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "Atsakyti"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "Atsakyti {0}"
@@ -4266,6 +4327,8 @@ msgstr "Atstatyti į numatytąjį"
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Revoke"
 msgstr "Panaikinti"
 
@@ -4311,6 +4374,10 @@ msgstr "Panaikinti šį slaptažodį?"
 msgid "Revoke this sign-in?"
 msgstr "Panaikinti šį prisijungimą?"
 
+#: src/features/user/sessions.tsx
+msgid "Revoke this token?"
+msgstr "Panaikinti šį žetoną?"
+
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 msgid "Role"
@@ -4355,12 +4422,9 @@ msgid "RSS access revoked"
 msgstr "RSS prieiga panaikinta"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS srautas"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS URL nukopijuotas į iškarpinę"
 
 #. placeholder {0}: feed.name
 #: src/features/user/notifications.tsx
@@ -4408,7 +4472,6 @@ msgstr "Išsaugokite šiuos kodus"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -4686,6 +4749,11 @@ msgstr "Atsijungiama..."
 msgid "Single line of text only"
 msgstr "Tik viena teksto eilutė"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "Skalūno pilka"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Small"
@@ -4860,6 +4928,11 @@ msgstr "Nuimta"
 #: src/features/domains/index.tsx
 msgid "Target"
 msgstr "Tikslas"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "Žalsvai mėlyna"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
@@ -5116,13 +5189,6 @@ msgstr "Kur"
 msgid "Toggle section"
 msgstr "Perjungti skiltį"
 
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "Perjungti šoninę juostą"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
 msgstr "Perjungti rodinio parinktis"
@@ -5130,6 +5196,14 @@ msgstr "Perjungti rodinio parinktis"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 msgid "Toggle watched filter"
 msgstr "Perjungti stebimų filtrą"
+
+#: src/features/user/sessions.tsx
+msgid "Token revoked"
+msgstr "Žetonas panaikintas"
+
+#: src/features/user/sessions.tsx
+msgid "Tokens"
+msgstr "Žetonai"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Too many requests"
@@ -5260,9 +5334,10 @@ msgstr "Vienetai"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5472,6 +5547,11 @@ msgstr "Peržiūrėti ir redaguoti elemento detales"
 msgid "View controls"
 msgstr "Rodinio valdikliai"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "Violetinė"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Balso įrašymas šioje naršyklėje nepalaikomas"
@@ -5488,7 +5568,6 @@ msgid "Watch"
 msgstr "Stebėti"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "Stebima"
 
@@ -5513,6 +5592,11 @@ msgstr "Trečiadienis"
 #: src/features/user/preferences.tsx
 msgid "Week starts on"
 msgstr "Savaitė prasideda"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "Balta"
 
 #: src/features/system/status.tsx
 #: src/features/system/status.tsx

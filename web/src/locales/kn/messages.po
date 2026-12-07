@@ -94,6 +94,7 @@ msgstr "(ನೀವು)"
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-tree-view.tsx
 msgid "[not set]"
 msgstr "[ಸಜ್ಜುಗೊಳಿಸಿಲ್ಲ]"
@@ -127,7 +128,7 @@ msgstr "{0, plural, one {# ಫೈಲ್ ಬದಲಾಗಿದೆ} other {# ಫ�
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# ಫಲಿತಾಂಶ} other {# ಫಲಿತಾಂಶಗಳು}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -203,10 +204,6 @@ msgstr "{count, plural, one {{total} ಬಳಕೆದಾರಹೆಸರಿನಲ�
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day}, {from} ರಿಂದ {to} ವರೆಗೆ"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "{entityLabel} ಹೆಸರು"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -607,10 +604,6 @@ msgstr "ಎಲ್ಲಾ ಕಾಮೆಂಟ್‌ಗಳು"
 msgid "All day"
 msgstr "ಇಡೀ ದಿನ"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "{entityLabel} ಅನ್ನು ಯಾರಾದರೂ ಹುಡುಕಲು ಅನುಮತಿಸಿ"
-
 #: src/features/system/settings.tsx
 msgid "Allow new signups"
 msgstr "ಹೊಸ ಸೈನ್‌ಅಪ್‌ಗಳನ್ನು ಅನುಮತಿಸಿ"
@@ -631,6 +624,11 @@ msgstr "ಬಳಕೆದಾರರಿಗೆ ಆ್ಯಪ್‌ಗಳನ್ನು �
 msgid "Allowed"
 msgstr "ಅನುಮತಿಸಲಾಗಿದೆ"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "ಅಂಬರ್"
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "ದೋಷ ಸಂಭವಿಸಿದೆ"
@@ -641,6 +639,7 @@ msgid "An unexpected error occurred"
 msgstr "ಅನಿರೀಕ್ಷಿತ ದೋಷ ಸಂಭವಿಸಿದೆ"
 
 #: src/features/user/connected-accounts.tsx
+#: src/hooks/use-account.ts
 msgid "Android client"
 msgstr "Android ಕ್ಲೈಂಟ್"
 
@@ -665,7 +664,12 @@ msgstr "ಲಾಗಿನ್ ಆಗಿರುವ ಯಾರಾದರೂ"
 msgid "Anything subscribed to this feed will stop receiving it. You can copy a new URL afterwards."
 msgstr "ಈ ಫೀಡ್‌ಗೆ ಚಂದಾದಾರರಾದ ಎಲ್ಲವೂ ಅದನ್ನು ಸ್ವೀಕರಿಸುವುದನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ. ನಂತರ ನೀವು ಹೊಸ URL ಅನ್ನು ನಕಲಿಸಬಹುದು."
 
+#: src/features/user/sessions.tsx
+msgid "Anything using it will no longer act as you."
+msgstr "ಇದನ್ನು ಬಳಸುವ ಯಾವುದೂ ಇನ್ನು ಮುಂದೆ ನಿಮ್ಮ ಪರವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ."
+
 #: src/features/domains/index.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "App"
 msgstr "ಆ್ಯಪ್"
@@ -814,6 +818,11 @@ msgstr "ಬ್ಯಾನರ್ ನವೀಕರಿಸಲಾಗಿದೆ"
 msgid "Binary file not shown"
 msgstr "ಬೈನರಿ ಫೈಲ್ ತೋರಿಸಲಾಗಿಲ್ಲ"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "ಕಪ್ಪು"
+
 #: src/features/system/blocks.tsx
 #: src/features/system/reports.tsx
 #: src/features/user/networks.tsx
@@ -831,9 +840,12 @@ msgid "Block {0}?"
 msgstr "{0} ಅನ್ನು ನಿರ್ಬಂಧಿಸಬೇಕೇ?"
 
 #: ../../../lib/web/src/components/member-list.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "{name} ಅವರನ್ನು ನಿರ್ಬಂಧಿಸಿ"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "ಸದಸ್ಯರನ್ನು ನಿರ್ಬಂಧಿಸಿ"
 
 #: src/features/system/reports.tsx
 msgid "Block server {host}"
@@ -874,6 +886,11 @@ msgstr "ವಿಶ್ವಾಸಾರ್ಹವಲ್ಲದ ಲಿಂಕ್‌ಗ�
 #: src/features/system/blocks.tsx
 msgid "Blocks"
 msgstr "ತಡೆಯುತ್ತದೆ"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "ನೀಲಿ"
 
 #: src/features/system/settings.tsx
 msgid "Bluesky labellers"
@@ -1055,9 +1072,15 @@ msgstr "ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ"
 msgid "Choose language"
 msgstr "ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "ವರ್ಗ"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1067,10 +1090,6 @@ msgstr "ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ"
 #: src/features/system/settings.tsx
 msgid "Clear"
 msgstr "ತೆರವುಗೊಳಿಸಿ"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "ಎಲ್ಲವನ್ನೂ ತೆರವುಗೊಳಿಸಿ"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -1098,13 +1117,9 @@ msgstr "ಖಾತೆ ಮುಚ್ಚಿ"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "ನ್ಯಾವಿಗೇಶನ್ ಮುಚ್ಚಿ"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "ಪ್ಯಾನಲ್ ಮುಚ್ಚಿ"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1238,10 +1253,6 @@ msgstr "ವಿಷಯ ಕಂಡುಬಂದಿಲ್ಲ."
 #: ../../../lib/web/src/lib/query-client.ts
 msgid "Content not modified"
 msgstr "ವಿಷಯ ಮಾರ್ಪಡಿಸಲಾಗಿಲ್ಲ"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "ಸಂದರ್ಭಾನುಸಾರ ಮಾಹಿತಿ ಮತ್ತು ವಿವರಗಳು."
 
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 #: src/features/user/networks.tsx
@@ -1379,6 +1390,7 @@ msgid "Could not resolve the report"
 msgstr "ರಿಪೋರ್ಟ್ ಅನ್ನು ಪರಿಹರಿಸಲಾಗಲಿಲ್ಲ"
 
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Could not revoke"
 msgstr "ಹಿಂಪಡೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ"
 
@@ -1426,10 +1438,6 @@ msgstr "ಆ ಖಾತೆಯೊಂದಿಗೆ ಪರಿಶೀಲಿಸಲು ಸ
 msgid "Create"
 msgstr "ರಚಿಸಿ"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "{entityLabel} ರಚಿಸಿ"
-
 #: src/features/domains/index.tsx
 msgid "Create a TXT record for <0>{record}</0>"
 msgstr "<0>{record}</0> ಗಾಗಿ TXT ರೆಕಾರ್ಡ್ ರಚಿಸಿ"
@@ -1452,6 +1460,7 @@ msgstr "ಬಳಕೆದಾರ ರಚಿಸಿ"
 #: src/features/user/networks.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Created"
 msgstr "ರಚಿಸಲಾಗಿದೆ"
 
@@ -1459,14 +1468,15 @@ msgstr "ರಚಿಸಲಾಗಿದೆ"
 msgid "Created {field}"
 msgstr "{field} ರಚಿಸಲಾಗಿದೆ"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "ಪ್ರಸ್ತುತ ಸ್ಥಳ"
-
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "ಕಸ್ಟಮ್"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "ಸಯಾನ್"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -1672,10 +1682,6 @@ msgstr "ವಿವರಣೆ"
 msgid "Destinations"
 msgstr "ಗಮ್ಯಸ್ಥಾನಗಳು"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "ವಿವರಗಳ ಪ್ಯಾನೆಲ್"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1863,6 +1869,10 @@ msgstr "Mochi {latest} ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಮತ್ತು 
 msgid "Download your data"
 msgstr "ನಿಮ್ಮ ಡೇಟಾ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
 
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "ರಿಂದ ನಕಲಿಸಲಾಗಿದೆ"
+
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
@@ -2042,6 +2052,10 @@ msgstr "ಡೆಲಿಗೇಶನ್ ರಚಿಸಲು ವಿಫಲವಾಗಿ�
 #: src/features/domains/index.tsx
 msgid "Failed to create domain"
 msgstr "ಡೊಮೇನ್ ರಚಿಸಲು ವಿಫಲವಾಗಿದೆ"
+
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "ಐಟಂ ರಚಿಸಲು ವಿಫಲವಾಗಿದೆ"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
@@ -2467,6 +2481,11 @@ msgstr "Google ಕ್ಲೈಂಟ್ ID"
 msgid "Google client secret"
 msgstr "Google ಕ್ಲೈಂಟ್ ಸೀಕ್ರೆಟ್"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "ಹಸಿರು"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
 msgstr "ಗುಂಪು"
@@ -2512,6 +2531,10 @@ msgstr "ಬಳಕೆದಾರಹೆಸರುಗಳು"
 #: src/features/system/settings.tsx
 msgid "Handles each user may reserve"
 msgstr "ಪ್ರತಿ ಬಳಕೆದಾರರು ಕಾಯ್ದಿರಿಸಬಹುದಾದ ಬಳಕೆದಾರಹೆಸರುಗಳು"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "ಹೆಕ್ಸ್ ಕೋಡ್"
 
 #: src/features/user/networks.tsx
 msgid "Hide from profile"
@@ -2572,6 +2595,8 @@ msgid "Hot"
 msgstr "ಹಾಟ್"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "ಐಡಿ"
 
@@ -2747,6 +2772,7 @@ msgstr "ಕೊನೆಯ ಯಶಸ್ಸು"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Last used"
 msgstr "ಕೊನೆಯದಾಗಿ ಬಳಸಲಾಗಿದೆ"
 
@@ -2762,6 +2788,10 @@ msgstr "ಕಾನೂನು"
 #: src/features/user/networks.tsx
 msgid "Letters and digits only, starting with a letter, 3 to 20 characters"
 msgstr "ಲ್ಯಾಟಿನ್ ಅಕ್ಷರಗಳು ಮತ್ತು ಅಂಕಿಗಳು ಮಾತ್ರ, ಅಕ್ಷರದಿಂದ ಪ್ರಾರಂಭವಾಗಬೇಕು, 3 ರಿಂದ 20 ಅಕ್ಷರಗಳು"
+
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "ಅಕ್ಷರಗಳು, ಸಂಖ್ಯೆಗಳು, ಹೈಫನ್‌ಗಳು ಮತ್ತು ಅಂಡರ್‌ಸ್ಕೋರ್‌ಗಳು ಮಾತ್ರ"
 
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
@@ -2794,6 +2824,8 @@ msgid "Linked accounts"
 msgstr "ಲಿಂಕ್ ಮಾಡಿದ ಖಾತೆಗಳು"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "ಲಿಂಕ್‌ಗಳು"
@@ -2963,6 +2995,7 @@ msgid "Members"
 msgstr "ಸದಸ್ಯರು"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "ಮೆನು"
 
@@ -3033,6 +3066,11 @@ msgstr "ಸೋಮವಾರ"
 msgid "Month"
 msgstr "ತಿಂಗಳು"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "ಹೆಚ್ಚಿನ ಕ್ರಿಯೆಗಳು"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "ಹೆಚ್ಚಿನ ಆಯ್ಕೆಗಳು"
@@ -3049,6 +3087,11 @@ msgstr "Bluesky ಖಾತೆಯನ್ನು ಇಲ್ಲಿಗೆ ಸರಿಸ�
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Move here"
+msgstr "ಇಲ್ಲಿಗೆ ಸರಿಸಿ"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
 msgstr "ಇಲ್ಲಿಗೆ ಸರಿಸಿ"
 
 #: src/features/user/networks.tsx
@@ -3089,6 +3132,7 @@ msgstr "ನನ್ನ ಪಾಸ್‌ಕೀ"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 #: src/features/system/handles.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3097,6 +3141,7 @@ msgstr "ನನ್ನ ಪಾಸ್‌ಕೀ"
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/notifications.tsx
+#: src/features/user/sessions.tsx
 msgid "Name"
 msgstr "ಹೆಸರು"
 
@@ -3154,6 +3199,8 @@ msgstr "ನೆಟ್‌ವರ್ಕ್‌ಗಳು"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
@@ -3386,6 +3433,7 @@ msgstr "ಯಾವುದೇ ವೀಕ್ಷಣೆಗಳಿಲ್ಲ"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3499,10 +3547,6 @@ msgstr "ಸಂಖ್ಯೆ ಫಾರ್ಮ್ಯಾಟ್"
 msgid "Oldest queued message"
 msgstr "ಸರದಿಯಲ್ಲಿರುವ ಅತ್ಯಂತ ಹಳೆಯ ಸಂದೇಶ"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "ಆನ್"
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
 msgstr "ಓ! ಪುಟ ಸಿಗಲಿಲ್ಲ!"
@@ -3520,7 +3564,6 @@ msgstr "ಕ್ರಿಯೆಗಳನ್ನು ತೆರೆಯಿರಿ"
 msgid "Open menu"
 msgstr "ಮೆನು ತೆರೆಯಿರಿ"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "ನ್ಯಾವಿಗೇಶನ್ ತೆರೆಯಿರಿ"
@@ -3571,6 +3614,11 @@ msgstr "ಆಯ್ಕೆ ಹೆಸರು"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Options"
 msgstr "ಆಯ್ಕೆಗಳು"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "ಕಿತ್ತಳೆ"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
@@ -3720,6 +3768,11 @@ msgctxt "block kind"
 msgid "Person"
 msgstr "ವ್ಯಕ್ತಿ"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "ಗುಲಾಬಿ"
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -3809,6 +3862,10 @@ msgstr "ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಲಾಗುತ್ತಿದೆ
 #: src/features/user/networks.tsx
 msgid "Profile"
 msgstr "ಪ್ರೊಫೈಲ್"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "ಪ್ರಾಂಪ್ಟ್ ಅನ್ನು ಡೀಫಾಲ್ಟ್‌ಗೆ ರೀಸೆಟ್ ಮಾಡಲಾಗಿದೆ"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
@@ -3914,6 +3971,11 @@ msgstr "ರಿಕವರಿ ಕೀ"
 #: src/features/user/networks.tsx
 msgid "Recovery key (unconfirmed)"
 msgstr "ರಿಕವರಿ ಕೀ (ದೃಢೀಕರಿಸದ)"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "ಕೆಂಪು"
 
 #: src/features/domains/index.tsx
 msgid "Redirect"
@@ -4029,6 +4091,7 @@ msgstr "ಜ್ಞಾಪನೆ"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/user/connected-accounts.tsx
@@ -4043,12 +4106,6 @@ msgstr "ತೆಗೆದುಹಾಕಿ"
 msgid "Remove (re-create on next notification)"
 msgstr "ತೆಗೆದುಹಾಕಿ (ಮುಂದಿನ ನೋಟಿಫಿಕೇಶನ್‌ನಲ್ಲಿ ಮರು-ರಚಿಸಿ)"
 
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "{0} ಫಿಲ್ಟರ್ ತೆಗೆದುಹಾಕಿ"
-
 #: src/features/user/networks.tsx
 msgid "Remove {alias}"
 msgstr "{alias} ತೆಗೆದುಹಾಕಿ"
@@ -4058,7 +4115,6 @@ msgid "Remove {labeler}"
 msgstr "{labeler} ತೆಗೆದುಹಾಕಿ"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -4097,6 +4153,10 @@ msgstr "ಐಟಂ ತೆಗೆದುಹಾಕಿ"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "ಲಿಂಕ್ ತೆಗೆದುಹಾಕಿ"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "ಸದಸ್ಯರನ್ನು ತೆಗೆದುಹಾಕಿ"
 
 #: src/features/system/users.tsx
 msgid "Remove suspension"
@@ -4150,10 +4210,11 @@ msgstr "{replacing} ಗಾಗಿ Matrix ಸರ್ವರ್ ಕೀ ಬದಲಿ�
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "ರಿಪ್ಲೈ"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "{0} ಗೆ ಪ್ರತ್ಯುತ್ತರ"
@@ -4266,6 +4327,8 @@ msgstr "ಡೀಫಾಲ್ಟ್‌ಗೆ ಮರಳಿಸಿ"
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Revoke"
 msgstr "ಹಿಂಪಡೆಯಿರಿ"
 
@@ -4311,6 +4374,10 @@ msgstr "ಈ ಪಾಸ್‌ವರ್ಡ್ ಹಿಂಪಡೆಯಬೇಕೆ?"
 msgid "Revoke this sign-in?"
 msgstr "ಈ ಸೈನ್-ಇನ್ ಹಿಂಪಡೆಯಬೇಕೆ?"
 
+#: src/features/user/sessions.tsx
+msgid "Revoke this token?"
+msgstr "ಈ ಟೋಕನ್ ಹಿಂಪಡೆಯಬೇಕೆ?"
+
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 msgid "Role"
@@ -4355,12 +4422,9 @@ msgid "RSS access revoked"
 msgstr "RSS ಪ್ರವೇಶವನ್ನು ಹಿಂಪಡೆಯಲಾಗಿದೆ"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS ಫೀಡ್"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS URL ಅನ್ನು ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ಕಾಪಿ ಮಾಡಲಾಗಿದೆ"
 
 #. placeholder {0}: feed.name
 #: src/features/user/notifications.tsx
@@ -4408,7 +4472,6 @@ msgstr "ಈ ಕೋಡ್‌ಗಳನ್ನು ಉಳಿಸಿ"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -4686,6 +4749,11 @@ msgstr "ಸೈನ್ ಔಟ್ ಮಾಡಲಾಗುತ್ತಿದೆ..."
 msgid "Single line of text only"
 msgstr "ಒಂದೇ ಸಾಲಿನ ಪಠ್ಯ ಮಾತ್ರ"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "ಸ್ಲೇಟ್"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Small"
@@ -4860,6 +4928,11 @@ msgstr "ಕೆಳಗಿಳಿಸಲಾಗಿದೆ"
 #: src/features/domains/index.tsx
 msgid "Target"
 msgstr "ಗುರಿ"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "ಟೀಲ್"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
@@ -5116,13 +5189,6 @@ msgstr "ಗೆ"
 msgid "Toggle section"
 msgstr "ವಿಭಾಗವನ್ನು ಟಾಗಲ್ ಮಾಡಿ"
 
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "ಸೈಡ್‌ಬಾರ್ ಟಾಗಲ್ ಮಾಡಿ"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
 msgstr "ವೀಕ್ಷಣೆ ಆಯ್ಕೆಗಳನ್ನು ಬದಲಾಯಿಸಿ"
@@ -5130,6 +5196,14 @@ msgstr "ವೀಕ್ಷಣೆ ಆಯ್ಕೆಗಳನ್ನು ಬದಲಾಯ�
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 msgid "Toggle watched filter"
 msgstr "ವೀಕ್ಷಿತ ಫಿಲ್ಟರ್ ಟಾಗಲ್ ಮಾಡಿ"
+
+#: src/features/user/sessions.tsx
+msgid "Token revoked"
+msgstr "ಟೋಕನ್ ಹಿಂಪಡೆಯಲಾಗಿದೆ"
+
+#: src/features/user/sessions.tsx
+msgid "Tokens"
+msgstr "ಟೋಕನ್‌ಗಳು"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Too many requests"
@@ -5260,9 +5334,10 @@ msgstr "ಯೂನಿಟ್‌ಗಳು"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5472,6 +5547,11 @@ msgstr "ಐಟಂ ವಿವರಗಳನ್ನು ವೀಕ್ಷಿಸಿ ಮತ
 msgid "View controls"
 msgstr "ನಿಯಂತ್ರಣಗಳನ್ನು ವೀಕ್ಷಿಸಿ"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "ನೇರಳೆ"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ರೆಕಾರ್ಡಿಂಗ್ ಬೆಂಬಲಿತವಿಲ್ಲ"
@@ -5488,7 +5568,6 @@ msgid "Watch"
 msgstr "ವೀಕ್ಷಿಸಿ"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "ವೀಕ್ಷಿಸಲಾಗಿದೆ"
 
@@ -5513,6 +5592,11 @@ msgstr "ಬುಧವಾರ"
 #: src/features/user/preferences.tsx
 msgid "Week starts on"
 msgstr "ವಾರವು ಪ್ರಾರಂಭವಾಗುತ್ತದೆ"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "ಬಿಳಿ"
 
 #: src/features/system/status.tsx
 #: src/features/system/status.tsx

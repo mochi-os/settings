@@ -94,6 +94,7 @@ msgstr "(ty)"
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-tree-view.tsx
 msgid "[not set]"
 msgstr "[nie ustawiono]"
@@ -127,7 +128,7 @@ msgstr "{0, plural, one {# plik zmieniony} few {# pliki zmienione} many {# plik�
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# wynik} few {# wyniki} many {# wyników} other {# wyniku}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -203,10 +204,6 @@ msgstr "{count, plural, one {Wyświetlanie {first}–{last} z {total} pseudonimu
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day}, od {from} do {to}"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "Nazwa {entityLabel}"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -607,10 +604,6 @@ msgstr "Wszystkie komentarze"
 msgid "All day"
 msgstr "Cały dzień"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "Pozwól każdemu wyszukać {entityLabel}"
-
 #: src/features/system/settings.tsx
 msgid "Allow new signups"
 msgstr "Zezwól na nowe rejestracje"
@@ -631,6 +624,11 @@ msgstr "Zezwól użytkownikom instalować aplikacje"
 msgid "Allowed"
 msgstr "Dozwolone"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "Bursztynowy"
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "Wystąpił błąd"
@@ -641,6 +639,7 @@ msgid "An unexpected error occurred"
 msgstr "Wystąpił nieoczekiwany błąd"
 
 #: src/features/user/connected-accounts.tsx
+#: src/hooks/use-account.ts
 msgid "Android client"
 msgstr "Klient Android"
 
@@ -665,7 +664,12 @@ msgstr "Każdy, kto jest zalogowany"
 msgid "Anything subscribed to this feed will stop receiving it. You can copy a new URL afterwards."
 msgstr "Wszystko, co subskrybuje ten kanał, przestanie go otrzymywać. Potem możesz skopiować nowy adres URL."
 
+#: src/features/user/sessions.tsx
+msgid "Anything using it will no longer act as you."
+msgstr "Nic, co go używa, nie będzie już mogło działać w Twoim imieniu."
+
 #: src/features/domains/index.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "App"
 msgstr "Aplikacja"
@@ -814,6 +818,11 @@ msgstr "Banner zaktualizowany"
 msgid "Binary file not shown"
 msgstr "Plik binarny nie jest wyświetlany"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "Czarny"
+
 #: src/features/system/blocks.tsx
 #: src/features/system/reports.tsx
 #: src/features/user/networks.tsx
@@ -831,9 +840,12 @@ msgid "Block {0}?"
 msgstr "Zablokuj {0}?"
 
 #: ../../../lib/web/src/components/member-list.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "Zablokuj {name}"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "Zablokuj członka"
 
 #: src/features/system/reports.tsx
 msgid "Block server {host}"
@@ -874,6 +886,11 @@ msgstr "Zablokowano nawigację do niezaufanego linku"
 #: src/features/system/blocks.tsx
 msgid "Blocks"
 msgstr "Blokuje"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "Niebieski"
 
 #: src/features/system/settings.tsx
 msgid "Bluesky labellers"
@@ -1055,9 +1072,15 @@ msgstr "Wybierz plik"
 msgid "Choose language"
 msgstr "Wybierz język"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "Klasa"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1067,10 +1090,6 @@ msgstr "Wybierz język"
 #: src/features/system/settings.tsx
 msgid "Clear"
 msgstr "Wyczyść"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "Wyczyść wszystko"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -1098,13 +1117,9 @@ msgstr "Zamknij konto"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "Zamknij nawigację"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "Zamknij panel"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1238,10 +1253,6 @@ msgstr "Nie znaleziono treści."
 #: ../../../lib/web/src/lib/query-client.ts
 msgid "Content not modified"
 msgstr "Treść niezmodyfikowana"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "Informacje kontekstowe i szczegóły."
 
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 #: src/features/user/networks.tsx
@@ -1379,6 +1390,7 @@ msgid "Could not resolve the report"
 msgstr "Nie udało się rozwiązać zgłoszenia"
 
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Could not revoke"
 msgstr "Nie udało się odwołać"
 
@@ -1426,10 +1438,6 @@ msgstr "Nie udało się zweryfikować przy użyciu tego konta. Spróbuj ponownie
 msgid "Create"
 msgstr "Utwórz"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "Utwórz {entityLabel}"
-
 #: src/features/domains/index.tsx
 msgid "Create a TXT record for <0>{record}</0>"
 msgstr "Utwórz rekord TXT dla <0>{record}</0>"
@@ -1452,6 +1460,7 @@ msgstr "Utwórz użytkownika"
 #: src/features/user/networks.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Created"
 msgstr "Utworzone"
 
@@ -1459,14 +1468,15 @@ msgstr "Utworzone"
 msgid "Created {field}"
 msgstr "Utworzono {field}"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "Bieżąca lokalizacja"
-
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "Niestandardowy"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "Cyjan"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -1672,10 +1682,6 @@ msgstr "Opis"
 msgid "Destinations"
 msgstr "Miejsca docelowe"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "Panel szczegółów"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1863,6 +1869,10 @@ msgstr "Pobierz Mochi {latest} i zrestartuj serwer"
 msgid "Download your data"
 msgstr "Pobierz swoje dane"
 
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "Zduplikowane przez"
+
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
@@ -2042,6 +2052,10 @@ msgstr "Nie udało się utworzyć delegacji"
 #: src/features/domains/index.tsx
 msgid "Failed to create domain"
 msgstr "Nie udało się utworzyć domeny"
+
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "Nie udało się utworzyć elementu"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
@@ -2467,6 +2481,11 @@ msgstr "ID klienta Google"
 msgid "Google client secret"
 msgstr "Sekret klienta Google"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "Zielony"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
 msgstr "Grupa"
@@ -2512,6 +2531,10 @@ msgstr "Pseudonimy"
 #: src/features/system/settings.tsx
 msgid "Handles each user may reserve"
 msgstr "Liczba pseudonimów, które może zarezerwować każdy użytkownik"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "Kod szesnastkowy"
 
 #: src/features/user/networks.tsx
 msgid "Hide from profile"
@@ -2572,6 +2595,8 @@ msgid "Hot"
 msgstr "Popularne"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "ID"
 
@@ -2747,6 +2772,7 @@ msgstr "Ostatni sukces"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Last used"
 msgstr "Ostatnio używane"
 
@@ -2762,6 +2788,10 @@ msgstr "Prawne"
 #: src/features/user/networks.tsx
 msgid "Letters and digits only, starting with a letter, 3 to 20 characters"
 msgstr "Tylko litery i cyfry, na początku litera, od 3 do 20 znaków"
+
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "Tylko litery, cyfry, łączniki i podkreślenia"
 
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
@@ -2794,6 +2824,8 @@ msgid "Linked accounts"
 msgstr "Połączone konta"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Linki"
@@ -2963,6 +2995,7 @@ msgid "Members"
 msgstr "Członkowie"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "Menu"
 
@@ -3033,6 +3066,11 @@ msgstr "Poniedziałek"
 msgid "Month"
 msgstr "Miesiąc"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "Więcej akcji"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Więcej opcji"
@@ -3050,6 +3088,11 @@ msgstr "Przenieś tu konto Bluesky"
 #: src/features/user/networks.tsx
 msgid "Move here"
 msgstr "Przenieś tutaj"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "Przenieś do"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
@@ -3089,6 +3132,7 @@ msgstr "Mój klucz dostępu"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 #: src/features/system/handles.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3097,6 +3141,7 @@ msgstr "Mój klucz dostępu"
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/notifications.tsx
+#: src/features/user/sessions.tsx
 msgid "Name"
 msgstr "Nazwa"
 
@@ -3154,6 +3199,8 @@ msgstr "Sieci"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
@@ -3386,6 +3433,7 @@ msgstr "Brak wyświetleń"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3499,10 +3547,6 @@ msgstr "Format liczb"
 msgid "Oldest queued message"
 msgstr "Najstarsza wiadomość w kolejce"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "Wł."
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
 msgstr "Ups! Nie znaleziono strony!"
@@ -3520,7 +3564,6 @@ msgstr "Otwórz akcje"
 msgid "Open menu"
 msgstr "Otwórz menu"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "Otwórz nawigację"
@@ -3571,6 +3614,11 @@ msgstr "Nazwa opcji"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Options"
 msgstr "Opcje"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "Pomarańczowy"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
@@ -3720,6 +3768,11 @@ msgctxt "block kind"
 msgid "Person"
 msgstr "Osoba"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "Różowy"
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -3809,6 +3862,10 @@ msgstr "Przetwarzanie…"
 #: src/features/user/networks.tsx
 msgid "Profile"
 msgstr "Profil"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "Przywrócono domyślny prompt"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
@@ -3914,6 +3971,11 @@ msgstr "Klucz odzyskiwania"
 #: src/features/user/networks.tsx
 msgid "Recovery key (unconfirmed)"
 msgstr "Klucz odzyskiwania (niepotwierdzony)"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "Czerwony"
 
 #: src/features/domains/index.tsx
 msgid "Redirect"
@@ -4029,6 +4091,7 @@ msgstr "Przypomnienie"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/user/connected-accounts.tsx
@@ -4043,12 +4106,6 @@ msgstr "Usuń"
 msgid "Remove (re-create on next notification)"
 msgstr "Usuń (utwórz ponownie przy następnym powiadomieniu)"
 
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "Usuń filtr {0}"
-
 #: src/features/user/networks.tsx
 msgid "Remove {alias}"
 msgstr "Usuń {alias}"
@@ -4058,7 +4115,6 @@ msgid "Remove {labeler}"
 msgstr "Usuń {labeler}"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -4097,6 +4153,10 @@ msgstr "Usuń element"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Usuń link"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "Usuń członka"
 
 #: src/features/system/users.tsx
 msgid "Remove suspension"
@@ -4150,10 +4210,11 @@ msgstr "Zastąpić klucz serwera Matrix dla {replacing}?"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "Odpowiedz"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "Odpowiedz {0}"
@@ -4266,6 +4327,8 @@ msgstr "Przywróć domyślne"
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Revoke"
 msgstr "Odwołaj"
 
@@ -4311,6 +4374,10 @@ msgstr "Odwołać to hasło?"
 msgid "Revoke this sign-in?"
 msgstr "Odwołać to logowanie?"
 
+#: src/features/user/sessions.tsx
+msgid "Revoke this token?"
+msgstr "Odwołać ten token?"
+
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 msgid "Role"
@@ -4355,12 +4422,9 @@ msgid "RSS access revoked"
 msgstr "Dostęp RSS cofnięty"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "Kanał RSS"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "Skopiowano adres URL RSS do schowka"
 
 #. placeholder {0}: feed.name
 #: src/features/user/notifications.tsx
@@ -4408,7 +4472,6 @@ msgstr "Zapisz te kody"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -4686,6 +4749,11 @@ msgstr "Wylogowywanie..."
 msgid "Single line of text only"
 msgstr "Tylko jeden wiersz tekstu"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "Łupkowy"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Small"
@@ -4860,6 +4928,11 @@ msgstr "Zdjęte"
 #: src/features/domains/index.tsx
 msgid "Target"
 msgstr "Cel"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "Morski"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
@@ -5116,13 +5189,6 @@ msgstr "Dokąd"
 msgid "Toggle section"
 msgstr "Przełącz sekcję"
 
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "Przełącz pasek boczny"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
 msgstr "Przełącz opcje widoku"
@@ -5130,6 +5196,14 @@ msgstr "Przełącz opcje widoku"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 msgid "Toggle watched filter"
 msgstr "Przełącz filtr obserwowanych"
+
+#: src/features/user/sessions.tsx
+msgid "Token revoked"
+msgstr "Token odwołany"
+
+#: src/features/user/sessions.tsx
+msgid "Tokens"
+msgstr "Tokeny"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Too many requests"
@@ -5260,9 +5334,10 @@ msgstr "Jednostki"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5472,6 +5547,11 @@ msgstr "Zobacz i edytuj szczegóły elementu"
 msgid "View controls"
 msgstr "Zobacz elementy sterujące"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "Fioletowy"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Nagrywanie głosu nie jest obsługiwane w tej przeglądarce"
@@ -5488,7 +5568,6 @@ msgid "Watch"
 msgstr "Obserwuj"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "Obserwowane"
 
@@ -5513,6 +5592,11 @@ msgstr "Środa"
 #: src/features/user/preferences.tsx
 msgid "Week starts on"
 msgstr "Tydzień zaczyna się od"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "Biały"
 
 #: src/features/system/status.tsx
 #: src/features/system/status.tsx

@@ -94,6 +94,7 @@ msgstr "(သင်)"
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-tree-view.tsx
 msgid "[not set]"
 msgstr "[မသတ်မှတ်ရသေး]"
@@ -127,7 +128,7 @@ msgstr "{0, plural, one {ဖိုင် # ခု ပြောင်းလဲခ
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, other {ရလဒ် #}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -203,10 +204,6 @@ msgstr "{count, plural, other {သုံးစွဲသူအမည် {total} �
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day} {from} မှ {to}"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "{entityLabel} အမည်"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -607,10 +604,6 @@ msgstr "မှတ်ချက်အားလုံး"
 msgid "All day"
 msgstr "တစ်နေကုန်"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "{entityLabel} ကို မည်သူမဆို ရှာဖွေခွင့်ပြုပါ"
-
 #: src/features/system/settings.tsx
 msgid "Allow new signups"
 msgstr "အသစ်စာရင်းသွင်းခြင်းကို ခွင့်ပြုမည်"
@@ -631,6 +624,11 @@ msgstr "သုံးစွဲသူများကို app များ ထည
 msgid "Allowed"
 msgstr "ခွင့်ပြုထားသည်"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "ပယင်းရောင်"
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "အမှားတစ်ခု ဖြစ်ပွားခဲ့သည်"
@@ -641,6 +639,7 @@ msgid "An unexpected error occurred"
 msgstr "မမျှော်လင့်ထားသော အမှားတစ်ခု ဖြစ်ပွားခဲ့သည်"
 
 #: src/features/user/connected-accounts.tsx
+#: src/hooks/use-account.ts
 msgid "Android client"
 msgstr "Android အက်ပ်"
 
@@ -665,7 +664,12 @@ msgstr "ဝင်ရောက်ထားသူ မည်သူမဆို"
 msgid "Anything subscribed to this feed will stop receiving it. You can copy a new URL afterwards."
 msgstr "ဤဖိဒ်ကို စာရင်းသွင်းထားသည့် အရာအားလုံး လက်ခံရရှိမှု ရပ်တန့်ပါမည်။ ထို့နောက် URL အသစ်ကို ကူးယူနိုင်ပါသည်။"
 
+#: src/features/user/sessions.tsx
+msgid "Anything using it will no longer act as you."
+msgstr "၎င်းကို အသုံးပြုသည့် မည်သည့်အရာမျှ သင့်ကိုယ်စား ဆောင်ရွက်နိုင်တော့မည် မဟုတ်ပါ။"
+
 #: src/features/domains/index.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "App"
 msgstr "အက်ပ်"
@@ -814,6 +818,11 @@ msgstr "ပိုစတာ ပြောင်းပြီး"
 msgid "Binary file not shown"
 msgstr "ဘိုင်နရီဖိုင်ကို မပြထားပါ"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "အနက်"
+
 #: src/features/system/blocks.tsx
 #: src/features/system/reports.tsx
 #: src/features/user/networks.tsx
@@ -831,9 +840,12 @@ msgid "Block {0}?"
 msgstr "{0} ကို ပိတ်ဆို့မလား?"
 
 #: ../../../lib/web/src/components/member-list.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "{name} ကို ပိတ်ဆို့မည်"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "အဖွဲ့ဝင်ကို ပိတ်ဆို့မည်"
 
 #: src/features/system/reports.tsx
 msgid "Block server {host}"
@@ -874,6 +886,11 @@ msgstr "မယုံကြည်ရသော လင့်ခ်သို့ သ�
 #: src/features/system/blocks.tsx
 msgid "Blocks"
 msgstr "ပိတ်ဆို့မှုများ"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "အပြာ"
 
 #: src/features/system/settings.tsx
 msgid "Bluesky labellers"
@@ -1055,9 +1072,15 @@ msgstr "ဖိုင်ရွေးပါ"
 msgid "Choose language"
 msgstr "ဘာသာစကား ရွေးချယ်ပါ"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "အတန်းအစား"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1067,10 +1090,6 @@ msgstr "ဘာသာစကား ရွေးချယ်ပါ"
 #: src/features/system/settings.tsx
 msgid "Clear"
 msgstr "ရှင်းမည်"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "အားလုံး ရှင်းမည်"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -1098,13 +1117,9 @@ msgstr "အကောင့်ပိတ်ရန်"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "လမ်းညွှန်မှု ပိတ်မည်"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "ပန်နယ်ပိတ်ပါ"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1238,10 +1253,6 @@ msgstr "အကြောင်းအရာ မတွေ့ပါ။"
 #: ../../../lib/web/src/lib/query-client.ts
 msgid "Content not modified"
 msgstr "အကြောင်းအရာ မပြောင်းပါ"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "ဆက်စပ်အချက်အလက်နှင့် အသေးစိတ်များ။"
 
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 #: src/features/user/networks.tsx
@@ -1379,6 +1390,7 @@ msgid "Could not resolve the report"
 msgstr "အစီရင်ခံစာကို ဖြေရှင်း၍မရပါ"
 
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Could not revoke"
 msgstr "ရုပ်သိမ်း၍ မရပါ"
 
@@ -1426,10 +1438,6 @@ msgstr "ထိုအကောင့်ဖြင့် အတည်ပြု၍�
 msgid "Create"
 msgstr "ဖန်တီးမည်"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "{entityLabel} ဖန်တီးရန်"
-
 #: src/features/domains/index.tsx
 msgid "Create a TXT record for <0>{record}</0>"
 msgstr "<0>{record}</0> အတွက် TXT မှတ်တမ်း ဖန်တီးပါ"
@@ -1452,6 +1460,7 @@ msgstr "သုံးစွဲသူ ဖန်တီးမည်"
 #: src/features/user/networks.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Created"
 msgstr "ဖန်တီးပြီး"
 
@@ -1459,14 +1468,15 @@ msgstr "ဖန်တီးပြီး"
 msgid "Created {field}"
 msgstr "{field} ကို ဖန်တီးခဲ့သည်"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "လက်ရှိတည်နေရာ"
-
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "စိတ်ကြိုက်"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "ဆိုင်ယန်"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -1672,10 +1682,6 @@ msgstr "ဖော်ပြချက်"
 msgid "Destinations"
 msgstr "ပစ်မှတ်များ"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "အသေးစိတ် ပန်နယ်"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1863,6 +1869,10 @@ msgstr "Mochi {latest} ကို ဒေါင်းလုဒ်လုပ်ပ�
 msgid "Download your data"
 msgstr "သင်၏ဒေတာကိုဒေါင်းလုဒ်လုပ်ပါ"
 
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "ထပ်ပွားသူ"
+
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
@@ -2042,6 +2052,10 @@ msgstr "ကိုယ်စားပြုမှု ဖန်တီး၍ မရ�
 #: src/features/domains/index.tsx
 msgid "Failed to create domain"
 msgstr "ဒိုမိန်း ဖန်တီး၍ မရပါ"
+
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "ပစ္စည်း ဖန်တီး၍ မရပါ"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
@@ -2467,6 +2481,11 @@ msgstr "Google ကလိုင်းယင့် ID"
 msgid "Google client secret"
 msgstr "Google ကလိုင်းယင့် လျှို့ဝှက်ချက်"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "အစိမ်း"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
 msgstr "အုပ်စု"
@@ -2512,6 +2531,10 @@ msgstr "သုံးစွဲသူအမည်များ"
 #: src/features/system/settings.tsx
 msgid "Handles each user may reserve"
 msgstr "သုံးစွဲသူတစ်ဦးစီ ကြိုတင်ယူနိုင်သော သုံးစွဲသူအမည် အရေအတွက်"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "Hex ကုဒ်"
 
 #: src/features/user/networks.tsx
 msgid "Hide from profile"
@@ -2572,6 +2595,8 @@ msgid "Hot"
 msgstr "လူကြိုက်များ"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "ID"
 
@@ -2747,6 +2772,7 @@ msgstr "နောက်ဆုံး အောင်မြင်မှု"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Last used"
 msgstr "နောက်ဆုံး အသုံးပြုခဲ့သည်"
 
@@ -2762,6 +2788,10 @@ msgstr "ဥပဒေရေးရာ"
 #: src/features/user/networks.tsx
 msgid "Letters and digits only, starting with a letter, 3 to 20 characters"
 msgstr "လက်တင်အက္ခရာနှင့် ဂဏန်းများသာ၊ အက္ခရာဖြင့် စရမည်၊ စာလုံး 3 မှ 20 အထိ"
+
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "စာလုံး၊ ဂဏန်း၊ တုံးတို နှင့် အောက်မျဉ်းများသာ"
 
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
@@ -2794,6 +2824,8 @@ msgid "Linked accounts"
 msgstr "ချိတ်ဆက်ထားသော အကောင့်များ"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "လင့်များ"
@@ -2963,6 +2995,7 @@ msgid "Members"
 msgstr "အဖွဲ့ဝင်များ"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "မီနူး"
 
@@ -3033,6 +3066,11 @@ msgstr "တနင်္လာ"
 msgid "Month"
 msgstr "လ"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "ပိုလုပ်ဆောင်ချက်များ"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "နောက်ထပ် ရွေးချယ်စရာများ"
@@ -3050,6 +3088,11 @@ msgstr "Bluesky အကောင့်ကို ဤနေရာသို့ ရ�
 #: src/features/user/networks.tsx
 msgid "Move here"
 msgstr "ဤနေရာသို့ ရွှေ့ရန်"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "သို့ ရွှေ့ရန်"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
@@ -3089,6 +3132,7 @@ msgstr "ကျွန်ုပ်၏ ဝင်ရောက်ခွင့်သ�
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 #: src/features/system/handles.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3097,6 +3141,7 @@ msgstr "ကျွန်ုပ်၏ ဝင်ရောက်ခွင့်သ�
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/notifications.tsx
+#: src/features/user/sessions.tsx
 msgid "Name"
 msgstr "အမည်"
 
@@ -3154,6 +3199,8 @@ msgstr "ကွန်ရက်များ"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
@@ -3386,6 +3433,7 @@ msgstr "view များ မရှိ"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3499,10 +3547,6 @@ msgstr "နံပါတ် ပုံစံ"
 msgid "Oldest queued message"
 msgstr "တန်းစီထားသော အဟောင်းဆုံး မက်ဆေ့ဂျ်"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "ဖွင့်"
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
 msgstr "အိုး! စာမျက်နှာ မတွေ့ပါ!"
@@ -3520,7 +3564,6 @@ msgstr "လုပ်ဆောင်ချက်များ ဖွင့်ရ�
 msgid "Open menu"
 msgstr "မီနူးကို ဖွင့်"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "လမ်းညွှန်မှု ကို ဖွင့်"
@@ -3571,6 +3614,11 @@ msgstr "ရွေးချယ်စရာ အမည်"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Options"
 msgstr "ရွေးချယ်စရာများ"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "လိမ္မော်"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
@@ -3720,6 +3768,11 @@ msgctxt "block kind"
 msgid "Person"
 msgstr "လူ"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "ပန်းရောင်"
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -3809,6 +3862,10 @@ msgstr "လုပ်ဆောင်နေသည်…"
 #: src/features/user/networks.tsx
 msgid "Profile"
 msgstr "ပရိုဖိုင်"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "ညွှန်ကြားချက်ကို ပုံသေသို့ ပြန်ထားပြီးပါပြီ"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
@@ -3914,6 +3971,11 @@ msgstr "ပြန်လည်ရယူရေးသော့"
 #: src/features/user/networks.tsx
 msgid "Recovery key (unconfirmed)"
 msgstr "ပြန်လည်ရယူရေးသော့ (အတည်မပြုရသေး)"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "အနီ"
 
 #: src/features/domains/index.tsx
 msgid "Redirect"
@@ -4029,6 +4091,7 @@ msgstr "သတိပေးချက်"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/user/connected-accounts.tsx
@@ -4043,12 +4106,6 @@ msgstr "ဖယ်ရှား"
 msgid "Remove (re-create on next notification)"
 msgstr "ဖယ်ရှား (နောက်အသိပေးချက်တွင် ပြန်ဖန်တီး)"
 
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "{0} စစ်ထုတ်မှု ဖယ်ရှား"
-
 #: src/features/user/networks.tsx
 msgid "Remove {alias}"
 msgstr "{alias} ကို ဖယ်ရှားမည်"
@@ -4058,7 +4115,6 @@ msgid "Remove {labeler}"
 msgstr "{labeler} ကို ဖယ်ရှားမည်"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -4097,6 +4153,10 @@ msgstr "အရာ ဖယ်ရှား"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "လင့်ခ် ဖယ်ရှားရန်"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "အဖွဲ့ဝင် ဖယ်ရှား"
 
 #: src/features/system/users.tsx
 msgid "Remove suspension"
@@ -4150,10 +4210,11 @@ msgstr "{replacing} အတွက် Matrix ဆာဗာ ကီးကို အ�
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "ပြန်ကြား"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "{0} သို့ ပြန်ကြား"
@@ -4266,6 +4327,8 @@ msgstr "ပုံသေသို့ ပြန်ပြင်"
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Revoke"
 msgstr "ရုပ်သိမ်း"
 
@@ -4311,6 +4374,10 @@ msgstr "ဤစကားဝှက်ကို ရုပ်သိမ်းမလ�
 msgid "Revoke this sign-in?"
 msgstr "ဤဝင်ရောက်မှုကို ရုပ်သိမ်းမလား?"
 
+#: src/features/user/sessions.tsx
+msgid "Revoke this token?"
+msgstr "ဤတိုကင်ကို ရုပ်သိမ်းမလား?"
+
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 msgid "Role"
@@ -4355,12 +4422,9 @@ msgid "RSS access revoked"
 msgstr "RSS အသုံးပြုခွင့် ရုပ်သိမ်းပြီး"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS ဖိဒ်"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS URL ကို ကလစ်ဘုတ် သို့ ကူးယူပြီးပါပြီ"
 
 #. placeholder {0}: feed.name
 #: src/features/user/notifications.tsx
@@ -4408,7 +4472,6 @@ msgstr "ဤ code များကို သိမ်းပါ"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -4686,6 +4749,11 @@ msgstr "ထွက်နေသည်..."
 msgid "Single line of text only"
 msgstr "စာသား တစ်ကြောင်းတည်းသာ"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "မီးခိုးပြာ"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Small"
@@ -4860,6 +4928,11 @@ msgstr "ဖြုတ်ချထားသည်"
 #: src/features/domains/index.tsx
 msgid "Target"
 msgstr "ဦးတည်ရာ"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "စိမ်းပြာ"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
@@ -5116,13 +5189,6 @@ msgstr "သို့"
 msgid "Toggle section"
 msgstr "အပိုင်း ဖွင့်/ပိတ်ရန်"
 
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "ဘေးတန်း ပြောင်းပါ"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
 msgstr "ကြည့်ရှုရွေးချယ်စရာ ဖွင့်/ပိတ်"
@@ -5130,6 +5196,14 @@ msgstr "ကြည့်ရှုရွေးချယ်စရာ ဖွင့�
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 msgid "Toggle watched filter"
 msgstr "ကြည့်ရှုနေသော စစ်ထုတ်မှု ဖွင့်/ပိတ်"
+
+#: src/features/user/sessions.tsx
+msgid "Token revoked"
+msgstr "တိုကင် ရုပ်သိမ်းပြီး"
+
+#: src/features/user/sessions.tsx
+msgid "Tokens"
+msgstr "တိုကင်များ"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Too many requests"
@@ -5260,9 +5334,10 @@ msgstr "ယူနစ်များ"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5472,6 +5547,11 @@ msgstr "ပစ္စည်း အသေးစိတ်များကို က�
 msgid "View controls"
 msgstr "ထိန်းချုပ်မှုများ ကြည့်ရှုမည်"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "ခရမ်း"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "ဤဘရောက်ဇာတွင် အသံဖမ်းယူခြင်းကို မထောက်ပံ့ပါ"
@@ -5488,7 +5568,6 @@ msgid "Watch"
 msgstr "ကြည့်ရှုမည်"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "ကြည့်ရှုထား"
 
@@ -5513,6 +5592,11 @@ msgstr "ဗုဒ္ဓဟူး"
 #: src/features/user/preferences.tsx
 msgid "Week starts on"
 msgstr "အပတ်ကို စတင်သည့်ရက်"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "အဖြူ"
 
 #: src/features/system/status.tsx
 #: src/features/system/status.tsx

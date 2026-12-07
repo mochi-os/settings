@@ -38,6 +38,7 @@ const state = vi.hoisted(() => ({
   navigate: vi.fn(),
   external: vi.fn(),
   stepUp: vi.fn((run: (token: string) => void) => run('proof')),
+  copy: vi.fn(async (_value: string) => true),
 }))
 
 // The page header's back button asks the router whether there is history to
@@ -56,6 +57,7 @@ vi.mock('@mochi/web', async (original) => {
   return {
     ...actual,
     toast: { success: state.success, error: state.error },
+    shellClipboardWrite: state.copy,
     shellNavigateTop: state.navigate,
     shellNavigateExternal: state.external,
     requestHelpers: {
@@ -695,7 +697,7 @@ describe('Networks', () => {
     expect(screen.getByText('No recovery key')).toBeTruthy()
   })
 
-  it('switching a network off asks before removing the account', async () => {
+  it('switching a network off asks before removing the account, and takes a step-up', async () => {
     state.post.mockResolvedValue({ removed: true })
     show()
     await screen.findByText('Handle on example.com')
@@ -708,8 +710,121 @@ describe('Networks', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Remove' }))
     })
     await waitFor(() => expect(state.post).toHaveBeenCalled())
+    // THE POINT: a hosted account goes with all it published, so its removal
+    // carries a step-up's proof.
+    expect(state.stepUp).toHaveBeenCalled()
     expect(state.post.mock.calls[0][0]).toBe('-/user/networks/account/remove')
-    expect(state.post.mock.calls[0][1]).toEqual({ id: 'f1' })
+    expect(state.post.mock.calls[0][1]).toEqual({ id: 'f1', token: 'proof' })
+  })
+
+  it('removes no hosted account without a step-up', async () => {
+    state.post.mockResolvedValue({ removed: true })
+    state.stepUp.mockImplementationOnce(() => {})
+    show()
+    await screen.findByText('Handle on example.com')
+    await act(async () => {
+      fireEvent.click(screen.getAllByRole('switch')[0])
+    })
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Remove' }))
+    })
+    expect(state.stepUp).toHaveBeenCalled()
+    expect(state.post).not.toHaveBeenCalled()
+  })
+
+  it('unlinks a linked account with no step-up: what it published stays on its server', async () => {
+    state.post.mockResolvedValue({ removed: true })
+    show()
+    await screen.findByText('Handle on example.com')
+    const trigger = within(rowOf('@alice@mastodon.social')).getByRole(
+      'button',
+      { name: 'Account actions' }
+    )
+    await act(async () => {
+      fireEvent.pointerDown(trigger, { button: 0, ctrlKey: false })
+    })
+    await act(async () => {
+      fireEvent.click(await screen.findByRole('menuitem', { name: 'Remove' }))
+    })
+    expect(await screen.findByText('Unlink this account?')).toBeTruthy()
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Unlink' }))
+    })
+    await waitFor(() => expect(state.post).toHaveBeenCalled())
+    expect(state.stepUp).not.toHaveBeenCalled()
+    expect(state.post.mock.calls[0][0]).toBe('-/user/networks/account/remove')
+    expect(state.post.mock.calls[0][1]).toEqual({ id: 'm1' })
+  })
+
+  it('releases a handle only with a step-up, whose proof the release carries', async () => {
+    state.post.mockResolvedValue({ released: true })
+    show()
+    await screen.findByText('Handle on example.com')
+    const release = async () => {
+      await act(async () => {
+        fireEvent.pointerDown(
+          screen.getAllByRole('button', { name: 'Handle actions' })[0],
+          { button: 0, ctrlKey: false }
+        )
+      })
+      await act(async () => {
+        fireEvent.click(
+          await screen.findByRole('menuitem', { name: 'Release' })
+        )
+      })
+      await act(async () => {
+        fireEvent.click(await screen.findByRole('button', { name: 'Release' }))
+      })
+    }
+    // A step-up dismissed releases nothing.
+    state.stepUp.mockImplementationOnce(() => {})
+    await release()
+    expect(state.post).not.toHaveBeenCalled()
+    await release()
+    await waitFor(() =>
+      expect(state.post).toHaveBeenCalledWith(
+        '-/user/networks/handle/release',
+        { name: 'alice', domain: 'example.com', token: 'proof' },
+        expect.anything()
+      )
+    )
+  })
+
+  it('replaces the keys only with a step-up, whose proof the replacement carries', async () => {
+    state.post.mockImplementation(async (path: string) =>
+      path === '-/user/networks/account/keys'
+        ? [{ kind: 'signing', algorithm: 'ed25519', created: 1 }]
+        : { replaced: true }
+    )
+    show()
+    await screen.findByText('Handle on example.com')
+    await act(async () => {
+      fireEvent.pointerDown(
+        within(rowOf('@alice@example.com')).getByRole('button', {
+          name: 'Account actions',
+        }),
+        { button: 0, ctrlKey: false }
+      )
+    })
+    await act(async () => {
+      fireEvent.click(await screen.findByRole('menuitem', { name: 'Keys' }))
+    })
+    await act(async () => {
+      fireEvent.click(
+        await screen.findByRole('button', { name: 'Replace keys' })
+      )
+    })
+    await act(async () => {
+      fireEvent.click(await screen.findByRole('button', { name: 'Replace' }))
+    })
+    await waitFor(() =>
+      expect(state.post).toHaveBeenCalledWith(
+        '-/user/networks/account/keys/replace',
+        { id: 'f1', token: 'proof' },
+        expect.anything()
+      )
+    )
+    expect(state.stepUp).toHaveBeenCalled()
   })
 
   it('says why a name could not be checked, and does not offer it', async () => {
@@ -843,6 +958,9 @@ describe('Networks', () => {
     state.post.mockResolvedValue({
       url: '/_/auth/oauth/mastodon/start?state=x',
     })
+    // The app mounted at another path than its name: the consent returns
+    // there, not to a path the server assumed.
+    window.history.replaceState(null, '', '/configuration/user/networks')
     show()
     await screen.findByText('Handle on example.com')
     await act(async () => {
@@ -865,10 +983,12 @@ describe('Networks', () => {
     expect(state.post.mock.calls[0][1]).toEqual({
       type: 'mastodon',
       server: 'mastodon.social',
+      target: '/configuration/user/networks',
     })
     expect(state.navigate).toHaveBeenCalledWith(
       '/_/auth/oauth/mastodon/start?state=x'
     )
+    window.history.replaceState(null, '', '/settings/user/networks')
   })
 
   it('closes the dialog when a form link answers the account and its profile', async () => {
@@ -2209,15 +2329,74 @@ describe('Networks', () => {
         target: { value: '@alice@new.example' },
       })
     })
+    // A step-up dismissed moves nothing.
+    state.stepUp.mockImplementationOnce(() => {})
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Move' }))
     })
+    expect(state.post).not.toHaveBeenCalled()
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Move' }))
+    })
+    // THE POINT: the followers are moved for good, so the move carries a
+    // step-up's proof.
     await waitFor(() =>
       expect(state.post).toHaveBeenCalledWith(
         '-/user/networks/account/move',
-        { id: 'f1', address: '@alice@new.example' },
+        { id: 'f1', address: '@alice@new.example', token: 'proof' },
         expect.anything()
       )
     )
+  })
+
+  it('copies the server, the address and the password inside the click, as the shell allows', async () => {
+    state.post.mockResolvedValue({ password: 'mochi-secret' })
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <I18nProvider i18n={i18n}>
+          <PasswordDialog
+            account={{ ...data.accounts[0], domain: 'example.com' }}
+            feeds={[]}
+            onOpenChange={() => {}}
+          />
+        </I18nProvider>
+      </QueryClientProvider>
+    )
+    await act(async () => {
+      fireEvent.click(screen.getAllByRole('button', { name: 'Copy' })[0])
+    })
+    expect(state.copy).toHaveBeenCalledWith('https://example.com')
+    expect(state.success).toHaveBeenCalledWith('Copied')
+    // A copy the shell could not make says so.
+    state.copy.mockResolvedValueOnce(false)
+    await act(async () => {
+      fireEvent.click(screen.getAllByRole('button', { name: 'Copy' })[1])
+    })
+    expect(state.copy).toHaveBeenCalledWith('@alice@example.com')
+    expect(state.error).toHaveBeenCalledWith('Could not copy')
+  })
+
+  it("takes no more of a device's name than the server does, counted in bytes", async () => {
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <I18nProvider i18n={i18n}>
+          <PasswordDialog
+            account={{ ...data.accounts[0], domain: 'example.com' }}
+            feeds={[]}
+            onOpenChange={() => {}}
+          />
+        </I18nProvider>
+      </QueryClientProvider>
+    )
+    const device = screen.getByLabelText('Device') as HTMLInputElement
+    // Sixty Cyrillic letters are 120 bytes; the server takes 100.
+    await act(async () => {
+      fireEvent.change(device, { target: { value: 'я'.repeat(60) } })
+    })
+    expect(device.value).toBe('я'.repeat(50))
+    await act(async () => {
+      fireEvent.change(device, { target: { value: 'Laptop' } })
+    })
+    expect(device.value).toBe('Laptop')
   })
 })

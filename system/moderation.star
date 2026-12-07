@@ -61,16 +61,22 @@ def action_system_reports_resolve(a):
         if target not in report_targets(report):
             a.error.label(400, "errors.invalid_value_for_key", key="target")
             return
-        mochi.server.block.add(target)
+        # The report already says who the person is; a server is its host.
+        person = report.get("person") or {}
+        if target == person.get("id"):
+            block_add(target, name=person.get("name", ""))
+        else:
+            block_add(target)
     elif outcome == "suspended":
-        if not mochi.user.session.reauthenticate(a.input("token", "")):
-            a.error.label(400, "errors.reauthentication_required")
-            return
         uid = report.get("user", "")
         if not uid:
             a.error.label(400, "errors.report_no_user")
             return
         if not user_other(a, uid):
+            return
+        # After the checks, since the proof is spent either way.
+        if not mochi.user.session.reauthenticate(a.input("token", "")):
+            a.error.label(400, "errors.reauthentication_required")
             return
         mochi.user.suspend(uid)
     elif outcome != "dismissed":
@@ -79,15 +85,44 @@ def action_system_reports_resolve(a):
     mochi.server.report.resolve(report["id"], outcome)
     a.json({"resolved": True})
 
+def block_line(value):
+    """A name or address as a block keeps it: one line, else nothing."""
+    value = str(value or "").strip()
+    return value if value and mochi.text.valid(value, "line") else ""
+
+def block_add(target, name=""):
+    """Block a domain or a person for the whole server. A person is kept with
+    their name and address, as the reports or core's lookup cache know them,
+    so the Blocks page names them rather than showing their id alone; they
+    are not looked up again when the list is read. A core from before blocks
+    kept them takes the target alone."""
+    if not hasattr(mochi.domain, "classes"):  # ships in the same core release as block.add's name and address
+        mochi.server.block.add(target)
+        return
+    # A person's id always holds a colon (a URL, a did, @name:server,
+    # xmpp:name@host) and a domain never does, which is not looked up: that
+    # would ask the blocked server.
+    found = {}
+    if ":" in target and hasattr(mochi.account, "known"):
+        found = mochi.account.known(target) or {}
+    name = block_line(name) or block_line(found.get("name"))
+    address = block_line(found.get("address"))
+    # A report names a person by their id where it has no name for them.
+    if name == target or name == target.removeprefix("xmpp:"):
+        name = ""
+    mochi.server.block.add(target, name=name[:200], address=address[:300])
+
 def blocks_split(blocks):
-    """The owner's blocks as domains and people."""
+    """The owner's blocks as domains and people, each person with the name and
+    address kept with the block (a core from before it kept them answers
+    none)."""
     domains = []
     people = []
     for block in blocks:
         if block.get("domain"):
             domains.append({"domain": block["domain"], "created": block["created"]})
         elif block.get("actor"):
-            people.append({"actor": block["actor"], "created": block["created"]})
+            people.append({"actor": block["actor"], "name": block.get("name", "") or "", "address": block.get("address", "") or "", "created": block["created"]})
     return {"domains": domains, "people": people}
 
 def action_system_blocks_list(a):
@@ -115,7 +150,7 @@ def action_system_blocks_add(a):
     if refusal:
         a.error.label(400, "errors.block_invalid")
         return
-    mochi.server.block.add(target)
+    block_add(target)
     a.json(blocks_split(mochi.server.block.list()))
 
 def action_system_blocks_remove(a):

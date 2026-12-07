@@ -11,6 +11,7 @@ import { SystemUsers } from './users'
 const create = vi.fn()
 const request = vi.fn()
 const idle = { mutate: vi.fn(), isPending: false }
+const listed = vi.hoisted(() => ({ count: 0 }))
 
 vi.mock('@/hooks/use-system-users', () => ({
   systemUsersOpening: {
@@ -21,7 +22,7 @@ vi.mock('@/hooks/use-system-users', () => ({
     order: 'asc',
   },
   useSystemUsersData: () => ({
-    data: { users: [], count: 0 },
+    data: { users: [], count: listed.count },
     isLoading: false,
     ErrorComponent: null,
     refetch: vi.fn(),
@@ -96,5 +97,23 @@ describe('Create user', () => {
       { username: 'new@example.com', role: 'user', token: undefined },
       expect.anything()
     )
+  })
+})
+
+describe('Users header', () => {
+  it('counts the users in the reader’s number format', () => {
+    i18n.load('en', {})
+    i18n.activate('en')
+    listed.count = 1234
+    try {
+      render(
+        <I18nProvider i18n={i18n}>
+          <SystemUsers />
+        </I18nProvider>
+      )
+      expect(screen.getByText('(1,234)')).toBeTruthy()
+    } finally {
+      listed.count = 0
+    }
   })
 })

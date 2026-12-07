@@ -78,15 +78,16 @@ def action_user_account_export(a):
     within _EXPORT_WAIT seconds, else building, and schedule_export_finished
     tells the user when it ends. export/download streams the bundle so
     multi-GB files go straight to disk."""
-    if not mochi.user.session.reauthenticate(a.input("token", "")):
-        a.error.label(400, "errors.reauthentication_required")
-        return
     passphrase = a.input("passphrase", "")
     if not passphrase:
         a.error.label(400, "errors.passphrase_required")
         return
     if len([c for c in passphrase.codepoints()]) < _PASSPHRASE_MINIMUM:
         a.error.label(400, "errors.passphrase_too_short", minimum=_PASSPHRASE_MINIMUM)
+        return
+    # After the checks: the proof is spent whether or not the export goes on.
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        a.error.label(400, "errors.reauthentication_required")
         return
 
     # A core without background exports builds inside this action.
@@ -222,17 +223,33 @@ def action_user_account_identity_update(a):
     mochi.user.identity.update(**kwargs)
     a.json({"ok": True})
 
+def tokens_every():
+    """The tokens every app minted for the user, each with its app, or None on
+    a core that cannot list them: mochi.token.list's all keyword raises on
+    such a core, which Starlark cannot catch, and ships in the same core
+    release as mochi.domain.classes."""
+    if not hasattr(mochi.domain, "classes"):
+        return None
+    return mochi.token.list(all=True) or []
+
 def action_user_account_sessions(a):
     """List active sessions for current user, with the sign-ins by other
-    networks' apps and the minted passwords, which the same page revokes."""
-    a.json({
+    networks' apps, the minted passwords and every app's tokens, which can
+    still act as the user after the sessions go, and which the same page
+    revokes."""
+    answer = {
         "sessions": mochi.user.session.list(),
         "signins": mochi.token.list(kind="signin"),
         "passwords": mochi.token.list(kind="password"),
-    })
+    }
+    tokens = tokens_every()
+    if tokens != None:
+        answer["tokens"] = tokens
+    a.json(answer)
 
 def action_user_account_token_revoke(a):
-    """Revoke a sign-in by another app or a minted password."""
+    """Revoke a sign-in by another app, a minted password or another app's
+    token."""
     hash = a.input("hash", "")
     if not hash:
         a.error.label(400, "errors.missing_token")
@@ -244,6 +261,9 @@ def action_user_account_token_revoke(a):
         for token in mochi.token.list(kind=kind) or []:
             if token.get("hash") == hash:
                 known = True
+    for token in tokens_every() or []:
+        if token.get("hash") == hash:
+            known = True
     if not known:
         a.error.label(404, "errors.not_found")
         return
@@ -285,14 +305,24 @@ def action_user_account_methods(a):
     a.json(answer)
 
 def action_user_account_methods_set(a):
-    """Set one login method's state (disabled/allowed/required). Step-up gated."""
-    if not mochi.user.session.reauthenticate(a.input("token", "")):
-        a.error.label(400, "errors.reauthentication_required")
-        return
+    """Set one login method's state (disabled/allowed/required). Step-up gated,
+    after the checks that need no write, since the proof is spent either way."""
     method = a.input("method")
     state = a.input("state")
     if not method or not state:
         a.error.label(400, "errors.missing_methods")
+        return
+    # Core's own refusals that need nothing but the policy (user_method_refusal).
+    states = mochi.user.methods.states()
+    if method not in states or state not in ("disabled", "allowed", "required") or (method == "recovery" and state == "required"):
+        a.error.label(400, "errors.method_invalid")
+        return
+    system = states[method].get("system")
+    if (system == "disabled" and state != "disabled") or (system == "required" and state != "required"):
+        a.error.label(400, "errors.method_blocked")
+        return
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        a.error.label(400, "errors.reauthentication_required")
         return
 
     error = mochi.user.methods.configure(method, state)
@@ -328,6 +358,25 @@ def method_disabled(a, method):
         return True
     return False
 
+# The factors that can sign a user in (core's auth_factor_list).
+_FACTORS = ["email", "passkey", "totp", "oauth"]
+
+def factor_removal_refused(a, method):
+    """Refuse, and answer True, when core would refuse removing the user's
+    last credential for a login method (user_factor_removal_blocked): it is
+    still required, or no other factor could sign in. Core refuses only once
+    the step-up proof is spent, and a core from before its refusals were
+    translated answers a server error."""
+    states = mochi.user.methods.states()
+    if states.get(method, {}).get("state") == "required":
+        a.error.label(409, "errors.method_required")
+        return True
+    for other in _FACTORS:
+        if other != method and states.get(other, {}).get("state") in ("allowed", "required"):
+            return False
+    a.error.label(409, "errors.method_last_factor")
+    return True
+
 def action_user_account_passkey_register_begin(a):
     """Begin passkey registration"""
     if method_disabled(a, "passkey"):
@@ -339,17 +388,19 @@ def action_user_account_passkey_register_finish(a):
     """Complete passkey registration. Step-up gated."""
     if method_disabled(a, "passkey"):
         return
-    if not mochi.user.session.reauthenticate(a.input("token", "")):
-        a.error.label(400, "errors.reauthentication_required")
-        return
     ceremony = a.input("ceremony")
     credential = a.input("credential")
-    name = (a.input("name") or "").strip() or "Passkey"
+    # A passkey given no name is named in the user's language.
+    name = (a.input("name") or "").strip() or mochi.app.label("passkey.default")
 
     if not ceremony or not credential:
         a.error.label(400, "errors.missing_ceremony_or_credential")
         return
     if not passkey_name_valid(a, name):
+        return
+    # After the checks: the proof is spent whether or not the passkey is added.
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        a.error.label(400, "errors.reauthentication_required")
         return
 
     result = mochi.user.passkey.register.finish(ceremony, credential, name)
@@ -414,16 +465,19 @@ def action_user_account_passkey_rename(a):
     a.json({"ok": True})
 
 def action_user_account_passkey_delete(a):
-    """Delete a passkey. Step-up gated."""
-    if not mochi.user.session.reauthenticate(a.input("token", "")):
-        a.error.label(400, "errors.reauthentication_required")
-        return
+    """Delete a passkey. Step-up gated, after the checks."""
     id = a.input("id")
     if not id:
         a.error.label(400, "errors.missing_passkey_id")
         return
     if not passkey_owned(id):
         a.error.label(404, "errors.not_found")
+        return
+    # Core weighs the factor only when this is the last passkey.
+    if len(mochi.user.passkey.list() or []) <= 1 and factor_removal_refused(a, "passkey"):
+        return
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        a.error.label(400, "errors.reauthentication_required")
         return
 
     mochi.user.passkey.delete(id)
@@ -464,7 +518,9 @@ def action_user_account_totp_verify(a):
         a.json({"ok": result})
 
 def action_user_account_totp_disable(a):
-    """Disable TOTP. Step-up gated."""
+    """Disable TOTP. Step-up gated, after the check."""
+    if factor_removal_refused(a, "totp"):
+        return
     if not mochi.user.session.reauthenticate(a.input("token", "")):
         a.error.label(400, "errors.reauthentication_required")
         return
@@ -498,13 +554,21 @@ def action_user_account_oauth(a):
     a.json({"identities": mochi.user.oauth.list()})
 
 def action_user_account_oauth_unlink(a):
-    """Unlink an OAuth provider from the current user. Step-up gated."""
-    if not mochi.user.session.reauthenticate(a.input("token", "")):
-        a.error.label(400, "errors.reauthentication_required")
-        return
+    """Unlink an OAuth provider from the current user. Step-up gated, after
+    the checks."""
     provider = a.input("provider")
     if not provider:
         a.error.label(400, "errors.missing_provider")
+        return
+    linked = [identity.get("provider") for identity in mochi.user.oauth.list() or []]
+    if provider not in linked:
+        a.error.label(404, "errors.not_found")
+        return
+    # Core weighs the factor only when no other provider stays linked.
+    if len([p for p in linked if p != provider]) == 0 and factor_removal_refused(a, "oauth"):
+        return
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        a.error.label(400, "errors.reauthentication_required")
         return
     mochi.user.oauth.unlink(provider)
     a.json({"ok": True})

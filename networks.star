@@ -76,12 +76,31 @@ def action_networks_handle_reserve(a):
         return a.error.label(400, "errors.handle_unavailable", reason=check.get("reason", ""))
     a.json(mochi.handle.reserve(name, domain=domain))
 
+def handle_held(name, domain):
+    """Whether the user holds the handle, or the name under one, that a
+    release names: core aborts on one it does not know. Compared as core
+    stores names; no domain is the server's own, which the list names."""
+    name = name.strip().lower().replace("-", "_")
+    domain = domain.strip().lower()
+    for handle in (mochi.handle.list() or {}).get("handles") or []:
+        if handle.get("name") == name and (not domain or handle.get("domain") == domain):
+            return True
+    return False
+
 def action_networks_handle_release(a):
-    """Release a handle with the names under it and the accounts on each"""
+    """Release a handle with the names under it and the accounts on each.
+    Step-up gated: the accounts go with everything they published and their
+    followers, which signing in again does not bring back."""
     name = a.input("name")
     if not name:
         return a.error.label(400, "errors.handle_is_required")
-    a.json({"released": mochi.handle.release(name, domain=a.input("domain", ""))})
+    domain = a.input("domain", "")
+    # Checked before the step-up, which spends the proof.
+    if not handle_held(name, domain):
+        return a.error.label(404, "errors.not_found")
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        return a.error.label(400, "errors.reauthentication_required")
+    a.json({"released": mochi.handle.release(name, domain=domain)})
 
 def action_networks_account_create(a):
     """Switch a network on for a handle: create the hosted account"""
@@ -132,14 +151,21 @@ def action_networks_account_link(a):
         elif field.get("required"):
             return a.error.label(400, "errors.field_required", field=field.get("label") or name)
     if provider["link"].get("flow") == "oauth":
-        fields["target"] = a.input("target", "/settings/user/networks")
+        # The consent returns the browser to the page that began it, which
+        # names itself: the app's path is a binding, not a constant.
+        target = a.input("target", "")
         # A native app's consent returns to the app by its scheme, and the
-        # link is landed at the exchange against its PKCE challenge.
+        # link is landed at the exchange against its PKCE challenge, so its
+        # target, which core still asks for, is never visited.
         scheme = a.input("scheme")
         challenge = a.input("challenge")
         if scheme or challenge:
             fields["scheme"] = scheme or ""
             fields["challenge"] = challenge or ""
+            target = target or "/"
+        if not target:
+            return a.error.label(400, "errors.field_required", field="target")
+        fields["target"] = target
     a.json(mochi.account.link(type, **fields))
 
 def networks_account(a):
@@ -156,11 +182,14 @@ def networks_account(a):
 
 def action_networks_account_remove(a):
     """Remove an account: a hosted one with everything it published, a linked
-    one leaving what it published on its server"""
+    one leaving what it published on its server. Removing a hosted account is
+    step-up gated: what it published and its followers do not come back."""
     account = networks_account(a)
     if not account:
         return
-    a.json({"removed": mochi.account.remove(account["id"])})
+    if account.get("hosted") and not mochi.user.session.reauthenticate(a.input("token", "")):
+        return a.error.label(400, "errors.reauthentication_required")
+    a.json({"removed": account_remove(account["id"])})
 
 def action_networks_account_update(a):
     """Rename an account - the name its profile shows - switch whether it is
@@ -258,6 +287,9 @@ def action_networks_account_move(a):
         return a.error.label(400, "errors.alias_not_resolved", address=address)
     if account.get("url") not in (found.get("aliases") or []):
         return a.error.label(400, "errors.move_not_named", address=found.get("address") or address)
+    # Step-up gated, after the checks: the followers are moved for good.
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        return a.error.label(400, "errors.reauthentication_required")
     mochi.account.move(account["id"], found["id"])
     a.json(mochi.account.get(account["id"]))
 
@@ -276,10 +308,16 @@ def action_networks_account_keys(a):
     a.json(mochi.account.key.list(account["id"]))
 
 def action_networks_account_keys_replace(a):
-    """Replace a hosted account's signing key"""
+    """Replace a hosted account's signing key. Step-up gated, as making a
+    recovery key is: it changes what the account is known by elsewhere."""
     account = networks_account(a)
     if not account:
         return
+    # Only a hosted account has keys here; refused before the proof is spent.
+    if not account.get("hosted"):
+        return a.error.label(400, "errors.account_not_hosted")
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        return a.error.label(400, "errors.reauthentication_required")
     a.json({"replaced": mochi.account.key.replace(account["id"])})
 
 def action_networks_account_keys_recovery(a):
