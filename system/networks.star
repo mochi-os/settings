@@ -32,7 +32,9 @@ def action_system_networks_key_replace(a):
 
 def action_system_handles_list(a):
     """A page of the handles on the server a search matches, with their
-    holders, how many it matches and the server's domains."""
+    holders, how many it matches, the server's domains and whether the core
+    can give one to another user (mochi.handle.give is newer than the
+    minimum core)."""
     if not require_admin(a):
         return
     limit = parse_int(a.input("limit"), 25)
@@ -47,6 +49,7 @@ def action_system_handles_list(a):
         "handles": mochi.handle.registry(search=search, limit=limit, offset=offset),
         "count": mochi.handle.count(search=search),
         "domains": mochi.handle.domains(),
+        "give": hasattr(mochi.handle, "give"),
     })
 
 def action_system_handles_release(a):
@@ -82,6 +85,8 @@ def action_system_handles_give(a):
     username: they hold it as if they had reserved it."""
     if not require_admin(a):
         return
+    if not hasattr(mochi.handle, "give"):
+        return a.error.label(501, "errors.giving_unavailable")
     username = a.input("username", "").strip()
     name = a.input("name", "").strip()
     domain = a.input("domain", "").strip()

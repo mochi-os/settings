@@ -84,8 +84,9 @@ const registry = (
 const page = (
   handles: ReturnType<typeof registry>[],
   count = handles.length,
-  domains = ['example.com']
-): SystemHandlesData => ({ handles, count, domains })
+  domains = ['example.com'],
+  give = true
+): SystemHandlesData => ({ handles, count, domains, give })
 
 function show(data: SystemHandlesData) {
   state.data = data
@@ -414,6 +415,15 @@ describe('System handles', () => {
   it('offers no chooser without a domain to reserve on', () => {
     show(page([], 0, []))
     expect(screen.queryByText('Take a name')).toBeNull()
+    expect(screen.queryAllByRole('button', { name: 'Give a handle' })).toEqual(
+      []
+    )
+  })
+
+  it('offers no gift on a core that cannot give one', () => {
+    show(page([], 0, ['example.com'], false))
+    // The chooser still offers the domain; only the gift is left out.
+    expect(screen.getAllByText('Take a name').length).toBeGreaterThan(0)
     expect(screen.queryAllByRole('button', { name: 'Give a handle' })).toEqual(
       []
     )

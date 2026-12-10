@@ -176,7 +176,7 @@ export function SystemHandles() {
                 className='w-full ps-8 md:w-64'
               />
             </div>
-            {data && data.domains.length > 0 && (
+            {data && data.give && data.domains.length > 0 && (
               <GiveHandleDialog domains={data.domains} />
             )}
           </div>
