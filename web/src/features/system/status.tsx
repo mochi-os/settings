@@ -114,6 +114,7 @@ export function SystemStatus() {
         </Section>
         <NetworkStatus />
         <OtherNetworks />
+        <BlueskyRelays />
         <XmppRooms />
         <MatrixKeys />
       </Main>
@@ -192,16 +193,6 @@ function OtherNetworks() {
                     {t`Relay budget ${formatNumber(budget.hour.used)} / ${formatNumber(budget.hour.limit)} this hour, ${formatNumber(budget.day.used)} / ${formatNumber(budget.day.limit)} today`}
                   </>
                 )}
-                {network.relay && network.state !== 'disabled' && (
-                  <>
-                    {' · '}
-                    {relayStanding(network.relay)}
-                    {network.relay.limit
-                      ? ', ' +
-                        t`${formatNumber(network.relay.accounts ?? 0)} / ${formatNumber(network.relay.limit)} accounts`
-                      : ''}
-                  </>
-                )}
               </StatusValue>
             </FieldRow>
           )
@@ -212,6 +203,37 @@ function OtherNetworks() {
 }
 
 const NETWORK_ORDER = ['fediverse', 'bluesky', 'matrix', 'xmpp']
+
+// The standing with the Bluesky relay of each host with Bluesky accounts:
+// whether the relay follows it, and how many accounts it admits. An older
+// server sends one host's alone, as relay.
+function BlueskyRelays() {
+  const { t } = useLingui()
+  const { formatNumber } = useFormat()
+  const { data } = useSystemNetworks()
+  const bluesky = data?.development ? data.networks.bluesky : undefined
+  if (!bluesky || bluesky.state === 'disabled') return null
+  const relays = bluesky.relays ?? (bluesky.relay ? [bluesky.relay] : [])
+  if (relays.length === 0) return null
+  const sorted = [...relays].sort((a, b) => naturalCompare(a.host, b.host))
+  return (
+    <Section title={t`Bluesky relay`}>
+      <div className='divide-y-0'>
+        {sorted.map((relay) => (
+          <FieldRow key={relay.host} label={relay.host}>
+            <StatusValue>
+              {relayStanding(relay)}
+              {relay.limit
+                ? ', ' +
+                  t`${formatNumber(relay.accounts ?? 0)} / ${formatNumber(relay.limit)} accounts`
+                : ''}
+            </StatusValue>
+          </FieldRow>
+        ))}
+      </div>
+    </Section>
+  )
+}
 
 // Each XMPP domain's room service: working, or unavailable where its name
 // does not lead to this server, which other servers then cannot reach.

@@ -1074,32 +1074,42 @@ export function MoveDialog({
   )
 }
 
-// Moving a restored Bluesky account here, onto the handle it would take or
-// another: one the user already holds with no Bluesky account on it, moved at
-// once, or a free one, reserved for it once confirmed.
+// Moving a restored Bluesky or fediverse account here, onto the handle it
+// would take or another: one the user already holds with no account of its
+// network on it, moved at once, or a free one, reserved for it once
+// confirmed. The domain is the one the server names for the move, shown and
+// not chosen, or where it names none one the user chooses among those they
+// may reserve on.
 export function HandleDialog({
   account,
   accounts,
   handles,
-  domain,
+  domains,
   onOpenChange,
 }: {
   account: NetworkAccount
   accounts: NetworkAccount[]
   handles: Handle[]
-  domain: string
+  domains: string[]
   onOpenChange: (open: boolean) => void
 }) {
   const { t } = useLingui()
   const [name, setName] = useState(account.restoring?.name ?? '')
+  const [picked, setPicked] = useState(domains[0] ?? '')
   const [confirming, setConfirming] = useState(false)
   const update = useAccountUpdate()
+  // A refused move may name a domain where the dialog opened on none: the
+  // one named wins over the one picked.
+  const fixed = account.restoring?.domain ?? ''
+  const domain =
+    fixed || (domains.includes(picked) ? picked : (domains[0] ?? ''))
   const { result, failure, checking } = useAvailability(name, domain)
   const typed = normaliseHandle(name)
   const address = domain ? `${typed}@${domain}` : typed
   // The account itself may be the one on its own handle: restored with the
   // address it had, which that handle names. A handle any other hosted
-  // Bluesky account is on is not, wherever each is listed.
+  // account of its network is on, or another waiting of its network would
+  // take, is not, wherever each is listed.
   const own = handles.filter(
     (h) =>
       h.kind === 'handle' &&
@@ -1107,7 +1117,8 @@ export function HandleDialog({
       !accounts.some(
         (a) =>
           a.id !== account.id &&
-          (!!handleAccount([a], h, 'bluesky') ||
+          a.type === account.type &&
+          (!!handleAccount([a], h, account.type) ||
             (!!a.restoring && normaliseHandle(a.restoring.name) === h.name))
       )
   )
@@ -1140,10 +1151,29 @@ export function HandleDialog({
               autoComplete='off'
               onChange={(e) => setName(e.target.value.trim().toLowerCase())}
             />
-            {domain && (
+            {domain && (fixed || domains.length < 2) && (
               <span className='text-muted-foreground text-sm'>@{domain}</span>
             )}
           </div>
+          {!fixed && domains.length > 1 && (
+            <div className='grid gap-2'>
+              <Label htmlFor='account-domain'>
+                <Trans>Domain</Trans>
+              </Label>
+              <Select value={domain} onValueChange={setPicked}>
+                <SelectTrigger id='account-domain' className='w-full'>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {domains.map((d) => (
+                    <SelectItem key={d} value={d}>
+                      {d}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          )}
           {own.length > 0 && (
             <div className='flex flex-wrap gap-2'>
               {[...own]
@@ -1181,7 +1211,9 @@ export function HandleDialog({
           </Button>
           <Button
             disabled={
-              update.isPending || (!mine && (!result?.available || checking))
+              update.isPending ||
+              !domain ||
+              (!mine && (!result?.available || checking))
             }
             onClick={() => (mine ? void handleMove() : setConfirming(true))}
           >
@@ -2573,7 +2605,7 @@ export function Networks() {
           account={handling}
           accounts={accounts}
           handles={data?.handles.handles ?? []}
-          domain={handling.restoring?.domain ?? ''}
+          domains={data?.domains ?? []}
           onOpenChange={(open) => {
             if (!open) setHandleFor(null)
           }}

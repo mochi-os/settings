@@ -3,7 +3,11 @@
 // This file is part of Mochi, licensed under the GNU AGPL v3 with the
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import type { NetworkFailure, NetworksData } from '@/types/networks'
+import type {
+  NetworkAccount,
+  NetworkFailure,
+  NetworksData,
+} from '@/types/networks'
 import { i18n } from '@lingui/core'
 import { I18nProvider } from '@lingui/react'
 import { useFormat } from '@mochi/web'
@@ -1817,53 +1821,126 @@ describe('Networks', () => {
     }
   })
 
-  it('names no domain, and asks with none, where the server names none for the move', async () => {
-    const waiting = {
-      ...data.accounts[0],
-      id: 'b1',
-      type: 'bluesky',
-      identifier: '@alice.old.example',
-      recovery: true,
-      restoring: { name: 'alice', domain: '' },
-    }
-    state.post.mockImplementation((url: string, body: { name?: string }) =>
-      Promise.resolve(
-        url === '-/user/networks/handle/available'
-          ? {
-              available: true,
-              reason: '',
-              domain: 'example.com',
-              name: body.name,
-            }
-          : {}
-      )
+  // A restored account moving here, opened from its row's menu: the dialog.
+  const openMove = async (
+    waiting: NetworkAccount,
+    domains: string[]
+  ): Promise<HTMLElement> => {
+    state.post.mockImplementation(
+      (url: string, body: { name?: string; domain?: string }) =>
+        Promise.resolve(
+          url === '-/user/networks/handle/available'
+            ? {
+                available: true,
+                reason: '',
+                domain: body.domain,
+                name: body.name,
+              }
+            : {}
+        )
     )
-    show({ ...data, accounts: [waiting] })
-    await screen.findByText('@alice.old.example')
+    show({ ...data, domains, accounts: [waiting] })
+    await screen.findByText(waiting.identifier)
     fireEvent.pointerDown(
-      within(rowOf('@alice.old.example')).getByRole('button', {
+      within(rowOf(waiting.identifier)).getByRole('button', {
         name: 'Account actions',
       }),
       { button: 0, ctrlKey: false }
     )
     fireEvent.click(await screen.findByText('Move here'))
-    const dialog = await screen.findByRole('dialog', { name: 'Move here' })
-    // The server names the domain a move goes to, or none only when it has
-    // no domain of its own: then no other domain stands in for it.
+    return screen.findByRole('dialog', { name: 'Move here' })
+  }
+
+  // Moves the account onto the handle the dialog shows, a free one reserved
+  // once confirmed.
+  const confirmMove = async (dialog: HTMLElement) => {
+    const move = () => within(dialog).getByRole('button', { name: 'Move here' })
+    await waitFor(() => expect(move()).not.toBeDisabled())
+    await act(async () => {
+      fireEvent.click(move())
+    })
+    await act(async () => {
+      fireEvent.click(await screen.findByRole('button', { name: 'Reserve' }))
+    })
+  }
+
+  it('asks the user for the domain where the server names none, as for a fediverse account, and moves it there', async () => {
+    // The domain is a Radix select, which jsdom lacks the pointer and scroll
+    // calls for.
+    Element.prototype.hasPointerCapture ??= () => false
+    Element.prototype.releasePointerCapture ??= () => {}
+    Element.prototype.scrollIntoView ??= () => {}
+    const dialog = await openMove(
+      {
+        ...data.accounts[0],
+        id: 'f2',
+        type: 'fediverse',
+        identifier: '@alice@old.example',
+        restoring: { name: 'alice', domain: '' },
+      },
+      ['a.example', 'b.example']
+    )
+    // The first the user may reserve on, until they choose another.
     await waitFor(() =>
       expect(state.post).toHaveBeenCalledWith(
         '-/user/networks/handle/available',
-        { name: 'alice', domain: '' },
+        { name: 'alice', domain: 'a.example' },
         expect.anything()
       )
     )
-    // THE POINT: neither shown nor asked for is a domain the move would not
-    // go to, as the first the user may reserve on would be.
-    expect(within(dialog).queryByText('@example.com')).toBeNull()
-    expect(state.post).not.toHaveBeenCalledWith(
-      '-/user/networks/handle/available',
-      { name: 'alice', domain: 'example.com' },
-      expect.anything()
+    await act(async () => {
+      fireEvent.keyDown(within(dialog).getByRole('combobox'), { key: 'Enter' })
+    })
+    await act(async () => {
+      fireEvent.click(await screen.findByRole('option', { name: 'b.example' }))
+    })
+    await waitFor(() =>
+      expect(state.post).toHaveBeenCalledWith(
+        '-/user/networks/handle/available',
+        { name: 'alice', domain: 'b.example' },
+        expect.anything()
+      )
+    )
+    await confirmMove(dialog)
+    // THE POINT: the move names the domain the user chose.
+    await waitFor(() =>
+      expect(state.post).toHaveBeenCalledWith(
+        '-/user/networks/account/update',
+        { id: 'f2', handle: 'alice', domain: 'b.example' },
+        expect.anything()
+      )
+    )
+  })
+
+  it('shows the domain the server names for a move and offers no other, though the user may reserve on several', async () => {
+    const dialog = await openMove(
+      {
+        ...data.accounts[0],
+        id: 'b1',
+        type: 'bluesky',
+        identifier: '@alice.old.example',
+        recovery: true,
+        restoring: { name: 'alice', domain: 'own.example' },
+      },
+      ['a.example', 'b.example']
+    )
+    expect(within(dialog).getByText('@own.example')).toBeTruthy()
+    expect(within(dialog).queryByRole('combobox')).toBeNull()
+    await waitFor(() =>
+      expect(state.post).toHaveBeenCalledWith(
+        '-/user/networks/handle/available',
+        { name: 'alice', domain: 'own.example' },
+        expect.anything()
+      )
+    )
+    await confirmMove(dialog)
+    // THE POINT: the move names the domain the server named.
+    await waitFor(() =>
+      expect(state.post).toHaveBeenCalledWith(
+        '-/user/networks/account/update',
+        { id: 'b1', handle: 'alice', domain: 'own.example' },
+        expect.anything()
+      )
     )
   })
 
@@ -1897,7 +1974,7 @@ describe('Networks', () => {
             account={moving}
             accounts={[moving]}
             handles={[]}
-            domain='example.com'
+            domains={['example.com']}
             onOpenChange={opened}
           />
         </I18nProvider>
@@ -2024,7 +2101,7 @@ describe('Networks', () => {
               held('group', { kind: 'community' }),
               held('eve', { domain: 'own.example' }),
             ]}
-            domain='example.com'
+            domains={['example.com']}
             onOpenChange={() => {}}
           />
         </I18nProvider>
@@ -2121,7 +2198,7 @@ describe('Networks', () => {
                 addresses: { bluesky: 'alice.own.example' },
               },
             ]}
-            domain='own.example'
+            domains={['example.com']}
             onOpenChange={() => {}}
           />
         </I18nProvider>
@@ -2194,7 +2271,7 @@ describe('Networks', () => {
                   addresses: { bluesky: 'alice.own.example' },
                 },
               ]}
-              domain='own.example'
+              domains={['example.com']}
               onOpenChange={() => {}}
             />
           </I18nProvider>
@@ -2256,7 +2333,7 @@ describe('Networks', () => {
                 addresses: {},
               },
             ]}
-            domain='own.example'
+            domains={['example.com']}
             onOpenChange={() => {}}
           />
         </I18nProvider>
@@ -2294,7 +2371,7 @@ describe('Networks', () => {
             }}
             accounts={[]}
             handles={[]}
-            domain='example.com'
+            domains={['example.com']}
             onOpenChange={() => {}}
           />
         </I18nProvider>

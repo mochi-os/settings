@@ -38,8 +38,9 @@ export interface NetworkAccount extends Account {
   // A hosted fediverse or Bluesky account's home feed, where posts made from
   // other apps signed in to it land.
   home?: string
-  // A restored Bluesky account not yet moved here: the handle it would take,
-  // on this server's domain. It moves when the user names its handle.
+  // A restored Bluesky or fediverse account not yet moved here: the handle
+  // it would take and the domain it moves onto, or none where the user
+  // chooses one. It moves when the user names its handle.
   restoring?: {
     name: string
     domain?: string
@@ -130,6 +131,16 @@ export interface AccountKey {
   created: number
 }
 
+// A host's standing with the Bluesky relay: whether the relay follows it,
+// and how many accounts it admits.
+export interface RelayStanding {
+  host: string
+  status: string
+  accounts?: number
+  limit?: number
+  sequence?: number
+}
+
 // The owner's view: each network's state, and every handle with its holder.
 export interface NetworkState {
   state: 'working' | 'unavailable' | 'disabled'
@@ -140,15 +151,11 @@ export interface NetworkState {
     hour: { used: number; limit: number }
     day: { used: number; limit: number }
   }
-  // The server's standing with the relay: whether it follows this server,
-  // and how many accounts it admits.
-  relay?: {
-    host: string
-    status: string
-    accounts?: number
-    limit?: number
-    sequence?: number
-  }
+  // The standing with the relay of each host with Bluesky accounts; relay
+  // is the one entry where there is exactly one, and all an older server
+  // sends.
+  relays?: RelayStanding[]
+  relay?: RelayStanding
   // Each Matrix domain's signing key, by its id.
   keys?: { domain: string; key: string }[]
   // XMPP: each domain's room service, unavailable where its name does not

@@ -178,6 +178,55 @@ describe('Status: other networks', () => {
     expect(screen.queryByText(/accounts/)).toBeNull()
   })
 
+  it("lists each host's standing with the relay, by host, from a server that sends them all", () => {
+    show({
+      development: true,
+      networks: {
+        bluesky: {
+          state: 'working',
+          reason: '',
+          relays: [
+            { host: 'b.example', status: 'idle' },
+            { host: 'a.example', status: 'active', accounts: 3, limit: 100 },
+          ],
+        },
+      },
+    })
+    expect(screen.getByText('Bluesky relay')).toBeTruthy()
+    // THE POINT: every host is shown, each with its own standing.
+    const rows = [...document.querySelectorAll('dl')]
+      .map((row) => row.textContent ?? '')
+      .filter((text) => /example/.test(text))
+    expect(rows).toEqual([
+      'a.exampleRelay following this server, 3 / 100 accounts',
+      'b.exampleRelay idle towards this server',
+    ])
+  })
+
+  const older = (state: 'working' | 'disabled') => ({
+    development: true,
+    networks: {
+      bluesky: {
+        state,
+        reason: '',
+        relay: { host: 'a.example', status: 'active' },
+      },
+    },
+  })
+
+  it('shows the one host an older server sends as relay', () => {
+    show(older('working'))
+    expect(screen.getByText('Bluesky relay')).toBeTruthy()
+    expect(screen.getByText('a.example')).toBeTruthy()
+    expect(screen.getByText('Relay following this server')).toBeTruthy()
+  })
+
+  it('shows no relay while Bluesky is off', () => {
+    show(older('disabled'))
+    expect(screen.queryByText('Bluesky relay')).toBeNull()
+    expect(screen.queryByText('a.example')).toBeNull()
+  })
+
   it('shows nothing of the networks where the server does not offer them', () => {
     show({ development: false, networks: {} })
     expect(screen.queryByText('Other networks')).toBeNull()

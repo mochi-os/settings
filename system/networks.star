@@ -64,6 +64,39 @@ def action_system_handles_release(a):
     mochi.handle.release(name, domain=a.input("domain", ""))
     a.json({"released": True})
 
+# The label each reason core gives for refusing a gift answers with.
+HANDLE_GIVE_REFUSALS = {
+    "unknown": "errors.user_not_found",
+    "suspended": "errors.user_suspended",
+    "inactive": "errors.user_inactive",
+    "domain": "errors.domain_not_found",
+    "invalid": "errors.handle_invalid",
+    "blocked": "errors.handle_blocked",
+    "protected": "errors.handle_protected",
+    "taken": "errors.handle_taken",
+    "parent": "errors.handle_parent",
+}
+
+def action_system_handles_give(a):
+    """Give a handle on one of the server's domains to another user, named by
+    username: they hold it as if they had reserved it."""
+    if not require_admin(a):
+        return
+    username = a.input("username", "").strip()
+    name = a.input("name", "").strip()
+    domain = a.input("domain", "").strip()
+    if not username:
+        return a.error.label(400, "errors.missing_username")
+    if not name:
+        return a.error.label(400, "errors.handle_is_required")
+    if not domain:
+        return a.error.label(400, "errors.missing_domain")
+    given = mochi.handle.give(name, domain, username)
+    if not given.get("given"):
+        reason = given.get("reason", "")
+        return a.error.label(404 if reason == "unknown" else 400, HANDLE_GIVE_REFUSALS.get(reason, "errors.handle_unavailable"))
+    a.json(given)
+
 def action_system_account_takedown(a):
     """Take a hosted Bluesky account down, or restore it: taken down, its
     repository is not served and the relays are told; the account and its

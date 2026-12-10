@@ -88,6 +88,7 @@ const endpoints = {
     networksKeyReplace: '-/system/networks/key/replace',
     handlesList: '-/system/handles/list',
     handlesRelease: '-/system/handles/release',
+    handlesGive: '-/system/handles/give',
     accountTakedown: '-/system/accounts/takedown',
     reportsList: '-/system/reports/list',
     reportsResolve: '-/system/reports/resolve',
