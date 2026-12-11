@@ -93,4 +93,39 @@ describe('useUpdateDomain', () => {
       ).toMatchObject({ tls: 0, verified: 0 })
     )
   })
+
+  // Opening an automatic domain to everyone's handles takes its button away
+  // at once, and sends the field only when it is the change.
+  it('shows an automatic domain opened at once, sending only what changed', async () => {
+    const client = new QueryClient()
+    client.setQueryData(['domains'], {
+      domains: [{ ...row('a.example'), automatic: true }],
+      count: 1,
+      admin: true,
+    })
+    post.mockReset()
+    post.mockImplementation(() => new Promise(() => {}))
+    const { result } = renderHook(() => useUpdateDomain(), {
+      wrapper: ({ children }: { children: ReactNode }) => (
+        <QueryClientProvider client={client}>{children}</QueryClientProvider>
+      ),
+    })
+    act(() => result.current.mutate({ domain: 'a.example', automatic: false }))
+    await waitFor(() =>
+      expect(
+        client.getQueryData<{
+          domains: { automatic?: boolean; tls: number; verified: number }[]
+        }>(['domains'])?.domains[0]
+      ).toMatchObject({ automatic: false, tls: 1, verified: 0 })
+    )
+    await waitFor(() => expect(post).toHaveBeenCalledTimes(1))
+    expect(post.mock.calls[0][1]).toEqual({
+      domain: 'a.example',
+      automatic: false,
+    })
+    // A switch's change leaves the field out.
+    act(() => result.current.mutate({ domain: 'a.example', tls: false }))
+    await waitFor(() => expect(post).toHaveBeenCalledTimes(2))
+    expect(post.mock.calls[1][1]).not.toHaveProperty('automatic')
+  })
 })

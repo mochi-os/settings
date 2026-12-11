@@ -190,6 +190,6 @@ export interface SystemHandles {
   count: number
   domains: string[]
   // Whether the core can give a handle to another user: absent from a
-  // settings app that predates it, false on a core that does.
+  // settings app that predates it, false on a core that does not.
   give?: boolean
 }

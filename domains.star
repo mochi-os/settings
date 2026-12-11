@@ -192,6 +192,7 @@ def action_domains_update(a):
     # domain, and with domains_verification on that stops it routing at all.
     verified = a.input("verified")
     tls = a.input("tls")
+    automatic = a.input("automatic")
     verified_bool = None
     tls_bool = None
     if verified != None:
@@ -204,9 +205,18 @@ def action_domains_update(a):
             a.error.label(400, "errors.invalid_value_for_key", key="tls")
             return
         tls_bool = tls == "true"
+    # A domain the server set up because someone connected through it offers
+    # no handles until it is opened to everyone. Passed only when asked for:
+    # a core older than the field refuses it.
+    changes = {}
+    if automatic != None:
+        if automatic != "true" and automatic != "false":
+            a.error.label(400, "errors.invalid_value_for_key", key="automatic")
+            return
+        changes["automatic"] = automatic == "true"
     if not domain_known(a, domain):
         return
-    mochi.domain.update(domain, verified=verified_bool, tls=tls_bool)
+    mochi.domain.update(domain, verified=verified_bool, tls=tls_bool, **changes)
     a.json({"ok": True})
 
 def action_domains_delete(a):

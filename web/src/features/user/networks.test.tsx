@@ -2390,6 +2390,98 @@ describe('Networks', () => {
     )
   })
 
+  it('offers the domain of a handle the user holds where they may not reserve, once and in order, and moves the account onto it', async () => {
+    // The domain is a Radix select, which jsdom lacks the pointer and scroll
+    // calls for.
+    Element.prototype.hasPointerCapture ??= () => false
+    Element.prototype.releasePointerCapture ??= () => {}
+    Element.prototype.scrollIntoView ??= () => {}
+    const held = (name: string, domain: string, extra = {}) => ({
+      domain,
+      name,
+      parent: '',
+      kind: 'handle',
+      created: 1700000000,
+      addresses: {},
+      ...extra,
+    })
+    const waiting = {
+      ...data.accounts[0],
+      id: 'f2',
+      type: 'fediverse',
+      identifier: '@alice@old.example',
+      restoring: { name: 'alice', domain: '' },
+    }
+    // Another account of its network waits for carol, so carol's domain is
+    // not offered for her.
+    const other = {
+      ...waiting,
+      id: 'f3',
+      identifier: '@carol@old.example',
+      restoring: { name: 'carol', domain: '' },
+    }
+    const handles = [
+      held('alice', 'given10.example'),
+      held('zoe', 'b.example'),
+      held('sam', 'given2.example'),
+      held('carol', 'taken.example'),
+      held('club', 'club.example', { kind: 'community' }),
+    ]
+    state.post.mockImplementation((url: string, body: { name?: string }) =>
+      Promise.resolve(
+        url === '-/user/networks/handle/available'
+          ? { available: false, reason: 'domain', domain: '', name: body.name }
+          : {}
+      )
+    )
+    const dialog = (account: NetworkAccount) => (
+      <QueryClientProvider client={new QueryClient()}>
+        <I18nProvider i18n={i18n}>
+          <HandleDialog
+            account={account}
+            accounts={[waiting, other]}
+            handles={handles}
+            domains={['b.example']}
+            onOpenChange={() => {}}
+          />
+        </I18nProvider>
+      </QueryClientProvider>
+    )
+    const view = render(dialog(waiting))
+    await act(async () => {
+      fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Enter' })
+    })
+    // THE POINT: the domains of the handles it may take are offered beside
+    // the one the user may reserve on, each once, in the page's order.
+    expect(
+      (await screen.findAllByRole('option')).map((o) => o.textContent)
+    ).toEqual(['b.example', 'given2.example', 'given10.example'])
+    await act(async () => {
+      fireEvent.click(screen.getByRole('option', { name: 'given10.example' }))
+    })
+    // The handle held there is theirs: offered, and moved onto at once.
+    expect(screen.getByRole('button', { name: 'alice' })).toBeTruthy()
+    expect(screen.getByText('Available')).toBeTruthy()
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Move here' }))
+    })
+    await waitFor(() =>
+      expect(state.post).toHaveBeenCalledWith(
+        '-/user/networks/account/update',
+        { id: 'f2', handle: 'alice', domain: 'given10.example' },
+        expect.anything()
+      )
+    )
+    expect(screen.queryByText('Reserve this handle?')).toBeNull()
+    view.unmount()
+    // A domain the server names stays the only one, whatever the user holds.
+    render(
+      dialog({ ...waiting, restoring: { name: 'alice', domain: 'b.example' } })
+    )
+    expect(screen.queryByRole('combobox')).toBeNull()
+    expect(screen.getByText('@b.example')).toBeTruthy()
+  })
+
   it('moves a hosted account to the address given', async () => {
     state.post.mockResolvedValue({})
     const client = new QueryClient()

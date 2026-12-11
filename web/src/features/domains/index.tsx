@@ -930,6 +930,25 @@ function DomainDetails({
     setTls(checked)
   }
 
+  // A domain the server set up because someone connected through it offers
+  // no handles until a route at / gives it an owner or an administrator opens
+  // it to everyone.
+  const openable =
+    !!domain.automatic &&
+    !!data &&
+    !data.routes.some((route) => route.path === '/' || route.path === '')
+
+  const handleOpen = () => {
+    updateDomain.mutate(
+      { domain: domain.domain, automatic: false },
+      {
+        onSuccess: () => toast.success(t`Domain updated`),
+        onError: (error) =>
+          toast.error(getErrorMessage(error, t`Failed to update domain`)),
+      }
+    )
+  }
+
   const handleDeleteRoute = (path: string) => {
     setDeletingRoute(path)
     deleteRoute.mutate(
@@ -1077,6 +1096,19 @@ function DomainDetails({
                   loading={updateDomain.isPending}
                 />
               </FieldRow>
+              {openable && (
+                <FieldRow label={t`Handles`}>
+                  <Button
+                    size='sm'
+                    variant='outline'
+                    loading={updateDomain.isPending}
+                    icon={<Users className='me-2 h-4 w-4' />}
+                    onClick={handleOpen}
+                  >
+                    <Trans>Open to everyone</Trans>
+                  </Button>
+                </FieldRow>
+              )}
             </div>
           )}
 

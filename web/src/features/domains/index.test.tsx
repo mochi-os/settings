@@ -26,8 +26,11 @@ const route = {
 const state = vi.hoisted(() => ({
   count: 1,
   admin: true,
+  // What the domain's row adds to or changes from the one listed.
+  row: {} as Record<string, unknown>,
   routes: [] as Record<string, unknown>[],
   entities: [] as { id: string; name: string }[],
+  change: vi.fn(),
   update: vi.fn(),
   remove: vi.fn(),
   delegate: vi.fn(),
@@ -59,6 +62,7 @@ vi.mock('@/hooks/use-domains', () => ({
           https: true,
           created: 0,
           updated: 0,
+          ...state.row,
         },
       ],
       delegations: [],
@@ -77,7 +81,7 @@ vi.mock('@/hooks/use-domains', () => ({
         : undefined
     ),
   useCreateDomain: () => idle,
-  useUpdateDomain: () => idle,
+  useUpdateDomain: () => ({ mutate: state.change, isPending: false }),
   useDeleteDomain: () => ({ mutate: state.remove, isPending: false }),
   useVerifyDomain: () => idle,
   useCreateRoute: () => idle,
@@ -120,8 +124,10 @@ describe('Domains', () => {
     i18n.activate('en')
     state.count = 1
     state.admin = true
+    state.row = {}
     state.routes = [route]
     state.entities = []
+    state.change.mockReset()
     state.update.mockReset()
     state.remove.mockReset()
     state.delegate.mockReset()
@@ -269,5 +275,54 @@ describe('Domains', () => {
       owner: 'u2',
       token: 'proof',
     })
+  })
+
+  it('opens a domain the server set up automatically to everyone’s handles', () => {
+    state.row = { automatic: true }
+    show()
+    expand()
+    fireEvent.click(screen.getByRole('button', { name: 'Open to everyone' }))
+    expect(state.change).toHaveBeenCalledTimes(1)
+    expect(state.change.mock.calls[0][0]).toEqual({
+      domain: 'example.com',
+      automatic: false,
+    })
+  })
+
+  it('offers no opening for a domain set up by hand, one routed to an owner, or to a delegate', () => {
+    const offered = () => {
+      const view = render(
+        <QueryClientProvider client={new QueryClient()}>
+          <I18nProvider i18n={i18n}>
+            <Domains />
+          </I18nProvider>
+        </QueryClientProvider>
+      )
+      fireEvent.click(
+        within(view.container).getByRole('button', { name: /example\.com/ })
+      )
+      const found = within(view.container).queryByRole('button', {
+        name: 'Open to everyone',
+      })
+      view.unmount()
+      return found !== null
+    }
+    // Set up by hand, or by an older core, which sends no field.
+    state.row = { automatic: false }
+    expect(offered()).toBe(false)
+    state.row = {}
+    expect(offered()).toBe(false)
+    // A route over the whole domain, as stored now and in an older row.
+    state.row = { automatic: true }
+    for (const path of ['/', '']) {
+      state.routes = [route, { ...route, path }]
+      expect(offered()).toBe(false)
+    }
+    // A route under it alone leaves it unowned.
+    state.routes = [route]
+    expect(offered()).toBe(true)
+    state.admin = false
+    expect(offered()).toBe(false)
+    expect(state.change).not.toHaveBeenCalled()
   })
 })

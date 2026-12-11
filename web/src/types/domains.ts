@@ -17,6 +17,10 @@ export interface Domain {
   // today. Not derivable here: it also depends on the verification policy and
   // on ACME being configured, neither of which the client sees.
   https: boolean
+  // Whether the server set the domain up because someone connected through
+  // it: it offers no handles until routed to an owner or opened to everyone.
+  // Only an administrator is sent it, and an older core sends none.
+  automatic?: boolean
   created: number
   updated: number
 }

@@ -69,42 +69,48 @@ export function useDomainDetails(domain: string) {
   })
 }
 
+interface DomainUpdate {
+  domain: string
+  verified?: boolean
+  tls?: boolean
+  automatic?: boolean
+}
+
 // A domain shows the change on the click, so its Verified and TLS switches
-// move at once, and go back if the server refuses.
+// move at once, an automatic domain opened to everyone loses its button, and
+// each goes back if the server refuses.
 export function useUpdateDomain() {
   const queryClient = useQueryClient()
-  const patch = optimistic(
-    queryClient,
-    (data: { domain: string; verified?: boolean; tls?: boolean }) => {
-      const changed = (old: Domain): Domain => ({
-        ...old,
-        ...(data.verified === undefined
-          ? {}
-          : { verified: data.verified ? 1 : 0 }),
-        ...(data.tls === undefined ? {} : { tls: data.tls ? 1 : 0 }),
-      })
-      return [
-        {
-          filters: { queryKey: ['domains'], exact: true },
-          update: (old: DomainsData) => ({
-            ...old,
-            domains: old.domains.map((row) =>
-              row.domain === data.domain ? changed(row) : row
-            ),
-          }),
-        },
-        {
-          filters: { queryKey: ['domains', data.domain], exact: true },
-          update: (old: DomainDetails) => ({
-            ...old,
-            domain: changed(old.domain),
-          }),
-        },
-      ]
-    }
-  )
+  const patch = optimistic(queryClient, (data: DomainUpdate) => {
+    const changed = (old: Domain): Domain => ({
+      ...old,
+      ...(data.verified === undefined
+        ? {}
+        : { verified: data.verified ? 1 : 0 }),
+      ...(data.tls === undefined ? {} : { tls: data.tls ? 1 : 0 }),
+      ...(data.automatic === undefined ? {} : { automatic: data.automatic }),
+    })
+    return [
+      {
+        filters: { queryKey: ['domains'], exact: true },
+        update: (old: DomainsData) => ({
+          ...old,
+          domains: old.domains.map((row) =>
+            row.domain === data.domain ? changed(row) : row
+          ),
+        }),
+      },
+      {
+        filters: { queryKey: ['domains', data.domain], exact: true },
+        update: (old: DomainDetails) => ({
+          ...old,
+          domain: changed(old.domain),
+        }),
+      },
+    ]
+  })
   return useMutation({
-    mutationFn: (data: { domain: string; verified?: boolean; tls?: boolean }) =>
+    mutationFn: (data: DomainUpdate) =>
       requestHelpers.post(
         endpoints.domains.update,
         data,

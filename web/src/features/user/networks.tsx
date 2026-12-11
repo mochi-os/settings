@@ -1079,7 +1079,7 @@ export function MoveDialog({
 // network on it, moved at once, or a free one, reserved for it once
 // confirmed. The domain is the one the server names for the move, shown and
 // not chosen, or where it names none one the user chooses among those they
-// may reserve on.
+// may reserve on and those of the handles they hold that it may take.
 export function HandleDialog({
   account,
   accounts,
@@ -1094,26 +1094,13 @@ export function HandleDialog({
   onOpenChange: (open: boolean) => void
 }) {
   const { t } = useLingui()
-  const [name, setName] = useState(account.restoring?.name ?? '')
-  const [picked, setPicked] = useState(domains[0] ?? '')
-  const [confirming, setConfirming] = useState(false)
-  const update = useAccountUpdate()
-  // A refused move may name a domain where the dialog opened on none: the
-  // one named wins over the one picked.
-  const fixed = account.restoring?.domain ?? ''
-  const domain =
-    fixed || (domains.includes(picked) ? picked : (domains[0] ?? ''))
-  const { result, failure, checking } = useAvailability(name, domain)
-  const typed = normaliseHandle(name)
-  const address = domain ? `${typed}@${domain}` : typed
   // The account itself may be the one on its own handle: restored with the
   // address it had, which that handle names. A handle any other hosted
   // account of its network is on, or another waiting of its network would
   // take, is not, wherever each is listed.
-  const own = handles.filter(
+  const free = handles.filter(
     (h) =>
       h.kind === 'handle' &&
-      h.domain === domain &&
       !accounts.some(
         (a) =>
           a.id !== account.id &&
@@ -1122,6 +1109,24 @@ export function HandleDialog({
             (!!a.restoring && normaliseHandle(a.restoring.name) === h.name))
       )
   )
+  // An administrator may have given the user a handle on a domain they may
+  // not reserve on, so its domain is offered too.
+  const offered = [...new Set([...domains, ...free.map((h) => h.domain)])].sort(
+    naturalCompare
+  )
+  const [name, setName] = useState(account.restoring?.name ?? '')
+  const [picked, setPicked] = useState(offered[0] ?? '')
+  const [confirming, setConfirming] = useState(false)
+  const update = useAccountUpdate()
+  // A refused move may name a domain where the dialog opened on none: the
+  // one named wins over the one picked.
+  const fixed = account.restoring?.domain ?? ''
+  const domain =
+    fixed || (offered.includes(picked) ? picked : (offered[0] ?? ''))
+  const { result, failure, checking } = useAvailability(name, domain)
+  const typed = normaliseHandle(name)
+  const address = domain ? `${typed}@${domain}` : typed
+  const own = free.filter((h) => h.domain === domain)
   const mine = own.some((h) => h.name === typed)
   const handleMove = async () => {
     try {
@@ -1151,11 +1156,11 @@ export function HandleDialog({
               autoComplete='off'
               onChange={(e) => setName(e.target.value.trim().toLowerCase())}
             />
-            {domain && (fixed || domains.length < 2) && (
+            {domain && (fixed || offered.length < 2) && (
               <span className='text-muted-foreground text-sm'>@{domain}</span>
             )}
           </div>
-          {!fixed && domains.length > 1 && (
+          {!fixed && offered.length > 1 && (
             <div className='grid gap-2'>
               <Label htmlFor='account-domain'>
                 <Trans>Domain</Trans>
@@ -1165,7 +1170,7 @@ export function HandleDialog({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {domains.map((d) => (
+                  {offered.map((d) => (
                     <SelectItem key={d} value={d}>
                       {d}
                     </SelectItem>
