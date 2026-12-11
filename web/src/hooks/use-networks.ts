@@ -57,7 +57,9 @@ function useNetworksMutation<T, V>(call: (variables: V) => Promise<T>) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: call,
-    onSuccess: () => {
+    // A refusal can change what the page shows too: a move refused for the
+    // account now going elsewhere records where it would go.
+    onSettled: () => {
       void queryClient.invalidateQueries({ queryKey: ['networks'] })
     },
   })
@@ -82,13 +84,16 @@ export function useHandleReserve() {
   )
 }
 
+// Step-up gated, since the handle's accounts go with it: token is the proof,
+// spent by this one call.
 export function useHandleRelease() {
-  return useNetworksMutation((data: { name: string; domain: string }) =>
-    requestHelpers.post(
-      endpoints.networks.handleRelease,
-      data,
-      NO_GLOBAL_ERROR_TOAST_CONFIG
-    )
+  return useNetworksMutation(
+    (data: { name: string; domain: string; token: string }) =>
+      requestHelpers.post(
+        endpoints.networks.handleRelease,
+        data,
+        NO_GLOBAL_ERROR_TOAST_CONFIG
+      )
   )
 }
 
@@ -118,11 +123,13 @@ export function useAccountLink() {
   )
 }
 
+// A hosted account's removal is step-up gated: token is the proof, spent by
+// this one call. Unlinking a linked account takes none.
 export function useAccountRemove() {
-  return useNetworksMutation((id: string) =>
+  return useNetworksMutation((data: { id: string; token?: string }) =>
     requestHelpers.post(
       endpoints.networks.accountRemove,
-      { id },
+      data.token ? { id: data.id, token: data.token } : { id: data.id },
       NO_GLOBAL_ERROR_TOAST_CONFIG
     )
   )
@@ -135,6 +142,8 @@ export function useAccountUpdate() {
       label?: string
       profile?: boolean
       automated?: boolean
+      handle?: string
+      domain?: string
     }) =>
       requestHelpers.post<NetworkAccount>(
         endpoints.networks.accountUpdate,
@@ -156,10 +165,12 @@ export function useAccountAliases() {
   )
 }
 
-// The labellers a hosted Bluesky account reads, by identifier (phase 19).
+// A hosted account's home feed. With create, a new feed replaces previous,
+// the home the page last saw ('' for none); a home the account has been given
+// since is kept, so a retry makes no second feed.
 export function useAccountHome() {
   return useNetworksMutation(
-    (data: { id: string; feed: string; create?: string }) =>
+    (data: { id: string; feed: string; create?: string; previous?: string }) =>
       requestHelpers.post<NetworkAccount>(
         endpoints.networks.accountHome,
         data,
@@ -168,6 +179,7 @@ export function useAccountHome() {
   )
 }
 
+// The labellers a hosted Bluesky account reads, by identifier (phase 19).
 export function useAccountLabelers() {
   return useNetworksMutation((data: { id: string; labelers: string[] }) =>
     requestHelpers.post<NetworkAccount>(
@@ -178,13 +190,16 @@ export function useAccountLabelers() {
   )
 }
 
+// Step-up gated, since the followers are moved for good: token is the proof,
+// spent by this one call.
 export function useAccountMove() {
-  return useNetworksMutation((data: { id: string; address: string }) =>
-    requestHelpers.post<NetworkAccount>(
-      endpoints.networks.accountMove,
-      data,
-      NO_GLOBAL_ERROR_TOAST_CONFIG
-    )
+  return useNetworksMutation(
+    (data: { id: string; address: string; token: string }) =>
+      requestHelpers.post<NetworkAccount>(
+        endpoints.networks.accountMove,
+        data,
+        NO_GLOBAL_ERROR_TOAST_CONFIG
+      )
   )
 }
 
@@ -206,13 +221,15 @@ export function useAccountKeys(id: string | null) {
   })
 }
 
+// Step-up gated, as the recovery key is: token is the proof, spent by this
+// one call.
 export function useAccountKeysReplace() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (id: string) =>
+    mutationFn: (data: { id: string; token: string }) =>
       requestHelpers.post(
         endpoints.networks.accountKeysReplace,
-        { id },
+        data,
         NO_GLOBAL_ERROR_TOAST_CONFIG
       ),
     onSuccess: () => {
@@ -221,13 +238,22 @@ export function useAccountKeysReplace() {
   })
 }
 
+// Step-up gated, since the key can move the account away: token is the
+// proof, spent by this one call.
 export function useAccountKeysRecovery() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (id: string) =>
-      requestHelpers.post<{ public: string; private: string }>(
+    // confirmed is false where the identity directory may have taken the key
+    // but neither its answer nor a second look arrived: the key may be in
+    // use, so the user keeps it all the same.
+    mutationFn: (data: { id: string; token: string }) =>
+      requestHelpers.post<{
+        public: string
+        private: string
+        confirmed?: boolean
+      }>(
         endpoints.networks.accountKeysRecovery,
-        { id },
+        data,
         NO_GLOBAL_ERROR_TOAST_CONFIG
       ),
     // The private half is shown once and never kept, so the result is not
@@ -242,9 +268,11 @@ export function useAccountKeysRecovery() {
 }
 
 // A password for signing in to a hosted account from another app, shown once.
+// Step-up gated, since it does not expire: token is the proof, spent by this
+// one call.
 export function useAccountPassword() {
   return useMutation({
-    mutationFn: (data: { id: string; name: string }) =>
+    mutationFn: (data: { id: string; name: string; token: string }) =>
       requestHelpers.post<{ password: string }>(
         endpoints.networks.accountPassword,
         data,

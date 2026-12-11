@@ -12,9 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
 import { Route as AuthenticatedDomainsRouteImport } from './routes/_authenticated/domains'
-import { Route as AuthenticatedDocumentPrivacyRouteImport } from './routes/_authenticated/document/privacy'
-import { Route as AuthenticatedDocumentRulesRouteImport } from './routes/_authenticated/document/rules'
-import { Route as AuthenticatedDocumentTermsRouteImport } from './routes/_authenticated/document/terms'
+import { Route as DocumentPrivacyRouteImport } from './routes/document/privacy'
+import { Route as DocumentRulesRouteImport } from './routes/document/rules'
+import { Route as DocumentTermsRouteImport } from './routes/document/terms'
 import { Route as AuthenticatedSystemBlocksRouteImport } from './routes/_authenticated/system/blocks'
 import { Route as AuthenticatedSystemDocumentsRouteImport } from './routes/_authenticated/system/documents'
 import { Route as AuthenticatedSystemFederationRouteImport } from './routes/_authenticated/system/federation'
@@ -48,24 +48,21 @@ const AuthenticatedDomainsRoute = AuthenticatedDomainsRouteImport.update({
   path: '/domains',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedDocumentPrivacyRoute =
-  AuthenticatedDocumentPrivacyRouteImport.update({
-    id: '/document/privacy',
-    path: '/document/privacy',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedDocumentRulesRoute =
-  AuthenticatedDocumentRulesRouteImport.update({
-    id: '/document/rules',
-    path: '/document/rules',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedDocumentTermsRoute =
-  AuthenticatedDocumentTermsRouteImport.update({
-    id: '/document/terms',
-    path: '/document/terms',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
+const DocumentPrivacyRoute = DocumentPrivacyRouteImport.update({
+  id: '/document/privacy',
+  path: '/document/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocumentRulesRoute = DocumentRulesRouteImport.update({
+  id: '/document/rules',
+  path: '/document/rules',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocumentTermsRoute = DocumentTermsRouteImport.update({
+  id: '/document/terms',
+  path: '/document/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedSystemBlocksRoute =
   AuthenticatedSystemBlocksRouteImport.update({
     id: '/system/blocks',
@@ -176,9 +173,9 @@ const AuthenticatedUserSessionsRoute =
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
   '/domains': typeof AuthenticatedDomainsRoute
-  '/document/privacy': typeof AuthenticatedDocumentPrivacyRoute
-  '/document/rules': typeof AuthenticatedDocumentRulesRoute
-  '/document/terms': typeof AuthenticatedDocumentTermsRoute
+  '/document/privacy': typeof DocumentPrivacyRoute
+  '/document/rules': typeof DocumentRulesRoute
+  '/document/terms': typeof DocumentTermsRoute
   '/system/blocks': typeof AuthenticatedSystemBlocksRoute
   '/system/documents': typeof AuthenticatedSystemDocumentsRoute
   '/system/federation': typeof AuthenticatedSystemFederationRoute
@@ -200,10 +197,10 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/domains': typeof AuthenticatedDomainsRoute
+  '/document/privacy': typeof DocumentPrivacyRoute
+  '/document/rules': typeof DocumentRulesRoute
+  '/document/terms': typeof DocumentTermsRoute
   '/': typeof AuthenticatedIndexRoute
-  '/document/privacy': typeof AuthenticatedDocumentPrivacyRoute
-  '/document/rules': typeof AuthenticatedDocumentRulesRoute
-  '/document/terms': typeof AuthenticatedDocumentTermsRoute
   '/system/blocks': typeof AuthenticatedSystemBlocksRoute
   '/system/documents': typeof AuthenticatedSystemDocumentsRoute
   '/system/federation': typeof AuthenticatedSystemFederationRoute
@@ -227,10 +224,10 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/_authenticated/domains': typeof AuthenticatedDomainsRoute
+  '/document/privacy': typeof DocumentPrivacyRoute
+  '/document/rules': typeof DocumentRulesRoute
+  '/document/terms': typeof DocumentTermsRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
-  '/_authenticated/document/privacy': typeof AuthenticatedDocumentPrivacyRoute
-  '/_authenticated/document/rules': typeof AuthenticatedDocumentRulesRoute
-  '/_authenticated/document/terms': typeof AuthenticatedDocumentTermsRoute
   '/_authenticated/system/blocks': typeof AuthenticatedSystemBlocksRoute
   '/_authenticated/system/documents': typeof AuthenticatedSystemDocumentsRoute
   '/_authenticated/system/federation': typeof AuthenticatedSystemFederationRoute
@@ -279,10 +276,10 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/domains'
-    | '/'
     | '/document/privacy'
     | '/document/rules'
     | '/document/terms'
+    | '/'
     | '/system/blocks'
     | '/system/documents'
     | '/system/federation'
@@ -305,10 +302,10 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_authenticated'
     | '/_authenticated/domains'
+    | '/document/privacy'
+    | '/document/rules'
+    | '/document/terms'
     | '/_authenticated/'
-    | '/_authenticated/document/privacy'
-    | '/_authenticated/document/rules'
-    | '/_authenticated/document/terms'
     | '/_authenticated/system/blocks'
     | '/_authenticated/system/documents'
     | '/_authenticated/system/federation'
@@ -331,6 +328,9 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  DocumentPrivacyRoute: typeof DocumentPrivacyRoute
+  DocumentRulesRoute: typeof DocumentRulesRoute
+  DocumentTermsRoute: typeof DocumentTermsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -356,26 +356,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDomainsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/document/privacy': {
-      id: '/_authenticated/document/privacy'
+    '/document/privacy': {
+      id: '/document/privacy'
       path: '/document/privacy'
       fullPath: '/document/privacy'
-      preLoaderRoute: typeof AuthenticatedDocumentPrivacyRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      preLoaderRoute: typeof DocumentPrivacyRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/document/rules': {
-      id: '/_authenticated/document/rules'
+    '/document/rules': {
+      id: '/document/rules'
       path: '/document/rules'
       fullPath: '/document/rules'
-      preLoaderRoute: typeof AuthenticatedDocumentRulesRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      preLoaderRoute: typeof DocumentRulesRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/document/terms': {
-      id: '/_authenticated/document/terms'
+    '/document/terms': {
+      id: '/document/terms'
       path: '/document/terms'
       fullPath: '/document/terms'
-      preLoaderRoute: typeof AuthenticatedDocumentTermsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      preLoaderRoute: typeof DocumentTermsRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/system/blocks': {
       id: '/_authenticated/system/blocks'
@@ -509,9 +509,6 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDomainsRoute: typeof AuthenticatedDomainsRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
-  AuthenticatedDocumentPrivacyRoute: typeof AuthenticatedDocumentPrivacyRoute
-  AuthenticatedDocumentRulesRoute: typeof AuthenticatedDocumentRulesRoute
-  AuthenticatedDocumentTermsRoute: typeof AuthenticatedDocumentTermsRoute
   AuthenticatedSystemBlocksRoute: typeof AuthenticatedSystemBlocksRoute
   AuthenticatedSystemDocumentsRoute: typeof AuthenticatedSystemDocumentsRoute
   AuthenticatedSystemFederationRoute: typeof AuthenticatedSystemFederationRoute
@@ -535,9 +532,6 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDomainsRoute: AuthenticatedDomainsRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
-  AuthenticatedDocumentPrivacyRoute: AuthenticatedDocumentPrivacyRoute,
-  AuthenticatedDocumentRulesRoute: AuthenticatedDocumentRulesRoute,
-  AuthenticatedDocumentTermsRoute: AuthenticatedDocumentTermsRoute,
   AuthenticatedSystemBlocksRoute: AuthenticatedSystemBlocksRoute,
   AuthenticatedSystemDocumentsRoute: AuthenticatedSystemDocumentsRoute,
   AuthenticatedSystemFederationRoute: AuthenticatedSystemFederationRoute,
@@ -563,6 +557,9 @@ const AuthenticatedRouteRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  DocumentPrivacyRoute: DocumentPrivacyRoute,
+  DocumentRulesRoute: DocumentRulesRoute,
+  DocumentTermsRoute: DocumentTermsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

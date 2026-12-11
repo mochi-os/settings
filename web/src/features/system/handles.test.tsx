@@ -4,6 +4,7 @@
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
 import { i18n } from '@lingui/core'
 import { I18nProvider } from '@lingui/react'
+import { toast } from '@mochi/web'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { SystemHandles } from './handles'
@@ -17,6 +18,12 @@ const state = vi.hoisted(() => ({
   calls: [] as [number, number, string][],
   release: vi.fn(),
   takedown: vi.fn(),
+  give: vi.fn(),
+  stepUp: vi.fn((run: (token: string) => void) => run('proof')),
+}))
+
+vi.mock('@/lib/use-step-up', () => ({
+  useStepUp: () => ({ request: state.stepUp, dialog: null }),
 }))
 
 vi.mock('@mochi/web', async (original) => ({
@@ -39,6 +46,10 @@ vi.mock('@/hooks/use-system-networks', () => ({
   }),
   useSystemAccountTakedown: () => ({
     mutateAsync: state.takedown,
+    isPending: false,
+  }),
+  useSystemHandleGive: () => ({
+    mutateAsync: state.give,
     isPending: false,
   }),
 }))
@@ -73,8 +84,9 @@ const registry = (
 const page = (
   handles: ReturnType<typeof registry>[],
   count = handles.length,
-  domains = ['example.com']
-): SystemHandlesData => ({ handles, count, domains })
+  domains = ['example.com'],
+  give = true
+): SystemHandlesData => ({ handles, count, domains, give })
 
 function show(data: SystemHandlesData) {
   state.data = data
@@ -94,6 +106,49 @@ describe('System handles', () => {
     state.calls = []
     state.release.mockReset()
     state.takedown.mockReset()
+    state.give.mockReset()
+    vi.mocked(toast.success).mockReset()
+    vi.mocked(toast.error).mockReset()
+    // A step-up a test dismisses with a one-off is not carried into the next.
+    state.stepUp.mockReset()
+    state.stepUp.mockImplementation((run: (token: string) => void) =>
+      run('proof')
+    )
+  })
+
+  it("releases a handle once confirmed, only with a step-up's proof", async () => {
+    state.release.mockResolvedValue({ released: true })
+    show(page([registry('alice', '', 'Alice', 'alice@example.com')]))
+    const release = async () => {
+      await act(async () => {
+        fireEvent.pointerDown(
+          screen.getAllByRole('button', { name: 'Handle actions' })[0],
+          { button: 0, ctrlKey: false }
+        )
+      })
+      await act(async () => {
+        fireEvent.click(
+          await screen.findByRole('menuitem', { name: 'Release' })
+        )
+      })
+      await act(async () => {
+        fireEvent.click(await screen.findByRole('button', { name: 'Release' }))
+      })
+    }
+    // A step-up dismissed releases nothing.
+    state.stepUp.mockImplementationOnce(() => {})
+    await release()
+    expect(state.stepUp).toHaveBeenCalledTimes(1)
+    expect(state.release).not.toHaveBeenCalled()
+    // THE POINT: the release carries the step-up's proof.
+    await release()
+    await waitFor(() =>
+      expect(state.release).toHaveBeenCalledWith({
+        name: 'alice',
+        domain: 'example.com',
+        token: 'proof',
+      })
+    )
   })
 
   it("names a handle's networks, and takes a Bluesky account down or restores it", async () => {
@@ -360,5 +415,92 @@ describe('System handles', () => {
   it('offers no chooser without a domain to reserve on', () => {
     show(page([], 0, []))
     expect(screen.queryByText('Take a name')).toBeNull()
+    expect(screen.queryAllByRole('button', { name: 'Give a handle' })).toEqual(
+      []
+    )
+  })
+
+  it('offers no gift on a core that cannot give one', () => {
+    show(page([], 0, ['example.com'], false))
+    // The chooser still offers the domain; only the gift is left out.
+    expect(screen.getAllByText('Take a name').length).toBeGreaterThan(0)
+    expect(screen.queryAllByRole('button', { name: 'Give a handle' })).toEqual(
+      []
+    )
+  })
+
+  it('gives a handle to a user, naming them, the handle and the domain chosen', async () => {
+    // The domain is a Radix select, which jsdom lacks the pointer and scroll
+    // calls for.
+    Element.prototype.hasPointerCapture ??= () => false
+    Element.prototype.releasePointerCapture ??= () => {}
+    Element.prototype.scrollIntoView ??= () => {}
+    state.give.mockResolvedValue({ given: true })
+    show(page([], 0, ['a.example', 'example.com']))
+    // The header's actions are laid out twice, for narrow and wide screens.
+    await act(async () => {
+      fireEvent.click(
+        screen.getAllByRole('button', { name: 'Give a handle' })[0]
+      )
+    })
+    fireEvent.change(await screen.findByLabelText('Email'), {
+      target: { value: ' bob@example.com ' },
+    })
+    fireEvent.change(screen.getByLabelText('Handle'), {
+      target: { value: 'Bobby' },
+    })
+    await act(async () => {
+      fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Enter' })
+    })
+    await act(async () => {
+      fireEvent.click(
+        await screen.findByRole('option', { name: 'example.com' })
+      )
+    })
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Give' }))
+    })
+    // THE POINT: the gift names the user, the handle as it is stored and the
+    // domain chosen.
+    await waitFor(() =>
+      expect(state.give).toHaveBeenCalledWith({
+        username: 'bob@example.com',
+        name: 'bobby',
+        domain: 'example.com',
+      })
+    )
+    expect(toast.success).toHaveBeenCalledWith('Handle given')
+    await waitFor(() => expect(screen.queryByLabelText('Email')).toBeNull())
+  })
+
+  it("shows the server's reason when a gift is refused, and keeps the dialog open", async () => {
+    state.give.mockRejectedValue(new Error('That user is suspended'))
+    show(page([], 0, ['example.com']))
+    await act(async () => {
+      fireEvent.click(
+        screen.getAllByRole('button', { name: 'Give a handle' })[0]
+      )
+    })
+    fireEvent.change(await screen.findByLabelText('Email'), {
+      target: { value: 'carol@example.com' },
+    })
+    fireEvent.change(screen.getByLabelText('Handle'), {
+      target: { value: 'carol' },
+    })
+    // One domain: no choice to make, and it is the one given on.
+    expect(screen.queryByRole('combobox')).toBeNull()
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Give' }))
+    })
+    await waitFor(() =>
+      expect(toast.error).toHaveBeenCalledWith('That user is suspended')
+    )
+    expect(state.give).toHaveBeenCalledWith({
+      username: 'carol@example.com',
+      name: 'carol',
+      domain: 'example.com',
+    })
+    expect(toast.success).not.toHaveBeenCalled()
+    expect(screen.getByLabelText('Email')).toBeTruthy()
   })
 })

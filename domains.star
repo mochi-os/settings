@@ -131,6 +131,13 @@ def action_domains(a):
         domains = [domain_public(info) for info in domain_map.values() if info]
         a.json({"domains": domains, "delegations": delegations, "count": len(domains), "admin": False})
 
+def route_marked(route, manageable):
+    """A route as the page lists it, saying whether the viewer may edit and
+    delete it."""
+    route = dict(route)
+    route["manageable"] = manageable
+    return route
+
 def action_domains_get(a):
     """Get domain details with routes and delegations"""
     domain = a.input("domain")
@@ -143,7 +150,7 @@ def action_domains_get(a):
         if not info:
             a.error.label(404, "errors.domain_not_found")
             return
-        routes = enrich_routes_with_names(mochi.domain.route.list(domain))
+        routes = [route_marked(route, True) for route in enrich_routes_with_names(mochi.domain.route.list(domain))]
         delegations = mochi.domain.delegation.list(domain, "")
         a.json({"domain": info, "routes": routes, "delegations": enrich_delegations(delegations), "admin": True})
     else:
@@ -163,7 +170,14 @@ def action_domains_get(a):
                 if delegation_covers(d["path"], route["path"]):
                     accessible_routes.append(route)
                     break
-        a.json({"domain": info, "routes": enrich_routes_with_names(accessible_routes), "delegations": delegations, "admin": False})
+        # A delegate sees every route under their paths but changes only their
+        # own (route_existing), so each says which, without the owner's uid.
+        routes = []
+        for route in enrich_routes_with_names(accessible_routes):
+            marked = route_marked(route, route["owner"] == a.user.id)
+            marked.pop("owner", None)
+            routes.append(marked)
+        a.json({"domain": info, "routes": routes, "delegations": delegations, "admin": False})
 
 def action_domains_update(a):
     """Update domain settings (admin only)"""
@@ -178,6 +192,7 @@ def action_domains_update(a):
     # domain, and with domains_verification on that stops it routing at all.
     verified = a.input("verified")
     tls = a.input("tls")
+    automatic = a.input("automatic")
     verified_bool = None
     tls_bool = None
     if verified != None:
@@ -190,18 +205,35 @@ def action_domains_update(a):
             a.error.label(400, "errors.invalid_value_for_key", key="tls")
             return
         tls_bool = tls == "true"
+    # A domain the server set up because someone connected through it offers
+    # no handles until it is opened to everyone. Passed only when asked for:
+    # a core older than the field refuses it.
+    changes = {}
+    if automatic != None:
+        if automatic != "true" and automatic != "false":
+            a.error.label(400, "errors.invalid_value_for_key", key="automatic")
+            return
+        changes["automatic"] = automatic == "true"
     if not domain_known(a, domain):
         return
-    mochi.domain.update(domain, verified=verified_bool, tls=tls_bool)
+    mochi.domain.update(domain, verified=verified_bool, tls=tls_bool, **changes)
     a.json({"ok": True})
 
 def action_domains_delete(a):
-    """Delete a domain (admin only)"""
+    """Delete a domain (admin only). Step-up gated, as the administrator's
+    other destructive actions are: the hostname stops serving every route on
+    it."""
     if not require_admin(a):
         return
     domain = a.input("domain")
     if not domain:
         a.error.label(400, "errors.missing_domain")
+        return
+    # Checked before the step-up, which spends the proof.
+    if not domain_known(a, domain):
+        return
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        a.error.label(400, "errors.reauthentication_required")
         return
     mochi.domain.delete(domain)
     a.json({"ok": True})
@@ -303,7 +335,8 @@ def action_domains_route_delete(a):
 # Delegation management (admin only)
 
 def action_domains_delegation_create(a):
-    """Create a delegation (admin only)"""
+    """Create a delegation (admin only). Step-up gated: it hands a path of a
+    hostname to another account, deciding which account it serves."""
     if not require_admin(a):
         return
     domain = a.input("domain")
@@ -316,6 +349,10 @@ def action_domains_delegation_create(a):
         return
     if not mochi.user.get(owner):
         a.error.label(404, "errors.user_not_found")
+        return
+    # After the checks, so a mistyped owner does not use up the proof.
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        a.error.label(400, "errors.reauthentication_required")
         return
     mochi.domain.delegation.create(domain, path, owner)
     a.json({"ok": True})
@@ -350,8 +387,14 @@ def action_domains_apps(a):
     a.json({"apps": apps})
 
 def action_domains_entities(a):
-    """List entities owned by the current user for route targets"""
+    """List entities owned by the current user for route targets: those whose
+    app serves a page on a domain, which it declares by class. A core from
+    before the declaration cannot say, and none is declared until the apps
+    that serve one ship it, so every entity is offered until then."""
     entities = mochi.entity.owned()
+    classes = mochi.domain.classes() if hasattr(mochi.domain, "classes") else []
+    if classes:
+        entities = [entity for entity in entities if entity.get("class") in classes]
     a.json({"entities": entities})
 
 def enrich_routes_with_names(routes):

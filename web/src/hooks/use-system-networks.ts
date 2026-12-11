@@ -92,12 +92,29 @@ export function useSystemAccountTakedown() {
   })
 }
 
+// Giving a handle to a user changes the registry and, where the owner gave it
+// to themselves, the Networks page too.
+export function useSystemHandleGive() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (data: { username: string; name: string; domain: string }) =>
+      requestHelpers.post(endpoints.system.handlesGive, data, {
+        mochi: { showGlobalErrorToast: false },
+      }),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['system', 'handles'] })
+      void queryClient.invalidateQueries({ queryKey: ['networks'] })
+    },
+  })
+}
+
 // Releasing a handle changes the registry and, where the handle was the
-// owner's own, the Networks page too.
+// owner's own, the Networks page too. Step-up gated, as the owner's other
+// destructive actions are: token is the proof, spent by this one call.
 export function useSystemHandleRelease() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (data: { name: string; domain: string }) =>
+    mutationFn: (data: { name: string; domain: string; token: string }) =>
       requestHelpers.post(endpoints.system.handlesRelease, data, {
         mochi: { showGlobalErrorToast: false },
       }),

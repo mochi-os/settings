@@ -16,7 +16,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: ../../../lib/web/src/lib/error-normalizer.ts
 msgid "Please check your internet connection and try again."
-msgstr "Bitte überprüfe deine Internetverbindung und versuche es erneut."
+msgstr "Bitte überprüfen Sie Ihre Internetverbindung und versuchen Sie es erneut."
 
 #. placeholder {0}: releasing.name
 #: src/features/system/handles.tsx
@@ -26,7 +26,7 @@ msgstr "\"{0}\" und die Namen darunter werden freigegeben, sodass jeder sie nehm
 #. placeholder {0}: releasing.name
 #: src/features/user/networks.tsx
 msgid "\"{0}\" and the names under it will be freed for anyone to take. Their accounts, everything those published and their followers are removed."
-msgstr "\"{0}\" und die Namen darunter werden freigegeben, sodass jeder sie nehmen kann. Ihre Konten, alles, was diese veröffentlicht haben, und ihre Follower werden entfernt."
+msgstr "\"{0}\" und die Namen darunter werden freigegeben, sodass jeder sie nehmen kann. Die Konten darauf, alles, was diese veröffentlicht haben, und ihre Follower werden entfernt."
 
 #. placeholder {0}: account.identifier
 #. placeholder {0}: removing.identifier
@@ -56,6 +56,7 @@ msgstr "\"{0}\" wird auf allen Geräten abgemeldet und muss sich erneut anmelden
 msgid "\"{0}\" will be unlinked. What was published through it stays on {1}."
 msgstr "Die Verknüpfung von \"{0}\" wird aufgehoben. Was darüber veröffentlicht wurde, bleibt auf {1}."
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "\"{address}\" will be yours on every network this server offers. A handle cannot be renamed; releasing it later removes its accounts and their followers."
 msgstr "\"{address}\" gehört Ihnen in jedem Netzwerk, das dieser Server anbietet. Ein Handle kann nicht umbenannt werden; wenn Sie es später freigeben, werden seine Konten und deren Follower entfernt."
@@ -88,8 +89,9 @@ msgstr "(Kein Titel)"
 
 #: ../../../lib/web/src/components/member-list.tsx
 msgid "(you)"
-msgstr "(du)"
+msgstr "(Sie)"
 
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
@@ -126,7 +128,7 @@ msgstr "{0, plural, one {# Datei geändert} other {# Dateien geändert}}"
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# Ergebnis} other {# Ergebnisse}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -148,7 +150,7 @@ msgstr "{0, plural, one {# Sitzung widerrufen} other {# Sitzungen widerrufen}}"
 #. placeholder {0}: data.count
 #: src/features/system/users.tsx
 msgid "{0, plural, one {Showing {first}–{last} of {total} user} other {Showing {first}–{last} of {total} users}}"
-msgstr "{0, plural, one {Zeige {first}–{last} von {total} Benutzer} other {Zeige {first}–{last} von {total} Benutzern}}"
+msgstr "{0, plural, one {{first}–{last} von {total} Benutzer} other {{first}–{last} von {total} Benutzern}}"
 
 #. placeholder {0}: name || t`Device`
 #: src/features/user/notifications.tsx
@@ -168,8 +170,8 @@ msgstr "{0} · Push"
 msgid "{0} (development)"
 msgstr "{0} (Entwicklung)"
 
-#. placeholder {0}: formatNumber(network.relay.accounts ?? 0)
-#. placeholder {1}: formatNumber(network.relay.limit)
+#. placeholder {0}: formatNumber(relay.accounts ?? 0)
+#. placeholder {1}: formatNumber(relay.limit)
 #: src/features/system/status.tsx
 msgid "{0} / {1} accounts"
 msgstr "{0} / {1} Konten"
@@ -196,16 +198,12 @@ msgstr "{count, plural, one {#Wo} other {#Wo}}"
 
 #: src/features/system/handles.tsx
 msgid "{count, plural, one {Showing {first}–{last} of {total} handle} other {Showing {first}–{last} of {total} handles}}"
-msgstr "{count, plural, one {Zeige {first}–{last} von {total} Handle} other {Zeige {first}–{last} von {total} Handles}}"
+msgstr "{count, plural, one {{first}–{last} von {total} Handle} other {{first}–{last} von {total} Handles}}"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day}, {from} bis {to}"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "{entityLabel}-Name"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -386,6 +384,7 @@ msgstr "Konto anderswo"
 msgid "Account linked"
 msgstr "Konto verknüpft"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Account moved"
 msgstr "Konto umgezogen"
@@ -605,13 +604,9 @@ msgstr "Alle Kommentare"
 msgid "All day"
 msgstr "Ganztägig"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "Allen erlauben, nach {entityLabel} zu suchen"
-
 #: src/features/system/settings.tsx
 msgid "Allow new signups"
-msgstr "Neue Anmeldungen erlauben"
+msgstr "Neue Registrierungen erlauben"
 
 #: src/features/user/account.tsx
 msgid "Allow others to find you in directory"
@@ -629,6 +624,11 @@ msgstr "Benutzern erlauben, Apps zu installieren"
 msgid "Allowed"
 msgstr "Erlaubt"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "Bernstein"
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "Ein Fehler ist aufgetreten"
@@ -639,6 +639,7 @@ msgid "An unexpected error occurred"
 msgstr "Ein unerwarteter Fehler ist aufgetreten"
 
 #: src/features/user/connected-accounts.tsx
+#: src/hooks/use-account.ts
 msgid "Android client"
 msgstr "Android-Client"
 
@@ -663,7 +664,12 @@ msgstr "Alle angemeldeten Personen"
 msgid "Anything subscribed to this feed will stop receiving it. You can copy a new URL afterwards."
 msgstr "Alles, was diesen Feed abonniert hat, empfängt ihn nicht mehr. Danach können Sie eine neue URL kopieren."
 
+#: src/features/user/sessions.tsx
+msgid "Anything using it will no longer act as you."
+msgstr "Nichts, was ihn verwendet, kann dann noch in Ihrem Namen handeln."
+
 #: src/features/domains/index.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "App"
 msgstr "App"
@@ -708,7 +714,7 @@ msgstr "Möchten Sie sich wirklich abmelden? Sie müssen sich erneut anmelden, u
 
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "Are you sure you want to resign?"
-msgstr "Möchtest du wirklich aufgeben?"
+msgstr "Möchten Sie wirklich aufgeben?"
 
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "Are you sure you want to resign? {opponentName} will win the game."
@@ -765,6 +771,7 @@ msgid "Automatic certificates"
 msgstr "Automatische Zertifikate"
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Available"
 msgstr "Verfügbar"
 
@@ -811,6 +818,11 @@ msgstr "Banner aktualisiert"
 msgid "Binary file not shown"
 msgstr "Binärdatei wird nicht angezeigt"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "Schwarz"
+
 #: src/features/system/blocks.tsx
 #: src/features/system/reports.tsx
 #: src/features/user/networks.tsx
@@ -828,9 +840,12 @@ msgid "Block {0}?"
 msgstr "{0} blockieren?"
 
 #: ../../../lib/web/src/components/member-list.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "{name} blockieren"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "Mitglied blockieren"
 
 #: src/features/system/reports.tsx
 msgid "Block server {host}"
@@ -872,9 +887,18 @@ msgstr "Navigation zu nicht vertrauenswürdigem Link blockiert"
 msgid "Blocks"
 msgstr "Blockiert"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "Blau"
+
 #: src/features/system/settings.tsx
 msgid "Bluesky labellers"
 msgstr "Bluesky-Labeler"
+
+#: src/features/system/status.tsx
+msgid "Bluesky relay"
+msgstr "Bluesky-Relais"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
@@ -932,10 +956,12 @@ msgstr "Kamera nicht verfügbar"
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/login.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
@@ -1051,9 +1077,15 @@ msgstr "Datei auswählen"
 msgid "Choose language"
 msgstr "Sprache auswählen"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "Klasse"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1063,10 +1095,6 @@ msgstr "Sprache auswählen"
 #: src/features/system/settings.tsx
 msgid "Clear"
 msgstr "Leeren"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "Alle leeren"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -1094,13 +1122,9 @@ msgstr "Konto schließen"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "Navigation schließen"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "Panel schließen"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1235,10 +1259,6 @@ msgstr "Inhalt nicht gefunden."
 msgid "Content not modified"
 msgstr "Inhalt nicht geändert"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "Kontextinformationen und Details."
-
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 #: src/features/user/networks.tsx
 msgid "Continue"
@@ -1263,6 +1283,7 @@ msgid "Copied"
 msgstr "Kopiert"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "In die Zwischenablage kopiert"
@@ -1304,6 +1325,10 @@ msgstr "Die Blockierung konnte nicht geändert werden"
 msgid "Could not change the profile"
 msgstr "Profil konnte nicht geändert werden"
 
+#: src/features/user/networks.tsx
+msgid "Could not check the name"
+msgstr "Name konnte nicht geprüft werden"
+
 #: src/features/user/close-account.tsx
 msgid "Could not close your account"
 msgstr "Ihr Konto konnte nicht geschlossen werden"
@@ -1321,6 +1346,10 @@ msgstr "Die Codes konnten nicht kopiert werden. Markieren und manuell kopieren."
 #: src/features/user/networks.tsx
 msgid "Could not create the account"
 msgstr "Konto konnte nicht erstellt werden"
+
+#: src/features/system/handles.tsx
+msgid "Could not give the handle"
+msgstr "Handle konnte nicht zugewiesen werden"
 
 #: src/hooks/use-oauth-result.ts
 msgid "Could not link account"
@@ -1343,6 +1372,7 @@ msgstr "Das Passwort konnte nicht erstellt werden"
 msgid "Could not make the recovery key"
 msgstr "Wiederherstellungsschlüssel konnte nicht erstellt werden"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Could not move the account"
 msgstr "Konto konnte nicht umgezogen werden"
@@ -1368,6 +1398,7 @@ msgstr "Handle konnte nicht reserviert werden"
 msgid "Could not resolve the report"
 msgstr "Die Meldung konnte nicht gelöst werden"
 
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "Could not revoke"
 msgstr "Widerruf fehlgeschlagen"
@@ -1416,10 +1447,6 @@ msgstr "Verifizierung mit diesem Konto fehlgeschlagen. Bitte versuchen Sie es er
 msgid "Create"
 msgstr "Erstellen"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "{entityLabel} erstellen"
-
 #: src/features/domains/index.tsx
 msgid "Create a TXT record for <0>{record}</0>"
 msgstr "Erstellen Sie einen TXT-Eintrag für <0>{record}</0>"
@@ -1442,6 +1469,7 @@ msgstr "Benutzer erstellen"
 #: src/features/user/networks.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Created"
 msgstr "Erstellt"
 
@@ -1449,14 +1477,15 @@ msgstr "Erstellt"
 msgid "Created {field}"
 msgstr "{field} erstellt"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "Aktueller Standort"
-
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "Benutzerdefiniert"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "Cyan"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -1662,10 +1691,6 @@ msgstr "Beschreibung"
 msgid "Destinations"
 msgstr "Ziele"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "Detailbereich"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1781,6 +1806,8 @@ msgid "Does not match the required pattern"
 msgstr "Entspricht nicht dem erforderlichen Muster"
 
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Domain"
 msgstr "Domain"
@@ -1801,6 +1828,7 @@ msgstr "Zu blockierende Domain oder Person"
 msgid "Domain to block"
 msgstr "Zu blockierende Domain"
 
+#: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 msgid "Domain updated"
@@ -1827,6 +1855,7 @@ msgstr "Fertig"
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: src/features/user/data.tsx
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Download"
 msgstr "Herunterladen"
 
@@ -1851,6 +1880,10 @@ msgstr "Mochi {latest} herunterladen und den Server neu starten"
 #: src/features/user/data.tsx
 msgid "Download your data"
 msgstr "Eigene Daten herunterladen"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "Dupliziert von"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1921,6 +1954,7 @@ msgid "Edit view"
 msgstr "Ansicht bearbeiten"
 
 #: ../../../lib/web/src/features/accounts/types.ts
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
@@ -1988,6 +2022,7 @@ msgid "Expand sidebar"
 msgstr "Seitenleiste erweitern"
 
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Export failed"
 msgstr "Export fehlgeschlagen"
 
@@ -2017,6 +2052,7 @@ msgid "Failed to add interest"
 msgstr "Interesse konnte nicht hinzugefügt werden"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -2030,8 +2066,13 @@ msgstr "Delegation konnte nicht erstellt werden"
 msgid "Failed to create domain"
 msgstr "Domain konnte nicht erstellt werden"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "Element konnte nicht erstellt werden"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Link konnte nicht erstellt werden"
 
@@ -2255,6 +2296,7 @@ msgstr "Standard konnte nicht aktualisiert werden"
 
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/domains/index.tsx
 msgid "Failed to update domain"
 msgstr "Domain konnte nicht aktualisiert werden"
 
@@ -2354,7 +2396,7 @@ msgstr "Firebase google-services.json-Datei"
 
 #: src/features/system/settings.tsx
 msgid "Firebase private key file"
-msgstr "Firebase privater Schlüssel-Datei"
+msgstr "Firebase-Datei mit privatem Schlüssel"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Flags"
@@ -2436,6 +2478,15 @@ msgstr "GitHub Client-ID"
 msgid "GitHub client secret"
 msgstr "GitHub Client-Geheimnis"
 
+#: src/features/system/handles.tsx
+msgid "Give"
+msgstr "Zuweisen"
+
+#: src/features/system/handles.tsx
+#: src/features/system/handles.tsx
+msgid "Give a handle"
+msgstr "Handle zuweisen"
+
 #: ../../../lib/web/src/features/errors/access-denied-error.tsx
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
@@ -2453,6 +2504,11 @@ msgstr "Google Client-ID"
 msgid "Google client secret"
 msgstr "Google Client-Geheimnis"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "Grün"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
 msgstr "Gruppe"
@@ -2466,6 +2522,8 @@ msgstr "Gruppieren nach"
 msgid "Group: {0}"
 msgstr "Gruppe: {0}"
 
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Handle"
 msgstr "Handle"
@@ -2474,6 +2532,10 @@ msgstr "Handle"
 #: src/features/user/networks.tsx
 msgid "Handle actions"
 msgstr "Handle-Aktionen"
+
+#: src/features/system/handles.tsx
+msgid "Handle given"
+msgstr "Handle zugewiesen"
 
 #: src/features/user/networks.tsx
 msgid "Handle on {domain}"
@@ -2489,6 +2551,7 @@ msgid "Handle reserved"
 msgstr "Handle reserviert"
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/domains/index.tsx
 #: src/features/system/handles.tsx
 #: src/features/system/handles.tsx
 msgid "Handles"
@@ -2497,6 +2560,10 @@ msgstr "Handles"
 #: src/features/system/settings.tsx
 msgid "Handles each user may reserve"
 msgstr "Handles, die jeder Benutzer reservieren darf"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "Hex-Code"
 
 #: src/features/user/networks.tsx
 msgid "Hide from profile"
@@ -2557,6 +2624,8 @@ msgid "Hot"
 msgstr "Heiß"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "ID"
 
@@ -2643,6 +2712,11 @@ msgstr "Elementdetails"
 msgid "Just now"
 msgstr "Gerade eben"
 
+#: src/features/user/networks.tsx
+msgctxt "cryptographic"
+msgid "Key"
+msgstr "Schlüssel"
+
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Tastenkürzel"
@@ -2727,6 +2801,7 @@ msgstr "Letzter Erfolg"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Last used"
 msgstr "Zuletzt verwendet"
 
@@ -2743,6 +2818,10 @@ msgstr "Rechtliches"
 msgid "Letters and digits only, starting with a letter, 3 to 20 characters"
 msgstr "Nur Buchstaben und Ziffern, beginnend mit einem Buchstaben, 3 bis 20 Zeichen"
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "Nur Buchstaben, Ziffern, Bindestriche und Unterstriche"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "Nur Buchstaben, Zahlen, Leerzeichen, Bindestriche und Schrägstriche"
@@ -2751,10 +2830,10 @@ msgstr "Nur Buchstaben, Zahlen, Leerzeichen, Bindestriche und Schrägstriche"
 msgid "Light"
 msgstr "Hell"
 
-#: ../../../lib/web/src/components/options-menu.tsx
 #: src/features/user/networks.tsx
+msgctxt "verb"
 msgid "Link"
-msgstr "Link"
+msgstr "Verknüpfen"
 
 #: src/features/user/login.tsx
 msgid "Link account"
@@ -2774,6 +2853,8 @@ msgid "Linked accounts"
 msgstr "Verknüpfte Konten"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Links"
@@ -2943,6 +3024,7 @@ msgid "Members"
 msgstr "Mitglieder"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "Menü"
 
@@ -3013,6 +3095,11 @@ msgstr "Montag"
 msgid "Month"
 msgstr "Monat"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "Weitere Aktionen"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Weitere Optionen"
@@ -3027,6 +3114,17 @@ msgstr "Ein Bluesky-Konto hierher umziehen"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
+msgid "Move here"
+msgstr "Hierher umziehen"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "Verschieben nach"
+
+#: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Move to another account"
 msgstr "Zu einem anderen Konto umziehen"
 
@@ -3038,6 +3136,10 @@ msgstr "Verschoben"
 #: src/features/user/networks.tsx
 msgid "Moved to {0}"
 msgstr "Umgezogen zu {0}"
+
+#: src/features/user/networks.tsx
+msgid "Moving here"
+msgstr "Zieht hierher um"
 
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
@@ -3059,6 +3161,7 @@ msgstr "Mein Passkey"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 #: src/features/system/handles.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3067,6 +3170,7 @@ msgstr "Mein Passkey"
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/notifications.tsx
+#: src/features/user/sessions.tsx
 msgid "Name"
 msgstr "Name"
 
@@ -3124,6 +3228,8 @@ msgstr "Netzwerke"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
@@ -3310,10 +3416,6 @@ msgstr "Es wurden keine Meldungen gelöst."
 msgid "No results found"
 msgstr "Keine Ergebnisse gefunden"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "Keine Ergebnisse gefunden."
-
 #: src/features/domains/index.tsx
 msgid "No routes configured"
 msgstr "Keine Routen konfiguriert"
@@ -3356,6 +3458,7 @@ msgstr "Keine Ansichten"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3404,6 +3507,10 @@ msgstr "Nicht verbunden"
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Not found"
 msgstr "Nicht gefunden"
+
+#: src/features/user/networks.tsx
+msgid "Not moved here yet"
+msgstr "Noch nicht hierher umgezogen"
 
 #: ../../../lib/web/src/components/ui/editable-field-row.tsx
 msgid "Not set"
@@ -3465,10 +3572,6 @@ msgstr "Zahlenformat"
 msgid "Oldest queued message"
 msgstr "Älteste Nachricht in Warteschlange"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "Ein"
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
 msgstr "Hoppla! Seite nicht gefunden!"
@@ -3487,7 +3590,6 @@ msgid "Open menu"
 msgstr "Menü öffnen"
 
 #: ../../../lib/web/src/components/layout/top-bar.tsx
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "Navigation öffnen"
 
@@ -3498,6 +3600,10 @@ msgstr "Optionsaktionen öffnen"
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Open selected card"
 msgstr "Ausgewählte Karte öffnen"
+
+#: src/features/domains/index.tsx
+msgid "Open to everyone"
+msgstr "Für alle öffnen"
 
 #: src/features/system/users.tsx
 msgid "Open user actions"
@@ -3537,6 +3643,11 @@ msgstr "Optionsname"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Options"
 msgstr "Optionen"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "Orange"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
@@ -3686,16 +3797,21 @@ msgctxt "block kind"
 msgid "Person"
 msgstr "Person"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "Rosa"
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "Please check your internet connection and try again."
-msgstr "Bitte überprüfe deine Internetverbindung und versuche es erneut."
+msgstr "Bitte überprüfen Sie Ihre Internetverbindung und versuchen Sie es erneut."
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Please try again."
-msgstr "Bitte versuche es erneut."
+msgstr "Bitte versuchen Sie es erneut."
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Please wait a moment and try again."
@@ -3724,6 +3840,10 @@ msgstr "Präferenzen"
 #: src/features/user/preferences.tsx
 msgid "Preferences reset to defaults"
 msgstr "Präferenzen auf Standardwerte zurückgesetzt"
+
+#: src/features/user/data.tsx
+msgid "Preparing your data"
+msgstr "Ihre Daten werden vorbereitet"
 
 #: src/features/system/handles.tsx
 #: src/features/system/users.tsx
@@ -3771,6 +3891,10 @@ msgstr "Wird verarbeitet…"
 #: src/features/user/networks.tsx
 msgid "Profile"
 msgstr "Profil"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "Prompt auf Standard zurückgesetzt"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
@@ -3851,7 +3975,7 @@ msgstr "Verbindung wird wiederhergestellt ({retries}) …"
 
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Recording failed. Please try again."
-msgstr "Aufnahme fehlgeschlagen. Bitte versuche es erneut."
+msgstr "Aufnahme fehlgeschlagen. Bitte versuchen Sie es erneut."
 
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Recording produced no audio"
@@ -3863,10 +3987,24 @@ msgstr "Die Aufnahme enthält kein Audio"
 msgid "Recovery codes"
 msgstr "Wiederherstellungscodes"
 
+#: src/features/user/login.tsx
+msgid "Recovery codes are turned off by the server administrator."
+msgstr "Wiederherstellungscodes wurden vom Serveradministrator deaktiviert."
+
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Recovery key"
 msgstr "Wiederherstellungsschlüssel"
+
+#: src/features/user/networks.tsx
+msgid "Recovery key (unconfirmed)"
+msgstr "Wiederherstellungsschlüssel (unbestätigt)"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "Rot"
 
 #: src/features/domains/index.tsx
 msgid "Redirect"
@@ -3982,6 +4120,7 @@ msgstr "Erinnerung"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3996,12 +4135,6 @@ msgstr "Entfernen"
 msgid "Remove (re-create on next notification)"
 msgstr "Entfernen (bei nächster Benachrichtigung neu erstellen)"
 
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "Filter {0} entfernen"
-
 #: src/features/user/networks.tsx
 msgid "Remove {alias}"
 msgstr "{alias} entfernen"
@@ -4011,7 +4144,6 @@ msgid "Remove {labeler}"
 msgstr "{labeler} entfernen"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -4050,6 +4182,10 @@ msgstr "Element entfernen"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Link entfernen"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "Mitglied entfernen"
 
 #: src/features/system/users.tsx
 msgid "Remove suspension"
@@ -4103,10 +4239,11 @@ msgstr "Matrix-Serverschlüssel für {replacing} ersetzen?"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "Antworten"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "Antwort an {0}"
@@ -4145,9 +4282,11 @@ msgstr "E-Mail erneut senden"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Reserve"
 msgstr "Reservieren"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Reserve this handle?"
 msgstr "Dieses Handle reservieren?"
@@ -4221,6 +4360,8 @@ msgstr "Auf Standard zurücksetzen"
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Revoke"
 msgstr "Widerrufen"
 
@@ -4266,6 +4407,10 @@ msgstr "Dieses Passwort widerrufen?"
 msgid "Revoke this sign-in?"
 msgstr "Diese Anmeldung widerrufen?"
 
+#: src/features/user/sessions.tsx
+msgid "Revoke this token?"
+msgstr "Diesen Token widerrufen?"
+
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 msgid "Role"
@@ -4275,6 +4420,10 @@ msgstr "Rolle"
 msgctxt "chat"
 msgid "Room"
 msgstr "Raum"
+
+#: src/features/user/networks.tsx
+msgid "Rotation key"
+msgstr "Rotationsschlüssel"
 
 #: src/features/domains/index.tsx
 msgid "Route created"
@@ -4306,12 +4455,9 @@ msgid "RSS access revoked"
 msgstr "RSS-Zugriff widerrufen"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS-Feed"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS-URL in die Zwischenablage kopiert"
 
 #. placeholder {0}: feed.name
 #: src/features/user/notifications.tsx
@@ -4359,12 +4505,10 @@ msgstr "Diese Codes speichern"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/combo-select.tsx
 msgid "Search"
 msgstr "Suchen"
@@ -4562,6 +4706,7 @@ msgstr "Einstellungen"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Share"
 msgstr "Teilen"
 
@@ -4619,6 +4764,14 @@ msgstr "Anmeldung"
 msgid "Sign-in revoked"
 msgstr "Anmeldung widerrufen"
 
+#: src/features/user/networks.tsx
+msgid "Signing key"
+msgstr "Signaturschlüssel"
+
+#: src/features/user/networks.tsx
+msgid "Signing key (unconfirmed)"
+msgstr "Signaturschlüssel (unbestätigt)"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Signing out..."
 msgstr "Abmeldung läuft..."
@@ -4627,6 +4780,11 @@ msgstr "Abmeldung läuft..."
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Single line of text only"
 msgstr "Nur einzeilige Texteingabe"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "Schiefergrau"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
@@ -4803,6 +4961,11 @@ msgstr "Vom Netz genommen"
 msgid "Target"
 msgstr "Ziel"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "Blaugrün"
+
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
 msgid "Tentative"
@@ -4839,7 +5002,7 @@ msgstr "Dieser Code ist falsch oder abgelaufen."
 
 #: ../../../lib/web/src/hooks/use-attachment-error.ts
 msgid "That could not be sent. The files may be too large, or your connection failed. Try smaller files."
-msgstr "Das konnte nicht gesendet werden. Die Dateien sind möglicherweise zu groß, oder deine Verbindung ist fehlgeschlagen. Versuche kleinere Dateien."
+msgstr "Das konnte nicht gesendet werden. Die Dateien sind möglicherweise zu groß, oder Ihre Verbindung ist fehlgeschlagen. Versuchen Sie kleinere Dateien."
 
 #: src/hooks/use-oauth-result.ts
 msgid "That email is already registered to another account"
@@ -4864,7 +5027,11 @@ msgstr "Dieser Name ist vergeben"
 #: ../../../lib/web/src/hooks/use-attachment-error.ts
 #: ../../../lib/web/src/lib/handle-server-error.ts
 msgid "That was too large to upload. Remove or shrink files and try again."
-msgstr "Das war zu groß zum Hochladen. Entferne oder verkleinere Dateien und versuche es erneut."
+msgstr "Das war zu groß zum Hochladen. Entfernen oder verkleinern Sie Dateien und versuchen Sie es erneut."
+
+#: src/features/user/login.tsx
+msgid "The authenticator app is turned off by the server administrator."
+msgstr "Die Authenticator-App wurde vom Serveradministrator deaktiviert."
 
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The camera is already in use"
@@ -4889,6 +5056,10 @@ msgstr "Der Start-Feed wurde gelöscht"
 #: src/features/user/networks.tsx
 msgid "The home feed is private"
 msgstr "Der Start-Feed ist privat"
+
+#: src/features/user/networks.tsx
+msgid "The identity directory did not confirm this key, but may be using it. Keep it, and make another later if the account still shows no recovery key."
+msgstr "Das Identitätsverzeichnis hat diesen Schlüssel nicht bestätigt, verwendet ihn aber möglicherweise. Bewahren Sie ihn auf und erstellen Sie später einen neuen, wenn das Konto weiterhin keinen Wiederherstellungsschlüssel anzeigt."
 
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The microphone request was not answered"
@@ -4920,7 +5091,7 @@ msgstr "Der Server hat die Verbindung beendet"
 
 #: src/features/user/networks.tsx
 msgid "The server no longer accepts this account's sign-in; link it again"
-msgstr "Der Server akzeptiert die Anmeldung dieses Kontos nicht mehr; verknüpfe es erneut"
+msgstr "Der Server akzeptiert die Anmeldung dieses Kontos nicht mehr; verknüpfen Sie es erneut"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "The server returned a web page instead of data."
@@ -5050,13 +5221,6 @@ msgstr "Nach"
 msgid "Toggle section"
 msgstr "Abschnitt ein-/ausklappen"
 
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "Seitenleiste umschalten"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
 msgstr "Ansichtsoptionen umschalten"
@@ -5064,6 +5228,14 @@ msgstr "Ansichtsoptionen umschalten"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 msgid "Toggle watched filter"
 msgstr "Beobachtungsfilter umschalten"
+
+#: src/features/user/sessions.tsx
+msgid "Token revoked"
+msgstr "Token widerrufen"
+
+#: src/features/user/sessions.tsx
+msgid "Tokens"
+msgstr "Tokens"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Too many requests"
@@ -5123,10 +5295,6 @@ msgstr "TXT-Eintrag nicht gefunden"
 #: src/features/user/connected-accounts.tsx
 msgid "Type"
 msgstr "Typ"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "Befehl eingeben oder suchen"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5194,9 +5362,10 @@ msgstr "Einheiten"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5406,6 +5575,11 @@ msgstr "Artikeldetails anzeigen und bearbeiten"
 msgid "View controls"
 msgstr "Ansichtssteuerungen"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "Violett"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Sprachaufnahme wird in diesem Browser nicht unterstützt"
@@ -5422,7 +5596,6 @@ msgid "Watch"
 msgstr "Beobachten"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "Beobachtet"
 
@@ -5447,6 +5620,11 @@ msgstr "Mittwoch"
 #: src/features/user/preferences.tsx
 msgid "Week starts on"
 msgstr "Woche beginnt am"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "Weiß"
 
 #: src/features/system/status.tsx
 #: src/features/system/status.tsx
@@ -5498,6 +5676,10 @@ msgstr "Sie haben Ihr Limit an Handles erreicht"
 msgid "You won't be able to sign in with {0} anymore. Make sure you still have another way to log in."
 msgstr "Sie können sich nicht mehr mit {0} anmelden. Stellen Sie sicher, dass Sie noch eine andere Anmeldemöglichkeit haben."
 
+#: src/features/user/login.tsx
+msgid "You won't be able to sign in with {account} anymore. The account stays linked. Make sure you still have another way to log in."
+msgstr "Sie können sich nicht mehr mit {account} anmelden. Das Konto bleibt verknüpft. Stellen Sie sicher, dass Sie noch eine andere Anmeldemöglichkeit haben."
+
 #: ../../../lib/web/src/components/restore-banner.tsx
 msgid "Your account was moved here from {source}. Until you delete it there, messages and notifications may reach both servers, some of your content keeps being served from the old server, and followers may take a few minutes to find you here."
 msgstr "Ihr Konto wurde von {source} hierher verschoben. Bis Sie es dort löschen, können Nachrichten und Benachrichtigungen beide Server erreichen, ein Teil Ihrer Inhalte wird weiterhin vom alten Server bereitgestellt, und Follower benötigen möglicherweise ein paar Minuten, um Sie hier zu finden."
@@ -5512,15 +5694,19 @@ msgstr "Ihr Konto wird zur Löschung vorgemerkt und Sie werden abgemeldet. Sie k
 
 #: ../../../lib/web/src/components/comment-composer.tsx
 msgid "Your attachments will be lost."
-msgstr "Deine Anhänge gehen verloren."
+msgstr "Ihre Anhänge gehen verloren."
 
 #: src/features/user/data.tsx
 msgid "Your data"
-msgstr "Deine Daten"
+msgstr "Ihre Daten"
 
 #: src/features/user/data.tsx
 msgid "Your data is downloading"
 msgstr "Ihre Daten werden heruntergeladen"
+
+#: src/features/user/data.tsx
+msgid "Your data is ready to download"
+msgstr "Ihre Daten stehen zum Herunterladen bereit"
 
 #: src/features/user/data.tsx
 msgid "Your private keys are included, encrypted with this passphrase. Store it safely. You'll need it to restore."
@@ -5528,8 +5714,8 @@ msgstr "Ihre privaten Schlüssel sind enthalten, verschlüsselt mit dieser Passp
 
 #: ../../../lib/web/src/components/comment-composer.tsx
 msgid "Your text and attachments will be lost."
-msgstr "Dein Text und deine Anhänge gehen verloren."
+msgstr "Ihr Text und Ihre Anhänge gehen verloren."
 
 #: ../../../lib/web/src/components/comment-composer.tsx
 msgid "Your text will be lost."
-msgstr "Dein Text geht verloren."
+msgstr "Ihr Text geht verloren."

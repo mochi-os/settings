@@ -57,6 +57,7 @@ msgid "\"{0}\" will be unlinked. What was published through it stays on {1}."
 msgstr "Сметката „{0}“ ќе биде отповрзана. Она што е објавено преку неа останува на {1}."
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "\"{address}\" will be yours on every network this server offers. A handle cannot be renamed; releasing it later removes its accounts and their followers."
 msgstr "„{address}“ ќе биде ваше на секоја мрежа што ја нуди овој сервер. Корисничкото име не може да се преименува; ако подоцна го ослободите, ќе се отстранат неговите сметки и нивните следбеници."
 
@@ -93,6 +94,7 @@ msgstr "(вие)"
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-tree-view.tsx
 msgid "[not set]"
 msgstr "[не е поставено]"
@@ -126,7 +128,7 @@ msgstr "{0, plural, one {# датотека променета} other {# дат�
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# резултат} other {# резултати}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -168,8 +170,8 @@ msgstr "{0} · пуш"
 msgid "{0} (development)"
 msgstr "{0} (развој)"
 
-#. placeholder {0}: formatNumber(network.relay.accounts ?? 0)
-#. placeholder {1}: formatNumber(network.relay.limit)
+#. placeholder {0}: formatNumber(relay.accounts ?? 0)
+#. placeholder {1}: formatNumber(relay.limit)
 #: src/features/system/status.tsx
 msgid "{0} / {1} accounts"
 msgstr "{0} / {1} сметки"
@@ -202,10 +204,6 @@ msgstr "{count, plural, one {Се прикажуваат {first}–{last} од {
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day}, {from} до {to}"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "Име на {entityLabel}"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -386,6 +384,7 @@ msgstr "Сметка на друго место"
 msgid "Account linked"
 msgstr "Сметката е поврзана"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Account moved"
 msgstr "Сметката е преместена"
@@ -605,10 +604,6 @@ msgstr "Сите коментари"
 msgid "All day"
 msgstr "Цел ден"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "Дозволи секој да пребарува {entityLabel}"
-
 #: src/features/system/settings.tsx
 msgid "Allow new signups"
 msgstr "Дозволи нови регистрации"
@@ -629,6 +624,11 @@ msgstr "Дозволи на корисниците да инсталираат �
 msgid "Allowed"
 msgstr "Дозволено"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "Килибарна"
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "Се појави грешка"
@@ -639,6 +639,7 @@ msgid "An unexpected error occurred"
 msgstr "Се појави неочекувана грешка"
 
 #: src/features/user/connected-accounts.tsx
+#: src/hooks/use-account.ts
 msgid "Android client"
 msgstr "Android клиент"
 
@@ -663,7 +664,12 @@ msgstr "Секој што е најавен"
 msgid "Anything subscribed to this feed will stop receiving it. You can copy a new URL afterwards."
 msgstr "Сè што е претплатено на овој канал ќе престане да го прима. Потоа можете да копирате нов URL."
 
+#: src/features/user/sessions.tsx
+msgid "Anything using it will no longer act as you."
+msgstr "Ништо што го користи повеќе нема да може да дејствува во ваше име."
+
 #: src/features/domains/index.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "App"
 msgstr "Апликација"
@@ -765,6 +771,7 @@ msgid "Automatic certificates"
 msgstr "Автоматски сертификати"
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Available"
 msgstr "Достапно"
 
@@ -811,6 +818,11 @@ msgstr "Банерот е ажуриран"
 msgid "Binary file not shown"
 msgstr "Бинарната датотека не е прикажана"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "Црна"
+
 #: src/features/system/blocks.tsx
 #: src/features/system/reports.tsx
 #: src/features/user/networks.tsx
@@ -828,9 +840,12 @@ msgid "Block {0}?"
 msgstr "Блокирај {0}?"
 
 #: ../../../lib/web/src/components/member-list.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "Блокирај {name}"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "Блокирај член"
 
 #: src/features/system/reports.tsx
 msgid "Block server {host}"
@@ -872,9 +887,18 @@ msgstr "Блокирана навигација до недоверлива вр
 msgid "Blocks"
 msgstr "Блокови"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "Сина"
+
 #: src/features/system/settings.tsx
 msgid "Bluesky labellers"
 msgstr "Означувачи на Bluesky"
+
+#: src/features/system/status.tsx
+msgid "Bluesky relay"
+msgstr "Реле на Bluesky"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
@@ -932,10 +956,12 @@ msgstr "Камерата не е достапна"
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/login.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
@@ -1051,9 +1077,15 @@ msgstr "Изберете датотека"
 msgid "Choose language"
 msgstr "Избери јазик"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "Класа"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1063,10 +1095,6 @@ msgstr "Избери јазик"
 #: src/features/system/settings.tsx
 msgid "Clear"
 msgstr "Исчисти"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "Исчисти сè"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -1094,13 +1122,9 @@ msgstr "Затвори сметка"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "Затвори навигација"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "Затвори панел"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1235,10 +1259,6 @@ msgstr "Содржината не е пронајдена."
 msgid "Content not modified"
 msgstr "Содржината не е изменета"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "Контекстуални информации и детали."
-
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 #: src/features/user/networks.tsx
 msgid "Continue"
@@ -1263,6 +1283,7 @@ msgid "Copied"
 msgstr "Копирано"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Копирано во клипборд"
@@ -1304,6 +1325,10 @@ msgstr "Блокирањето не можеше да се промени"
 msgid "Could not change the profile"
 msgstr "Профилот не можеше да се промени"
 
+#: src/features/user/networks.tsx
+msgid "Could not check the name"
+msgstr "Името не можеше да се провери"
+
 #: src/features/user/close-account.tsx
 msgid "Could not close your account"
 msgstr "Не може да се затвори вашата сметка"
@@ -1321,6 +1346,10 @@ msgstr "Кодовите не се копираа. Означете ги и ко
 #: src/features/user/networks.tsx
 msgid "Could not create the account"
 msgstr "Сметката не можеше да се создаде"
+
+#: src/features/system/handles.tsx
+msgid "Could not give the handle"
+msgstr "Корисничкото име не можеше да се додели"
 
 #: src/hooks/use-oauth-result.ts
 msgid "Could not link account"
@@ -1343,6 +1372,7 @@ msgstr "Лозинката не можеше да се создаде"
 msgid "Could not make the recovery key"
 msgstr "Клучот за обновување не можеше да се создаде"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Could not move the account"
 msgstr "Сметката не можеше да се премести"
@@ -1368,6 +1398,7 @@ msgstr "Корисничкото име не можеше да се резерв
 msgid "Could not resolve the report"
 msgstr "Извештајот не можеше да се реши"
 
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "Could not revoke"
 msgstr "Не можеше да се отповика"
@@ -1416,10 +1447,6 @@ msgstr "Не успеа верификацијата со таа сметка. �
 msgid "Create"
 msgstr "Создај"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "Создај {entityLabel}"
-
 #: src/features/domains/index.tsx
 msgid "Create a TXT record for <0>{record}</0>"
 msgstr "Создајте TXT запис за <0>{record}</0>"
@@ -1442,6 +1469,7 @@ msgstr "Создај корисник"
 #: src/features/user/networks.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Created"
 msgstr "Создадено"
 
@@ -1449,14 +1477,15 @@ msgstr "Создадено"
 msgid "Created {field}"
 msgstr "Создадено {field}"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "Тековна локација"
-
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "Прилагодено"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "Цијан"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -1662,10 +1691,6 @@ msgstr "Опис"
 msgid "Destinations"
 msgstr "Дестинации"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "Панел со детали"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1781,6 +1806,8 @@ msgid "Does not match the required pattern"
 msgstr "Не одговара на бараната шема"
 
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Domain"
 msgstr "Домен"
@@ -1801,6 +1828,7 @@ msgstr "Домен или лице за блокирање"
 msgid "Domain to block"
 msgstr "Домен за блокирање"
 
+#: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 msgid "Domain updated"
@@ -1827,6 +1855,7 @@ msgstr "Готово"
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: src/features/user/data.tsx
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Download"
 msgstr "Преземи"
 
@@ -1851,6 +1880,10 @@ msgstr "Преземете Mochi {latest} и рестартирајте го с�
 #: src/features/user/data.tsx
 msgid "Download your data"
 msgstr "Преземете ги вашите податоци"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "Дуплицирано од"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1921,6 +1954,7 @@ msgid "Edit view"
 msgstr "Уреди преглед"
 
 #: ../../../lib/web/src/features/accounts/types.ts
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
@@ -1988,6 +2022,7 @@ msgid "Expand sidebar"
 msgstr "Прошири странична лента"
 
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Export failed"
 msgstr "Извозот не успеа"
 
@@ -2017,6 +2052,7 @@ msgid "Failed to add interest"
 msgstr "Неуспешно додавање на интерес"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -2030,8 +2066,13 @@ msgstr "Неуспешно креирање на делегација"
 msgid "Failed to create domain"
 msgstr "Неуспешно креирање на домен"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "Неуспешно креирање на ставка"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Неуспешно креирање на врска"
 
@@ -2255,6 +2296,7 @@ msgstr "Неуспешно ажурирање на стандардно"
 
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/domains/index.tsx
 msgid "Failed to update domain"
 msgstr "Неуспешно ажурирање на домен"
 
@@ -2436,6 +2478,15 @@ msgstr "ID на клиентот GitHub"
 msgid "GitHub client secret"
 msgstr "Тајна на клиентот GitHub"
 
+#: src/features/system/handles.tsx
+msgid "Give"
+msgstr "Додели"
+
+#: src/features/system/handles.tsx
+#: src/features/system/handles.tsx
+msgid "Give a handle"
+msgstr "Додели корисничко име"
+
 #: ../../../lib/web/src/features/errors/access-denied-error.tsx
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
@@ -2453,6 +2504,11 @@ msgstr "ID на клиентот Google"
 msgid "Google client secret"
 msgstr "Тајна на клиентот Google"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "Зелена"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
 msgstr "Група"
@@ -2466,6 +2522,8 @@ msgstr "Групирај по"
 msgid "Group: {0}"
 msgstr "Група: {0}"
 
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Handle"
 msgstr "Корисничко име"
@@ -2474,6 +2532,10 @@ msgstr "Корисничко име"
 #: src/features/user/networks.tsx
 msgid "Handle actions"
 msgstr "Дејства за корисничкото име"
+
+#: src/features/system/handles.tsx
+msgid "Handle given"
+msgstr "Корисничкото име е доделено"
 
 #: src/features/user/networks.tsx
 msgid "Handle on {domain}"
@@ -2489,6 +2551,7 @@ msgid "Handle reserved"
 msgstr "Корисничкото име е резервирано"
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/domains/index.tsx
 #: src/features/system/handles.tsx
 #: src/features/system/handles.tsx
 msgid "Handles"
@@ -2497,6 +2560,10 @@ msgstr "Кориснички имиња"
 #: src/features/system/settings.tsx
 msgid "Handles each user may reserve"
 msgstr "Број на кориснички имиња што секој корисник може да ги резервира"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "Хексадецимален код"
 
 #: src/features/user/networks.tsx
 msgid "Hide from profile"
@@ -2557,6 +2624,8 @@ msgid "Hot"
 msgstr "Жешко"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "ID"
 
@@ -2643,6 +2712,11 @@ msgstr "Детали за ставка"
 msgid "Just now"
 msgstr "Штотуку"
 
+#: src/features/user/networks.tsx
+msgctxt "cryptographic"
+msgid "Key"
+msgstr "Клуч"
+
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Кратенки на тастатура"
@@ -2727,6 +2801,7 @@ msgstr "Последен успех"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Last used"
 msgstr "Последно користено"
 
@@ -2743,6 +2818,10 @@ msgstr "Правно"
 msgid "Letters and digits only, starting with a letter, 3 to 20 characters"
 msgstr "Само латинични букви и цифри, со почетна буква, од 3 до 20 знаци"
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "Само букви, бројки, цртички и долни црти"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "Само букви, бројки, празни места, цртички и коси црти"
@@ -2751,10 +2830,10 @@ msgstr "Само букви, бројки, празни места, цртичк
 msgid "Light"
 msgstr "Светло"
 
-#: ../../../lib/web/src/components/options-menu.tsx
 #: src/features/user/networks.tsx
+msgctxt "verb"
 msgid "Link"
-msgstr "Врска"
+msgstr "Поврзи"
 
 #: src/features/user/login.tsx
 msgid "Link account"
@@ -2774,6 +2853,8 @@ msgid "Linked accounts"
 msgstr "Поврзани сметки"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Линкови"
@@ -2943,6 +3024,7 @@ msgid "Members"
 msgstr "Членови"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "Мени"
 
@@ -3013,6 +3095,11 @@ msgstr "Понеделник"
 msgid "Month"
 msgstr "Месец"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "Повеќе дејства"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Повеќе опции"
@@ -3027,6 +3114,17 @@ msgstr "Преместете сметка на Bluesky тука"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
+msgid "Move here"
+msgstr "Премести овде"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "Премести во"
+
+#: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Move to another account"
 msgstr "Премести во друга сметка"
 
@@ -3038,6 +3136,10 @@ msgstr "Преместено"
 #: src/features/user/networks.tsx
 msgid "Moved to {0}"
 msgstr "Преместена во {0}"
+
+#: src/features/user/networks.tsx
+msgid "Moving here"
+msgstr "Се преместува овде"
 
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
@@ -3059,6 +3161,7 @@ msgstr "Мој клуч за пристап"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 #: src/features/system/handles.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3067,6 +3170,7 @@ msgstr "Мој клуч за пристап"
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/notifications.tsx
+#: src/features/user/sessions.tsx
 msgid "Name"
 msgstr "Име"
 
@@ -3124,6 +3228,8 @@ msgstr "Мрежи"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
@@ -3310,10 +3416,6 @@ msgstr "Нема решени извештаи."
 msgid "No results found"
 msgstr "Не се пронајдени резултати"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "Не се пронајдени резултати."
-
 #: src/features/domains/index.tsx
 msgid "No routes configured"
 msgstr "Не се конфигурирани правци"
@@ -3356,6 +3458,7 @@ msgstr "Нема прегледи"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3404,6 +3507,10 @@ msgstr "Не е поврзано"
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Not found"
 msgstr "Не е пронајдено"
+
+#: src/features/user/networks.tsx
+msgid "Not moved here yet"
+msgstr "Сè уште не е преместено овде"
 
 #: ../../../lib/web/src/components/ui/editable-field-row.tsx
 msgid "Not set"
@@ -3465,10 +3572,6 @@ msgstr "Формат на број"
 msgid "Oldest queued message"
 msgstr "Најстара порака во редот на чекање"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "Вклучено"
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
 msgstr "Упс! Страницата не е пронајдена!"
@@ -3487,7 +3590,6 @@ msgid "Open menu"
 msgstr "Отвори мени"
 
 #: ../../../lib/web/src/components/layout/top-bar.tsx
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "Отвори навигација"
 
@@ -3498,6 +3600,10 @@ msgstr "Отвори акции на опцијата"
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Open selected card"
 msgstr "Отвори ја избраната картичка"
+
+#: src/features/domains/index.tsx
+msgid "Open to everyone"
+msgstr "Отвори за сите"
 
 #: src/features/system/users.tsx
 msgid "Open user actions"
@@ -3537,6 +3643,11 @@ msgstr "Име на опцијата"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Options"
 msgstr "Опции"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "Портокалова"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
@@ -3686,6 +3797,11 @@ msgctxt "block kind"
 msgid "Person"
 msgstr "Лице"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "Розова"
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -3724,6 +3840,10 @@ msgstr "Преференции"
 #: src/features/user/preferences.tsx
 msgid "Preferences reset to defaults"
 msgstr "Преференците се ресетирани на стандардни"
+
+#: src/features/user/data.tsx
+msgid "Preparing your data"
+msgstr "Се подготвуваат вашите податоци"
 
 #: src/features/system/handles.tsx
 #: src/features/system/users.tsx
@@ -3771,6 +3891,10 @@ msgstr "Се обработува…"
 #: src/features/user/networks.tsx
 msgid "Profile"
 msgstr "Профил"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "Поттикот е ресетиран на стандардно"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
@@ -3863,10 +3987,24 @@ msgstr "Снимката не содржи звук"
 msgid "Recovery codes"
 msgstr "Кодови за обновување"
 
+#: src/features/user/login.tsx
+msgid "Recovery codes are turned off by the server administrator."
+msgstr "Кодовите за обновување се исклучени од администраторот на серверот."
+
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Recovery key"
 msgstr "Клуч за обновување"
+
+#: src/features/user/networks.tsx
+msgid "Recovery key (unconfirmed)"
+msgstr "Клуч за обновување (непотврден)"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "Црвена"
 
 #: src/features/domains/index.tsx
 msgid "Redirect"
@@ -3982,6 +4120,7 @@ msgstr "Потсетник"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3996,12 +4135,6 @@ msgstr "Отстрани"
 msgid "Remove (re-create on next notification)"
 msgstr "Отстрани (повторно креирај при следно известување)"
 
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "Отстрани филтер за {0}"
-
 #: src/features/user/networks.tsx
 msgid "Remove {alias}"
 msgstr "Отстрани {alias}"
@@ -4011,7 +4144,6 @@ msgid "Remove {labeler}"
 msgstr "Отстрани {labeler}"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -4050,6 +4182,10 @@ msgstr "Отстрани ставка"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Отстрани врска"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "Отстрани член"
 
 #: src/features/system/users.tsx
 msgid "Remove suspension"
@@ -4103,10 +4239,11 @@ msgstr "Да се замени клучот на Matrix серверот за {r
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "Одговори"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "Одговори на {0}"
@@ -4145,9 +4282,11 @@ msgstr "Испрати ја е-поштата повторно"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Reserve"
 msgstr "Резервирај"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Reserve this handle?"
 msgstr "Да се резервира ова корисничко име?"
@@ -4221,6 +4360,8 @@ msgstr "Врати на стандардно"
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Revoke"
 msgstr "Отповикај"
 
@@ -4266,6 +4407,10 @@ msgstr "Да се отповика оваа лозинка?"
 msgid "Revoke this sign-in?"
 msgstr "Да се отповика оваа најава?"
 
+#: src/features/user/sessions.tsx
+msgid "Revoke this token?"
+msgstr "Да се отповика овој токен?"
+
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 msgid "Role"
@@ -4275,6 +4420,10 @@ msgstr "Улога"
 msgctxt "chat"
 msgid "Room"
 msgstr "Соба"
+
+#: src/features/user/networks.tsx
+msgid "Rotation key"
+msgstr "Клуч за ротација"
 
 #: src/features/domains/index.tsx
 msgid "Route created"
@@ -4306,12 +4455,9 @@ msgid "RSS access revoked"
 msgstr "RSS пристапот е отповикан"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS канал"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS URL е копиран во клипборд"
 
 #. placeholder {0}: feed.name
 #: src/features/user/notifications.tsx
@@ -4359,12 +4505,10 @@ msgstr "Зачувајте ги овие кодови"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/combo-select.tsx
 msgid "Search"
 msgstr "Барај"
@@ -4562,6 +4706,7 @@ msgstr "Поставки"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Share"
 msgstr "Сподели"
 
@@ -4619,6 +4764,14 @@ msgstr "Најава"
 msgid "Sign-in revoked"
 msgstr "Најавата е отповикана"
 
+#: src/features/user/networks.tsx
+msgid "Signing key"
+msgstr "Клуч за потпишување"
+
+#: src/features/user/networks.tsx
+msgid "Signing key (unconfirmed)"
+msgstr "Клуч за потпишување (непотврден)"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Signing out..."
 msgstr "Се одјавувате..."
@@ -4627,6 +4780,11 @@ msgstr "Се одјавувате..."
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Single line of text only"
 msgstr "Само една линија на текст"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "Шкрилесто сива"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
@@ -4803,6 +4961,11 @@ msgstr "Симната"
 msgid "Target"
 msgstr "Цел"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "Сино-зелена"
+
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
 msgid "Tentative"
@@ -4866,6 +5029,10 @@ msgstr "Тоа име е зафатено"
 msgid "That was too large to upload. Remove or shrink files and try again."
 msgstr "Премногу големо за прикачување. Отстранете или намалете датотеки и обидете се повторно."
 
+#: src/features/user/login.tsx
+msgid "The authenticator app is turned off by the server administrator."
+msgstr "Апликацијата за автентикација е исклучена од администраторот на серверот."
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The camera is already in use"
 msgstr "Камерата веќе се користи"
@@ -4889,6 +5056,10 @@ msgstr "Почетниот канал е избришан"
 #: src/features/user/networks.tsx
 msgid "The home feed is private"
 msgstr "Почетниот канал е приватен"
+
+#: src/features/user/networks.tsx
+msgid "The identity directory did not confirm this key, but may be using it. Keep it, and make another later if the account still shows no recovery key."
+msgstr "Директориумот на идентитети не го потврди овој клуч, но можеби го користи. Зачувајте го и подоцна создајте друг ако профилот сè уште не прикажува клуч за обновување."
 
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The microphone request was not answered"
@@ -5050,13 +5221,6 @@ msgstr "До"
 msgid "Toggle section"
 msgstr "Прикажи/скриј дел"
 
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "Префрли странична лента"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
 msgstr "Префрли опции за приказ"
@@ -5064,6 +5228,14 @@ msgstr "Префрли опции за приказ"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 msgid "Toggle watched filter"
 msgstr "Префрли филтер за следено"
+
+#: src/features/user/sessions.tsx
+msgid "Token revoked"
+msgstr "Токенот е отповикан"
+
+#: src/features/user/sessions.tsx
+msgid "Tokens"
+msgstr "Токени"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Too many requests"
@@ -5123,10 +5295,6 @@ msgstr "TXT записот не е пронајден"
 #: src/features/user/connected-accounts.tsx
 msgid "Type"
 msgstr "Тип"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "Внесете команда или пребарувајте"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5194,9 +5362,10 @@ msgstr "Единици"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5406,6 +5575,11 @@ msgstr "Прикажи и уредувај ги деталите за ставк
 msgid "View controls"
 msgstr "Прикажи контроли"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "Виолетова"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Гласовното снимање не е поддржано во овој прелистувач"
@@ -5422,7 +5596,6 @@ msgid "Watch"
 msgstr "Следи"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "Следено"
 
@@ -5447,6 +5620,11 @@ msgstr "Среда"
 #: src/features/user/preferences.tsx
 msgid "Week starts on"
 msgstr "Неделата започнува на"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "Бела"
 
 #: src/features/system/status.tsx
 #: src/features/system/status.tsx
@@ -5498,6 +5676,10 @@ msgstr "Го достигнавте ограничувањето на корис
 msgid "You won't be able to sign in with {0} anymore. Make sure you still have another way to log in."
 msgstr "Повеќе нема да можете да се најавите со {0}. Уверете се дека имате друг начин за најава."
 
+#: src/features/user/login.tsx
+msgid "You won't be able to sign in with {account} anymore. The account stays linked. Make sure you still have another way to log in."
+msgstr "Повеќе нема да можете да се најавите со {account}. Сметката останува поврзана. Уверете се дека имате друг начин за најава."
+
 #: ../../../lib/web/src/components/restore-banner.tsx
 msgid "Your account was moved here from {source}. Until you delete it there, messages and notifications may reach both servers, some of your content keeps being served from the old server, and followers may take a few minutes to find you here."
 msgstr "Вашиот профил беше преместен овде од {source}. Додека не го избришете таму, пораките и известувањата може да достигнат до двата сервера, дел од вашата содржина продолжува да се служи од старата сервер, а следбениците може да потребат неколку минути за да ве најдат овде."
@@ -5521,6 +5703,10 @@ msgstr "Вашите податоци"
 #: src/features/user/data.tsx
 msgid "Your data is downloading"
 msgstr "Вашите податоци се преземаат"
+
+#: src/features/user/data.tsx
+msgid "Your data is ready to download"
+msgstr "Вашите податоци се подготвени за преземање"
 
 #: src/features/user/data.tsx
 msgid "Your private keys are included, encrypted with this passphrase. Store it safely. You'll need it to restore."

@@ -57,6 +57,7 @@ msgid "\"{0}\" will be unlinked. What was published through it stays on {1}."
 msgstr "Isixhumanisi se-\"{0}\" sizosuswa. Okushicilelwe ngayo kuhlala ku-{1}."
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "\"{address}\" will be yours on every network this server offers. A handle cannot be renamed; releasing it later removes its accounts and their followers."
 msgstr "\"{address}\" izoba ngeyakho kuyo yonke inethiwekhi enikezwa yile seva. Isidlaliso asikwazi ukuqanjwa kabusha; ukusikhulula kamuva kususa ama-akhawunti aso nabalandeli bawo."
 
@@ -93,6 +94,7 @@ msgstr "(wena)"
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-tree-view.tsx
 msgid "[not set]"
 msgstr "[akusethiwe]"
@@ -126,7 +128,7 @@ msgstr "{0, plural, one {ifayela eli-# lishintshile} other {amafayela angu-# ash
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {Umphumela #} other {Imiphumela #}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -168,8 +170,8 @@ msgstr "{0} · i-push"
 msgid "{0} (development)"
 msgstr "{0} (intuthuko)"
 
-#. placeholder {0}: formatNumber(network.relay.accounts ?? 0)
-#. placeholder {1}: formatNumber(network.relay.limit)
+#. placeholder {0}: formatNumber(relay.accounts ?? 0)
+#. placeholder {1}: formatNumber(relay.limit)
 #: src/features/system/status.tsx
 msgid "{0} / {1} accounts"
 msgstr "Ama-akhawunti {0} / {1}"
@@ -202,10 +204,6 @@ msgstr "{count, plural, one {Kukhonjiswa {first}–{last} kusidlaliso esingu-{to
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day}, kusukela ku-{from} kuya ku-{to}"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "Igama le-{entityLabel}"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -386,6 +384,7 @@ msgstr "I-akhawunti kwenye indawo"
 msgid "Account linked"
 msgstr "I-akhawunti ixhunyiwe"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Account moved"
 msgstr "I-akhawunti idlulisiwe"
@@ -605,10 +604,6 @@ msgstr "Yonke imibono"
 msgid "All day"
 msgstr "Usuku lonke"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "Vumela noma ubani ukusesha {entityLabel}"
-
 #: src/features/system/settings.tsx
 msgid "Allow new signups"
 msgstr "Vumela ukubhalisa okusha"
@@ -629,6 +624,11 @@ msgstr "Vumela abasebenzisi ukuthi bafake ama-app"
 msgid "Allowed"
 msgstr "Kuvunyelwe"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "I-amber"
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "Kwenzeke iphutha"
@@ -639,6 +639,7 @@ msgid "An unexpected error occurred"
 msgstr "Kwenzeke iphutha elingalindelekile"
 
 #: src/features/user/connected-accounts.tsx
+#: src/hooks/use-account.ts
 msgid "Android client"
 msgstr "Uhlelo lokusebenza lwe-Android"
 
@@ -663,7 +664,12 @@ msgstr "Noma ubani ongenile"
 msgid "Anything subscribed to this feed will stop receiving it. You can copy a new URL afterwards."
 msgstr "Konke okubhalisele lo mfudlana kuzoyeka ukukuthola. Ungakopisha i-URL entsha ngemva kwalokho."
 
+#: src/features/user/sessions.tsx
+msgid "Anything using it will no longer act as you."
+msgstr "Akukho lutho oluyisebenzisayo oluzokwazi ukwenza egameni lakho futhi."
+
 #: src/features/domains/index.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "App"
 msgstr "I-app"
@@ -765,6 +771,7 @@ msgid "Automatic certificates"
 msgstr "Izitifiketi ezizenzakalelayo"
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Available"
 msgstr "Liyatholakala"
 
@@ -811,6 +818,11 @@ msgstr "Ibhena ibuyekeziwe"
 msgid "Binary file not shown"
 msgstr "Ifayela le-binary alibonisiwe"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "Mnyama"
+
 #: src/features/system/blocks.tsx
 #: src/features/system/reports.tsx
 #: src/features/user/networks.tsx
@@ -828,9 +840,12 @@ msgid "Block {0}?"
 msgstr "Vimbela {0}?"
 
 #: ../../../lib/web/src/components/member-list.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "Vimbela u-{name}"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "Vimbela ilungu"
 
 #: src/features/system/reports.tsx
 msgid "Block server {host}"
@@ -872,9 +887,18 @@ msgstr "Kuvinjelwe ukuya esixhumanisini esingathembekile"
 msgid "Blocks"
 msgstr "Iyavimba"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "Luhlaza okwesibhakabhaka"
+
 #: src/features/system/settings.tsx
 msgid "Bluesky labellers"
 msgstr "Abafaki-lebula be-Bluesky"
+
+#: src/features/system/status.tsx
+msgid "Bluesky relay"
+msgstr "Umdluliseli we-Bluesky"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
@@ -932,10 +956,12 @@ msgstr "Ikhamera ayitholakali"
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/login.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
@@ -1051,9 +1077,15 @@ msgstr "Khetha ifayela"
 msgid "Choose language"
 msgstr "Khetha ulimi"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "Iklasi"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1063,10 +1095,6 @@ msgstr "Khetha ulimi"
 #: src/features/system/settings.tsx
 msgid "Clear"
 msgstr "Sula"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "Sula konke"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -1094,13 +1122,9 @@ msgstr "Vala i-akhawunti"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "Vala ukuzulazula"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "Vala iphaneli"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1235,10 +1259,6 @@ msgstr "Okuqukethwe akutholakalanga."
 msgid "Content not modified"
 msgstr "Okuqukethwe akushintshiwe"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "Ulwazi nemininingwane yomongo."
-
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 #: src/features/user/networks.tsx
 msgid "Continue"
@@ -1263,9 +1283,10 @@ msgid "Copied"
 msgstr "Kukopishiwe"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
-msgstr "Kukopishelwe kwi-clipboard"
+msgstr "Kukopishelwe ku-clipboard"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1304,6 +1325,10 @@ msgstr "Ukuvimba akukwazanga ukushintshwa"
 msgid "Could not change the profile"
 msgstr "Akukwazekanga ukushintsha iphrofayela"
 
+#: src/features/user/networks.tsx
+msgid "Could not check the name"
+msgstr "Akukwazanga ukuhlola igama"
+
 #: src/features/user/close-account.tsx
 msgid "Could not close your account"
 msgstr "Ayikwazanga ukuvalwa i-akhawunti yakho"
@@ -1321,6 +1346,10 @@ msgstr "Amakhodi awakopishekanga. Wakhethe uwakopishe ngesandla."
 #: src/features/user/networks.tsx
 msgid "Could not create the account"
 msgstr "Akukwazanga ukudala i-akhawunti"
+
+#: src/features/system/handles.tsx
+msgid "Could not give the handle"
+msgstr "Akukwazanga ukunikeza isidlaliso"
 
 #: src/hooks/use-oauth-result.ts
 msgid "Could not link account"
@@ -1343,6 +1372,7 @@ msgstr "Akukwazanga ukwenza iphasiwedi"
 msgid "Could not make the recovery key"
 msgstr "Akukwazanga ukudala ukhiye wokubuyisela"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Could not move the account"
 msgstr "Akukwazekanga ukudlulisa i-akhawunti"
@@ -1368,6 +1398,7 @@ msgstr "Akukwazanga ukubhukha isidlaliso"
 msgid "Could not resolve the report"
 msgstr "Umbiko awukwazanga ukuxazululwa"
 
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "Could not revoke"
 msgstr "Akukwazanga ukuhoxisa"
@@ -1416,10 +1447,6 @@ msgstr "Ayikwazanga ukuqinisekisa ngaleyo akhawunti. Sicela uzame futhi."
 msgid "Create"
 msgstr "Dala"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "Dala {entityLabel}"
-
 #: src/features/domains/index.tsx
 msgid "Create a TXT record for <0>{record}</0>"
 msgstr "Dala irekhodi le-TXT ku-<0>{record}</0>"
@@ -1442,6 +1469,7 @@ msgstr "Dala umsebenzisi"
 #: src/features/user/networks.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Created"
 msgstr "Kudaliwe"
 
@@ -1449,14 +1477,15 @@ msgstr "Kudaliwe"
 msgid "Created {field}"
 msgstr "Kudalwe {field}"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "Indawo yamanje"
-
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "Okuzenzelwe"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "Sayani"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -1662,10 +1691,6 @@ msgstr "Incazelo"
 msgid "Destinations"
 msgstr "Izindawo eziyiphokophelo"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "Iphaneli Yemininingwane"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1781,6 +1806,8 @@ msgid "Does not match the required pattern"
 msgstr "Ayihambisani nephethini edingekayo"
 
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Domain"
 msgstr "Idomeyini"
@@ -1801,6 +1828,7 @@ msgstr "Idomeyini noma umuntu ozovinjelwa"
 msgid "Domain to block"
 msgstr "Isizinda okumele sivinjwe"
 
+#: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 msgid "Domain updated"
@@ -1827,6 +1855,7 @@ msgstr "Kwenziwe"
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: src/features/user/data.tsx
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Download"
 msgstr "Landa"
 
@@ -1851,6 +1880,10 @@ msgstr "Landa i-Mochi {latest} bese uqalisa kabusha iseva"
 #: src/features/user/data.tsx
 msgid "Download your data"
 msgstr "Layisha idatha yakho"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "Iphindwe ngu"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1921,6 +1954,7 @@ msgid "Edit view"
 msgstr "Hlela umbukiso"
 
 #: ../../../lib/web/src/features/accounts/types.ts
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
@@ -1988,6 +2022,7 @@ msgid "Expand sidebar"
 msgstr "Nweba ibha eseceleni"
 
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Export failed"
 msgstr "Ukukhiphela kwehlulekile"
 
@@ -2017,6 +2052,7 @@ msgid "Failed to add interest"
 msgstr "Kuhlulekile ukungeza intshisekelo"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -2030,8 +2066,13 @@ msgstr "Kuhlulekile ukudala ukuthunyelwa"
 msgid "Failed to create domain"
 msgstr "Kuhlulekile ukudala idomeyini"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "Kuhlulekile ukudala into"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Kuhlulekile ukudala isixhumanisi"
 
@@ -2255,6 +2296,7 @@ msgstr "Kuhlulekile ukubuyekeza okumisiwe"
 
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/domains/index.tsx
 msgid "Failed to update domain"
 msgstr "Kuhlulekile ukubuyekeza idomeyini"
 
@@ -2436,6 +2478,15 @@ msgstr "I-ID yeklayenti ye-GitHub"
 msgid "GitHub client secret"
 msgstr "Imfihlo yeklayenti ye-GitHub"
 
+#: src/features/system/handles.tsx
+msgid "Give"
+msgstr "Nikeza"
+
+#: src/features/system/handles.tsx
+#: src/features/system/handles.tsx
+msgid "Give a handle"
+msgstr "Nikeza isidlaliso"
+
 #: ../../../lib/web/src/features/errors/access-denied-error.tsx
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
@@ -2453,6 +2504,11 @@ msgstr "I-ID yeklayenti ye-Google"
 msgid "Google client secret"
 msgstr "Imfihlo yeklayenti ye-Google"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "Luhlaza"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
 msgstr "Iqembu"
@@ -2466,6 +2522,8 @@ msgstr "Hlanganisa nge"
 msgid "Group: {0}"
 msgstr "Iqembu: {0}"
 
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Handle"
 msgstr "Isidlaliso"
@@ -2474,6 +2532,10 @@ msgstr "Isidlaliso"
 #: src/features/user/networks.tsx
 msgid "Handle actions"
 msgstr "Izenzo zesidlaliso"
+
+#: src/features/system/handles.tsx
+msgid "Handle given"
+msgstr "Isidlaliso sinikeziwe"
 
 #: src/features/user/networks.tsx
 msgid "Handle on {domain}"
@@ -2489,6 +2551,7 @@ msgid "Handle reserved"
 msgstr "Isidlaliso sibhukhiwe"
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/domains/index.tsx
 #: src/features/system/handles.tsx
 #: src/features/system/handles.tsx
 msgid "Handles"
@@ -2497,6 +2560,10 @@ msgstr "Izidlaliso"
 #: src/features/system/settings.tsx
 msgid "Handles each user may reserve"
 msgstr "Izidlaliso umsebenzisi ngamunye angazibhukha"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "Ikhodi ye-hex"
 
 #: src/features/user/networks.tsx
 msgid "Hide from profile"
@@ -2557,6 +2624,8 @@ msgid "Hot"
 msgstr "Okushisayo"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "I-ID"
 
@@ -2643,6 +2712,11 @@ msgstr "Imininingwane yento"
 msgid "Just now"
 msgstr "Manje nje"
 
+#: src/features/user/networks.tsx
+msgctxt "cryptographic"
+msgid "Key"
+msgstr "Ukhiye"
+
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Izinqamuleli zekhibhodi"
@@ -2727,6 +2801,7 @@ msgstr "Impumelelo yokugcina"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Last used"
 msgstr "Kusetshenziswe okokugcina"
 
@@ -2743,6 +2818,10 @@ msgstr "Ezomthetho"
 msgid "Letters and digits only, starting with a letter, 3 to 20 characters"
 msgstr "Izinhlamvu nezinombolo kuphela, kuqalwa ngohlamvu, izinhlamvu ezi-3 kuya kwezi-20"
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "Izinhlamvu, izinombolo, izihlukanisi namadashi angaphansi kuphela"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "Izinhlamvu, izinombolo, izikhala, ohayifeni namaslashi kuphela"
@@ -2751,10 +2830,10 @@ msgstr "Izinhlamvu, izinombolo, izikhala, ohayifeni namaslashi kuphela"
 msgid "Light"
 msgstr "Okukhanyayo"
 
-#: ../../../lib/web/src/components/options-menu.tsx
 #: src/features/user/networks.tsx
+msgctxt "verb"
 msgid "Link"
-msgstr "Isixhumanisi"
+msgstr "Xhuma"
 
 #: src/features/user/login.tsx
 msgid "Link account"
@@ -2774,6 +2853,8 @@ msgid "Linked accounts"
 msgstr "Ama-akhawunti axhunyiwe"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Izixhumanisi"
@@ -2943,6 +3024,7 @@ msgid "Members"
 msgstr "Amalungu"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "Imenyu"
 
@@ -3013,6 +3095,11 @@ msgstr "UMsombuluko"
 msgid "Month"
 msgstr "Inyanga"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "Izinyathelo ezengeziwe"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Eziningi izinketho"
@@ -3027,6 +3114,17 @@ msgstr "Hambisa i-akhawunti ye-Bluesky lapha"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
+msgid "Move here"
+msgstr "Hambisa lapha"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "Hambisa ku"
+
+#: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Move to another account"
 msgstr "Dlulisela kwenye i-akhawunti"
 
@@ -3038,6 +3136,10 @@ msgstr "Kuhanjiswe"
 #: src/features/user/networks.tsx
 msgid "Moved to {0}"
 msgstr "Kudluliselwe ku-{0}"
+
+#: src/features/user/networks.tsx
+msgid "Moving here"
+msgstr "Iyathuthelwa lapha"
 
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
@@ -3059,6 +3161,7 @@ msgstr "Ukhiye wami wokungena"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 #: src/features/system/handles.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3067,6 +3170,7 @@ msgstr "Ukhiye wami wokungena"
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/notifications.tsx
+#: src/features/user/sessions.tsx
 msgid "Name"
 msgstr "Igama"
 
@@ -3124,6 +3228,8 @@ msgstr "Amanethiwekhi"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
@@ -3310,10 +3416,6 @@ msgstr "Ayikho imibiko exazululiwe."
 msgid "No results found"
 msgstr "Ayikho imiphumela etholakele"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "Imiphumela ayitholakali."
-
 #: src/features/domains/index.tsx
 msgid "No routes configured"
 msgstr "Awekho amazindlela acushiwe"
@@ -3356,6 +3458,7 @@ msgstr "Akukho ukubukwa"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3404,6 +3507,10 @@ msgstr "Akuxhunyiwe"
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Not found"
 msgstr "Ayitholakalanga"
+
+#: src/features/user/networks.tsx
+msgid "Not moved here yet"
+msgstr "Ayikathuthelwa lapha"
 
 #: ../../../lib/web/src/components/ui/editable-field-row.tsx
 msgid "Not set"
@@ -3465,10 +3572,6 @@ msgstr "Ifomethi yenombolo"
 msgid "Oldest queued message"
 msgstr "Umlayezo omdala kakhulu kulayini"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "Kuvuliwe"
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
 msgstr "Yini! Ikhasi Alitholakali!"
@@ -3487,7 +3590,6 @@ msgid "Open menu"
 msgstr "Vula imenyu"
 
 #: ../../../lib/web/src/components/layout/top-bar.tsx
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "Vula ukuzulazula"
 
@@ -3498,6 +3600,10 @@ msgstr "Vula izenzo zenketho"
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Open selected card"
 msgstr "Vula ikhadi elikhethiwe"
+
+#: src/features/domains/index.tsx
+msgid "Open to everyone"
+msgstr "Vulela bonke"
 
 #: src/features/system/users.tsx
 msgid "Open user actions"
@@ -3537,6 +3643,11 @@ msgstr "Igama lenketho"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Options"
 msgstr "Izinketho"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "Orenji"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
@@ -3686,6 +3797,11 @@ msgctxt "block kind"
 msgid "Person"
 msgstr "Umuntu"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "Phinki"
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -3724,6 +3840,10 @@ msgstr "Okuthandwayo"
 #: src/features/user/preferences.tsx
 msgid "Preferences reset to defaults"
 msgstr "Okuthandayo kusethelwe kabusha kokuzenzakalelayo"
+
+#: src/features/user/data.tsx
+msgid "Preparing your data"
+msgstr "Idatha yakho iyalungiselelwa"
 
 #: src/features/system/handles.tsx
 #: src/features/system/users.tsx
@@ -3771,6 +3891,10 @@ msgstr "Iyacutshungulwa…"
 #: src/features/user/networks.tsx
 msgid "Profile"
 msgstr "Iphrofayela"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "Isikhuthazi sisethwe kabusha kokuzenzakalelayo"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
@@ -3863,10 +3987,24 @@ msgstr "Okuqoshiwe akunamsindo"
 msgid "Recovery codes"
 msgstr "Amakhodi okubuyisela"
 
+#: src/features/user/login.tsx
+msgid "Recovery codes are turned off by the server administrator."
+msgstr "Amakhodi okubuyisela avalwe ngumlawuli weseva."
+
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Recovery key"
 msgstr "Ukhiye wokubuyisela"
+
+#: src/features/user/networks.tsx
+msgid "Recovery key (unconfirmed)"
+msgstr "Ukhiye wokubuyisela (akuqinisekisiwe)"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "Bomvu"
 
 #: src/features/domains/index.tsx
 msgid "Redirect"
@@ -3982,6 +4120,7 @@ msgstr "Isikhumbuzi"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3996,12 +4135,6 @@ msgstr "Khipha"
 msgid "Remove (re-create on next notification)"
 msgstr "Khipha (yakha kabusha esazisweni esilandelayo)"
 
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "Susa isihlungi se-{0}"
-
 #: src/features/user/networks.tsx
 msgid "Remove {alias}"
 msgstr "Susa {alias}"
@@ -4011,7 +4144,6 @@ msgid "Remove {labeler}"
 msgstr "Susa {labeler}"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -4050,6 +4182,10 @@ msgstr "Khipha into"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Susa isixhumanisi"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "Khipha ilungu"
 
 #: src/features/system/users.tsx
 msgid "Remove suspension"
@@ -4103,10 +4239,11 @@ msgstr "Shintsha ukhiye weseva ye-Matrix we-{replacing}?"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "Phendula"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "Phendula ku-{0}"
@@ -4145,9 +4282,11 @@ msgstr "Thumela i-imeyili futhi"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Reserve"
 msgstr "Bhukha"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Reserve this handle?"
 msgstr "Bhukha lesi sidlaliso?"
@@ -4221,6 +4360,8 @@ msgstr "Buyisela kokuzenzakalelayo"
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Revoke"
 msgstr "Hoxisa"
 
@@ -4266,6 +4407,10 @@ msgstr "Hoxisa le phasiwedi?"
 msgid "Revoke this sign-in?"
 msgstr "Hoxisa lokhu kungena?"
 
+#: src/features/user/sessions.tsx
+msgid "Revoke this token?"
+msgstr "Hoxisa le thokheni?"
+
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 msgid "Role"
@@ -4275,6 +4420,10 @@ msgstr "Indima"
 msgctxt "chat"
 msgid "Room"
 msgstr "Igumbi"
+
+#: src/features/user/networks.tsx
+msgid "Rotation key"
+msgstr "Ukhiye wokushintshana"
 
 #: src/features/domains/index.tsx
 msgid "Route created"
@@ -4306,12 +4455,9 @@ msgid "RSS access revoked"
 msgstr "Ukufinyelela kwe-RSS kubuyiselwe"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "Ifidi ye-RSS"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "I-URL ye-RSS ikopishelwe kubhodi"
 
 #. placeholder {0}: feed.name
 #: src/features/user/notifications.tsx
@@ -4359,12 +4505,10 @@ msgstr "Londoloza lawa makhodi"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/combo-select.tsx
 msgid "Search"
 msgstr "Sesha"
@@ -4562,6 +4706,7 @@ msgstr "Izilungiselelo"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Share"
 msgstr "Yabelana"
 
@@ -4619,6 +4764,14 @@ msgstr "Ukungena"
 msgid "Sign-in revoked"
 msgstr "Ukungena kuhoxisiwe"
 
+#: src/features/user/networks.tsx
+msgid "Signing key"
+msgstr "Ukhiye wokusayina"
+
+#: src/features/user/networks.tsx
+msgid "Signing key (unconfirmed)"
+msgstr "Ukhiye wokusayina (akuqinisekisiwe)"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Signing out..."
 msgstr "Kuyaphunywa..."
@@ -4627,6 +4780,11 @@ msgstr "Kuyaphunywa..."
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Single line of text only"
 msgstr "Umugqa owodwa wombhalo kuphela"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "Mpunga we-slate"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
@@ -4803,6 +4961,11 @@ msgstr "Imisiwe"
 msgid "Target"
 msgstr "Okuqondiwe"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "Luhlaza-bhlowu"
+
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
 msgid "Tentative"
@@ -4866,6 +5029,10 @@ msgstr "Lelo gama selithathiwe"
 msgid "That was too large to upload. Remove or shrink files and try again."
 msgstr "Bekukukhulu kakhulu ukuthi kulayishwe. Susa noma unciphise amafayela bese uzama futhi."
 
+#: src/features/user/login.tsx
+msgid "The authenticator app is turned off by the server administrator."
+msgstr "I-app yokuqinisekisa ivalwe ngumlawuli weseva."
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The camera is already in use"
 msgstr "Ikhamera isivele isetshenziswa"
@@ -4889,6 +5056,10 @@ msgstr "Ifidi yasekhaya isusiwe"
 #: src/features/user/networks.tsx
 msgid "The home feed is private"
 msgstr "Ifidi yasekhaya iyimfihlo"
+
+#: src/features/user/networks.tsx
+msgid "The identity directory did not confirm this key, but may be using it. Keep it, and make another later if the account still shows no recovery key."
+msgstr "Uhlu lobunikazi aluzange luqinisekise lo khiye, kodwa kungenzeka lusebenzisa wona. Wugcine, bese wenza omunye kamuva uma i-akhawunti isabonisa ukuthi akukho khiye wokubuyisela."
 
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The microphone request was not answered"
@@ -5050,13 +5221,6 @@ msgstr "Kuya"
 msgid "Toggle section"
 msgstr "Vula/vala isigaba"
 
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "Shintsha i-sidebar"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
 msgstr "Guqula izinketho zokubuka"
@@ -5064,6 +5228,14 @@ msgstr "Guqula izinketho zokubuka"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 msgid "Toggle watched filter"
 msgstr "Shintsha isefa ebhekiwe"
+
+#: src/features/user/sessions.tsx
+msgid "Token revoked"
+msgstr "Ithokheni ihoxisiwe"
+
+#: src/features/user/sessions.tsx
+msgid "Tokens"
+msgstr "Amathokheni"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Too many requests"
@@ -5123,10 +5295,6 @@ msgstr "Irekhodi le-TXT alitholakali"
 #: src/features/user/connected-accounts.tsx
 msgid "Type"
 msgstr "Uhlobo"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "Thayipha umyalo noma sesha"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5194,9 +5362,10 @@ msgstr "Amayunithi"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5406,6 +5575,11 @@ msgstr "Buka futhi uhlele imininingwane yento"
 msgid "View controls"
 msgstr "Buka izilawuli"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "Nsomi"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Ukuqopha izwi akusekelwe kulesi siphequluli"
@@ -5422,7 +5596,6 @@ msgid "Watch"
 msgstr "Buka"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "Kubhekiwe"
 
@@ -5447,6 +5620,11 @@ msgstr "ULwesithathu"
 #: src/features/user/preferences.tsx
 msgid "Week starts on"
 msgstr "Iviki liqala ngo"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "Mhlophe"
 
 #: src/features/system/status.tsx
 #: src/features/system/status.tsx
@@ -5498,6 +5676,10 @@ msgstr "Ufinyelele umkhawulo wakho wezidlaliso"
 msgid "You won't be able to sign in with {0} anymore. Make sure you still have another way to log in."
 msgstr "Ngeke usakwazi ukungena ngo-{0}. Qiniseka ukuthi usenazo ezinye izindlela zokungena."
 
+#: src/features/user/login.tsx
+msgid "You won't be able to sign in with {account} anymore. The account stays linked. Make sure you still have another way to log in."
+msgstr "Ngeke usakwazi ukungena ngo-{account}. I-akhawunti ihlala ixhunyiwe. Qiniseka ukuthi usenazo ezinye izindlela zokungena."
+
 #: ../../../lib/web/src/components/restore-banner.tsx
 msgid "Your account was moved here from {source}. Until you delete it there, messages and notifications may reach both servers, some of your content keeps being served from the old server, and followers may take a few minutes to find you here."
 msgstr "I-akhawunti yakho isuswe lapha ivela ku-{source}. Uze uyisuse lapho, imilayezo nezaziso zingafika eziservereni zombili, ingxenye yomqukathi wakho iqhubeka inikezwa eservereni endala, futhi abalandeli bangathatha imizuzu embalwa ukukuthola lapha."
@@ -5521,6 +5703,10 @@ msgstr "Idatha yakho"
 #: src/features/user/data.tsx
 msgid "Your data is downloading"
 msgstr "Idatha yakho iyalandwa"
+
+#: src/features/user/data.tsx
+msgid "Your data is ready to download"
+msgstr "Idatha yakho isilungele ukulandwa"
 
 #: src/features/user/data.tsx
 msgid "Your private keys are included, encrypted with this passphrase. Store it safely. You'll need it to restore."

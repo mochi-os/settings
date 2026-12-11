@@ -57,6 +57,7 @@ msgid "\"{0}\" will be unlinked. What was published through it stays on {1}."
 msgstr "「{0}」のリンクが解除されます。これを通じて公開された内容は {1} に残ります。"
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "\"{address}\" will be yours on every network this server offers. A handle cannot be renamed; releasing it later removes its accounts and their followers."
 msgstr "「{address}」は、このサーバーが提供するすべてのネットワークであなたのものになります。ハンドルは名前を変更できません。後で解放すると、そのアカウントとフォロワーが削除されます。"
 
@@ -93,6 +94,7 @@ msgstr "(あなた)"
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-tree-view.tsx
 msgid "[not set]"
 msgstr "[未設定]"
@@ -126,7 +128,7 @@ msgstr "{0, plural, one {#個のファイルが変更されました} other {#�
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {#件の結果} other {#件の結果}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -168,8 +170,8 @@ msgstr "{0} · プッシュ"
 msgid "{0} (development)"
 msgstr "{0} (開発)"
 
-#. placeholder {0}: formatNumber(network.relay.accounts ?? 0)
-#. placeholder {1}: formatNumber(network.relay.limit)
+#. placeholder {0}: formatNumber(relay.accounts ?? 0)
+#. placeholder {1}: formatNumber(relay.limit)
 #: src/features/system/status.tsx
 msgid "{0} / {1} accounts"
 msgstr "{0} / {1} アカウント"
@@ -202,10 +204,6 @@ msgstr "{count, plural, other {{total}件のハンドルのうち{first}–{last
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day} {from}～{to}"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "{entityLabel} の名前"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -386,6 +384,7 @@ msgstr "他の場所のアカウント"
 msgid "Account linked"
 msgstr "アカウントをリンクしました"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Account moved"
 msgstr "アカウントを移行しました"
@@ -605,10 +604,6 @@ msgstr "すべてのコメント"
 msgid "All day"
 msgstr "終日"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "誰でも{entityLabel}を検索できるようにする"
-
 #: src/features/system/settings.tsx
 msgid "Allow new signups"
 msgstr "新規登録を許可"
@@ -629,6 +624,11 @@ msgstr "ユーザーによるアプリのインストールを許可"
 msgid "Allowed"
 msgstr "許可"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "アンバー"
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "エラーが発生しました"
@@ -639,6 +639,7 @@ msgid "An unexpected error occurred"
 msgstr "予期しないエラーが発生しました"
 
 #: src/features/user/connected-accounts.tsx
+#: src/hooks/use-account.ts
 msgid "Android client"
 msgstr "Android クライアント"
 
@@ -663,7 +664,12 @@ msgstr "ログインしている全員"
 msgid "Anything subscribed to this feed will stop receiving it. You can copy a new URL afterwards."
 msgstr "このフィードを購読しているものはすべて受信しなくなります。あとで新しい URL をコピーできます。"
 
+#: src/features/user/sessions.tsx
+msgid "Anything using it will no longer act as you."
+msgstr "これを使っているものは、今後あなたとして操作できなくなります。"
+
 #: src/features/domains/index.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "App"
 msgstr "アプリ"
@@ -765,6 +771,7 @@ msgid "Automatic certificates"
 msgstr "証明書の自動取得"
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Available"
 msgstr "利用可能"
 
@@ -811,6 +818,11 @@ msgstr "バナーを更新しました"
 msgid "Binary file not shown"
 msgstr "バイナリファイルは表示されません"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "黒"
+
 #: src/features/system/blocks.tsx
 #: src/features/system/reports.tsx
 #: src/features/user/networks.tsx
@@ -828,9 +840,12 @@ msgid "Block {0}?"
 msgstr "{0} をブロックしますか？"
 
 #: ../../../lib/web/src/components/member-list.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "{name}をブロック"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "メンバーをブロック"
 
 #: src/features/system/reports.tsx
 msgid "Block server {host}"
@@ -872,9 +887,18 @@ msgstr "信頼できないリンクへの遷移をブロックしました"
 msgid "Blocks"
 msgstr "ブロック"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "青"
+
 #: src/features/system/settings.tsx
 msgid "Bluesky labellers"
 msgstr "Bluesky ラベラー"
+
+#: src/features/system/status.tsx
+msgid "Bluesky relay"
+msgstr "Bluesky リレー"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
@@ -932,10 +956,12 @@ msgstr "カメラを利用できません"
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/login.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
@@ -1051,9 +1077,15 @@ msgstr "ファイルを選択"
 msgid "Choose language"
 msgstr "言語を選択"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "クラス"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1063,10 +1095,6 @@ msgstr "言語を選択"
 #: src/features/system/settings.tsx
 msgid "Clear"
 msgstr "クリア"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "すべてクリア"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -1094,13 +1122,9 @@ msgstr "アカウントを閉鎖"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "ナビゲーションを閉じる"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "パネルを閉じる"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1235,10 +1259,6 @@ msgstr "コンテンツが見つかりません。"
 msgid "Content not modified"
 msgstr "コンテンツは変更されていません"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "コンテキスト情報と詳細。"
-
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 #: src/features/user/networks.tsx
 msgid "Continue"
@@ -1263,6 +1283,7 @@ msgid "Copied"
 msgstr "コピーしました"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "クリップボードにコピーしました"
@@ -1304,6 +1325,10 @@ msgstr "ブロックを変更できませんでした"
 msgid "Could not change the profile"
 msgstr "プロフィールを変更できませんでした"
 
+#: src/features/user/networks.tsx
+msgid "Could not check the name"
+msgstr "名前を確認できませんでした"
+
 #: src/features/user/close-account.tsx
 msgid "Could not close your account"
 msgstr "アカウントを閉鎖できませんでした"
@@ -1321,6 +1346,10 @@ msgstr "コードをコピーできませんでした。選択して手動でコ
 #: src/features/user/networks.tsx
 msgid "Could not create the account"
 msgstr "アカウントを作成できませんでした"
+
+#: src/features/system/handles.tsx
+msgid "Could not give the handle"
+msgstr "ハンドルを付与できませんでした"
 
 #: src/hooks/use-oauth-result.ts
 msgid "Could not link account"
@@ -1343,6 +1372,7 @@ msgstr "パスワードを作成できませんでした"
 msgid "Could not make the recovery key"
 msgstr "リカバリーキーを作成できませんでした"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Could not move the account"
 msgstr "アカウントを移行できませんでした"
@@ -1368,6 +1398,7 @@ msgstr "ハンドルを予約できませんでした"
 msgid "Could not resolve the report"
 msgstr "報告を解決できませんでした"
 
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "Could not revoke"
 msgstr "取り消せませんでした"
@@ -1416,10 +1447,6 @@ msgstr "そのアカウントで確認できませんでした。もう一度お
 msgid "Create"
 msgstr "作成"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "{entityLabel}を作成"
-
 #: src/features/domains/index.tsx
 msgid "Create a TXT record for <0>{record}</0>"
 msgstr "<0>{record}</0> の TXT レコードを作成してください"
@@ -1442,6 +1469,7 @@ msgstr "ユーザーを作成"
 #: src/features/user/networks.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Created"
 msgstr "作成日"
 
@@ -1449,14 +1477,15 @@ msgstr "作成日"
 msgid "Created {field}"
 msgstr "{field}を作成しました"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "現在地"
-
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "カスタム"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "シアン"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -1662,10 +1691,6 @@ msgstr "説明"
 msgid "Destinations"
 msgstr "宛先"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "詳細パネル"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1781,6 +1806,8 @@ msgid "Does not match the required pattern"
 msgstr "必要なパターンと一致しません"
 
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Domain"
 msgstr "ドメイン"
@@ -1801,6 +1828,7 @@ msgstr "ブロックするドメインまたは人物"
 msgid "Domain to block"
 msgstr "ブロックするドメイン"
 
+#: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 msgid "Domain updated"
@@ -1827,6 +1855,7 @@ msgstr "完了"
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: src/features/user/data.tsx
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Download"
 msgstr "ダウンロード"
 
@@ -1851,6 +1880,10 @@ msgstr "Mochi {latest} をダウンロードしてサーバーを再起動"
 #: src/features/user/data.tsx
 msgid "Download your data"
 msgstr "データをダウンロード"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "重複元"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1921,6 +1954,7 @@ msgid "Edit view"
 msgstr "ビューを編集"
 
 #: ../../../lib/web/src/features/accounts/types.ts
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
@@ -1988,6 +2022,7 @@ msgid "Expand sidebar"
 msgstr "サイドバーを展開"
 
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Export failed"
 msgstr "エクスポートに失敗しました"
 
@@ -2017,6 +2052,7 @@ msgid "Failed to add interest"
 msgstr "興味の追加に失敗しました"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -2030,8 +2066,13 @@ msgstr "委任の作成に失敗しました"
 msgid "Failed to create domain"
 msgstr "ドメインの作成に失敗しました"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "項目の作成に失敗しました"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "リンクの作成に失敗しました"
 
@@ -2255,6 +2296,7 @@ msgstr "デフォルトの更新に失敗しました"
 
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/domains/index.tsx
 msgid "Failed to update domain"
 msgstr "ドメインの更新に失敗しました"
 
@@ -2436,6 +2478,15 @@ msgstr "GitHubクライアント ID"
 msgid "GitHub client secret"
 msgstr "GitHubクライアントシークレット"
 
+#: src/features/system/handles.tsx
+msgid "Give"
+msgstr "付与"
+
+#: src/features/system/handles.tsx
+#: src/features/system/handles.tsx
+msgid "Give a handle"
+msgstr "ハンドルを付与"
+
 #: ../../../lib/web/src/features/errors/access-denied-error.tsx
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
@@ -2453,6 +2504,11 @@ msgstr "Googleクライアント ID"
 msgid "Google client secret"
 msgstr "Googleクライアントシークレット"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "緑"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
 msgstr "グループ"
@@ -2466,6 +2522,8 @@ msgstr "グループ化"
 msgid "Group: {0}"
 msgstr "グループ: {0}"
 
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Handle"
 msgstr "ハンドル"
@@ -2474,6 +2532,10 @@ msgstr "ハンドル"
 #: src/features/user/networks.tsx
 msgid "Handle actions"
 msgstr "ハンドルの操作"
+
+#: src/features/system/handles.tsx
+msgid "Handle given"
+msgstr "ハンドルを付与しました"
 
 #: src/features/user/networks.tsx
 msgid "Handle on {domain}"
@@ -2489,6 +2551,7 @@ msgid "Handle reserved"
 msgstr "ハンドルを予約しました"
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/domains/index.tsx
 #: src/features/system/handles.tsx
 #: src/features/system/handles.tsx
 msgid "Handles"
@@ -2497,6 +2560,10 @@ msgstr "ハンドル"
 #: src/features/system/settings.tsx
 msgid "Handles each user may reserve"
 msgstr "各ユーザーが予約できるハンドル数"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "16進コード"
 
 #: src/features/user/networks.tsx
 msgid "Hide from profile"
@@ -2557,6 +2624,8 @@ msgid "Hot"
 msgstr "人気"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "ID"
 
@@ -2643,6 +2712,11 @@ msgstr "項目の詳細"
 msgid "Just now"
 msgstr "たった今"
 
+#: src/features/user/networks.tsx
+msgctxt "cryptographic"
+msgid "Key"
+msgstr "キー"
+
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "キーボードショートカット"
@@ -2727,6 +2801,7 @@ msgstr "最終成功"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Last used"
 msgstr "最終使用"
 
@@ -2743,6 +2818,10 @@ msgstr "法的問題"
 msgid "Letters and digits only, starting with a letter, 3 to 20 characters"
 msgstr "英字と数字のみ、英字で始まる3～20文字"
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "文字、数字、ハイフン、アンダースコアのみ"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "使用できるのは文字、数字、スペース、ハイフン、スラッシュのみです"
@@ -2751,10 +2830,10 @@ msgstr "使用できるのは文字、数字、スペース、ハイフン、ス
 msgid "Light"
 msgstr "ライト"
 
-#: ../../../lib/web/src/components/options-menu.tsx
 #: src/features/user/networks.tsx
+msgctxt "verb"
 msgid "Link"
-msgstr "リンク"
+msgstr "リンクする"
 
 #: src/features/user/login.tsx
 msgid "Link account"
@@ -2774,6 +2853,8 @@ msgid "Linked accounts"
 msgstr "リンク済みのアカウント"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "リンク"
@@ -2943,6 +3024,7 @@ msgid "Members"
 msgstr "メンバー"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "メニュー"
 
@@ -3013,6 +3095,11 @@ msgstr "月曜日"
 msgid "Month"
 msgstr "月"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "その他の操作"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "その他のオプション"
@@ -3027,6 +3114,17 @@ msgstr "Bluesky アカウントをここに移行"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
+msgid "Move here"
+msgstr "ここに移行"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "移動先"
+
+#: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Move to another account"
 msgstr "別のアカウントへ移行"
 
@@ -3038,6 +3136,10 @@ msgstr "移動しました"
 #: src/features/user/networks.tsx
 msgid "Moved to {0}"
 msgstr "{0} に移行済み"
+
+#: src/features/user/networks.tsx
+msgid "Moving here"
+msgstr "ここへ移行中"
 
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
@@ -3059,6 +3161,7 @@ msgstr "マイパスキー"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 #: src/features/system/handles.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3067,6 +3170,7 @@ msgstr "マイパスキー"
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/notifications.tsx
+#: src/features/user/sessions.tsx
 msgid "Name"
 msgstr "名前"
 
@@ -3124,6 +3228,8 @@ msgstr "ネットワーク"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
@@ -3310,10 +3416,6 @@ msgstr "解決済みの報告はありません。"
 msgid "No results found"
 msgstr "結果が見つかりません"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "結果が見つかりません。"
-
 #: src/features/domains/index.tsx
 msgid "No routes configured"
 msgstr "ルートが設定されていません"
@@ -3356,6 +3458,7 @@ msgstr "ビューがありません"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3404,6 +3507,10 @@ msgstr "未接続"
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Not found"
 msgstr "見つかりません"
+
+#: src/features/user/networks.tsx
+msgid "Not moved here yet"
+msgstr "まだここに移行していません"
 
 #: ../../../lib/web/src/components/ui/editable-field-row.tsx
 msgid "Not set"
@@ -3465,10 +3572,6 @@ msgstr "数値形式"
 msgid "Oldest queued message"
 msgstr "キュー内の最も古いメッセージ"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "オン"
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
 msgstr "ページが見つかりません!"
@@ -3487,7 +3590,6 @@ msgid "Open menu"
 msgstr "メニューを開く"
 
 #: ../../../lib/web/src/components/layout/top-bar.tsx
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "ナビゲーションを開く"
 
@@ -3498,6 +3600,10 @@ msgstr "オプションのアクションを開く"
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Open selected card"
 msgstr "選択中のカードを開く"
+
+#: src/features/domains/index.tsx
+msgid "Open to everyone"
+msgstr "全員に開放"
 
 #: src/features/system/users.tsx
 msgid "Open user actions"
@@ -3537,6 +3643,11 @@ msgstr "オプション名"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Options"
 msgstr "オプション"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "オレンジ"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
@@ -3686,6 +3797,11 @@ msgctxt "block kind"
 msgid "Person"
 msgstr "人物"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "ピンク"
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -3724,6 +3840,10 @@ msgstr "環境設定"
 #: src/features/user/preferences.tsx
 msgid "Preferences reset to defaults"
 msgstr "設定をデフォルトに戻しました"
+
+#: src/features/user/data.tsx
+msgid "Preparing your data"
+msgstr "データを準備しています"
 
 #: src/features/system/handles.tsx
 #: src/features/system/users.tsx
@@ -3771,6 +3891,10 @@ msgstr "処理中…"
 #: src/features/user/networks.tsx
 msgid "Profile"
 msgstr "プロフィール"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "プロンプトをデフォルトに戻しました"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
@@ -3863,10 +3987,24 @@ msgstr "録音に音声がありません"
 msgid "Recovery codes"
 msgstr "リカバリーコード"
 
+#: src/features/user/login.tsx
+msgid "Recovery codes are turned off by the server administrator."
+msgstr "リカバリーコードはサーバー管理者によって無効にされています。"
+
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Recovery key"
 msgstr "リカバリーキー"
+
+#: src/features/user/networks.tsx
+msgid "Recovery key (unconfirmed)"
+msgstr "リカバリーキー（未確認）"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "赤"
 
 #: src/features/domains/index.tsx
 msgid "Redirect"
@@ -3982,6 +4120,7 @@ msgstr "リマインダー"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3996,12 +4135,6 @@ msgstr "削除"
 msgid "Remove (re-create on next notification)"
 msgstr "削除 (次の通知時に再作成)"
 
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "{0}フィルターを削除"
-
 #: src/features/user/networks.tsx
 msgid "Remove {alias}"
 msgstr "{alias} を削除"
@@ -4011,7 +4144,6 @@ msgid "Remove {labeler}"
 msgstr "{labeler} を削除"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -4050,6 +4182,10 @@ msgstr "項目を削除"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "リンクを削除"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "メンバーを削除"
 
 #: src/features/system/users.tsx
 msgid "Remove suspension"
@@ -4103,10 +4239,11 @@ msgstr "{replacing} の Matrix サーバー鍵を置き換えますか?"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "返信"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "{0}に返信"
@@ -4145,9 +4282,11 @@ msgstr "メールを再送信"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Reserve"
 msgstr "予約"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Reserve this handle?"
 msgstr "このハンドルを予約しますか？"
@@ -4221,6 +4360,8 @@ msgstr "デフォルトに戻す"
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Revoke"
 msgstr "取り消し"
 
@@ -4266,6 +4407,10 @@ msgstr "このパスワードを取り消しますか？"
 msgid "Revoke this sign-in?"
 msgstr "このサインインを取り消しますか？"
 
+#: src/features/user/sessions.tsx
+msgid "Revoke this token?"
+msgstr "このトークンを取り消しますか？"
+
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 msgid "Role"
@@ -4275,6 +4420,10 @@ msgstr "役割"
 msgctxt "chat"
 msgid "Room"
 msgstr "ルーム"
+
+#: src/features/user/networks.tsx
+msgid "Rotation key"
+msgstr "ローテーションキー"
 
 #: src/features/domains/index.tsx
 msgid "Route created"
@@ -4306,12 +4455,9 @@ msgid "RSS access revoked"
 msgstr "RSSアクセスを取り消しました"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS フィード"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS URL をクリップボードにコピーしました"
 
 #. placeholder {0}: feed.name
 #: src/features/user/notifications.tsx
@@ -4359,12 +4505,10 @@ msgstr "これらのコードを保存"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/combo-select.tsx
 msgid "Search"
 msgstr "検索"
@@ -4562,6 +4706,7 @@ msgstr "設定"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Share"
 msgstr "共有"
 
@@ -4619,6 +4764,14 @@ msgstr "ログイン"
 msgid "Sign-in revoked"
 msgstr "サインインを取り消しました"
 
+#: src/features/user/networks.tsx
+msgid "Signing key"
+msgstr "署名キー"
+
+#: src/features/user/networks.tsx
+msgid "Signing key (unconfirmed)"
+msgstr "署名キー（未確認）"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Signing out..."
 msgstr "サインアウト中..."
@@ -4627,6 +4780,11 @@ msgstr "サインアウト中..."
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Single line of text only"
 msgstr "1 行のテキストのみ"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "スレート"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
@@ -4803,6 +4961,11 @@ msgstr "公開停止中"
 msgid "Target"
 msgstr "ターゲット"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "ティール"
+
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
 msgid "Tentative"
@@ -4866,6 +5029,10 @@ msgstr "その名前はすでに使われています"
 msgid "That was too large to upload. Remove or shrink files and try again."
 msgstr "サイズが大きすぎてアップロードできませんでした。ファイルを削除するか縮小して、もう一度お試しください。"
 
+#: src/features/user/login.tsx
+msgid "The authenticator app is turned off by the server administrator."
+msgstr "認証アプリはサーバー管理者によって無効にされています。"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The camera is already in use"
 msgstr "カメラは既に使用中です"
@@ -4889,6 +5056,10 @@ msgstr "ホームフィードは削除されています"
 #: src/features/user/networks.tsx
 msgid "The home feed is private"
 msgstr "ホームフィードは非公開です"
+
+#: src/features/user/networks.tsx
+msgid "The identity directory did not confirm this key, but may be using it. Keep it, and make another later if the account still shows no recovery key."
+msgstr "ID ディレクトリはこのキーを確認しませんでしたが、使用している可能性があります。キーは保管しておき、アカウントにまだリカバリーキーが表示されない場合は、後で別のキーを作成してください。"
 
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The microphone request was not answered"
@@ -5050,13 +5221,6 @@ msgstr "到着地"
 msgid "Toggle section"
 msgstr "セクションを切り替え"
 
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "サイドバーを切り替え"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
 msgstr "ビューオプションを切り替え"
@@ -5064,6 +5228,14 @@ msgstr "ビューオプションを切り替え"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 msgid "Toggle watched filter"
 msgstr "ウォッチ中フィルターを切り替え"
+
+#: src/features/user/sessions.tsx
+msgid "Token revoked"
+msgstr "トークンを取り消しました"
+
+#: src/features/user/sessions.tsx
+msgid "Tokens"
+msgstr "トークン"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Too many requests"
@@ -5123,10 +5295,6 @@ msgstr "TXT レコードが見つかりません"
 #: src/features/user/connected-accounts.tsx
 msgid "Type"
 msgstr "タイプ"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "コマンドを入力または検索"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5194,9 +5362,10 @@ msgstr "単位"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5406,6 +5575,11 @@ msgstr "項目の詳細を表示・編集"
 msgid "View controls"
 msgstr "ビューコントロール"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "紫"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "このブラウザでは音声録音がサポートされていません"
@@ -5422,7 +5596,6 @@ msgid "Watch"
 msgstr "ウォッチ"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "ウォッチ中"
 
@@ -5447,6 +5620,11 @@ msgstr "水曜日"
 #: src/features/user/preferences.tsx
 msgid "Week starts on"
 msgstr "週の始まり"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "白"
 
 #: src/features/system/status.tsx
 #: src/features/system/status.tsx
@@ -5498,6 +5676,10 @@ msgstr "ハンドルの上限に達しました"
 msgid "You won't be able to sign in with {0} anymore. Make sure you still have another way to log in."
 msgstr "{0}でサインインできなくなります。他のログイン方法があることを確認してください。"
 
+#: src/features/user/login.tsx
+msgid "You won't be able to sign in with {account} anymore. The account stays linked. Make sure you still have another way to log in."
+msgstr "{account}でサインインできなくなります。アカウントのリンクは維持されます。他のログイン方法があることを確認してください。"
+
 #: ../../../lib/web/src/components/restore-banner.tsx
 msgid "Your account was moved here from {source}. Until you delete it there, messages and notifications may reach both servers, some of your content keeps being served from the old server, and followers may take a few minutes to find you here."
 msgstr "アカウントが{source}からここに移行されました。そちらで削除するまで、メッセージや通知が両方のサーバーに届く場合があり、一部のコンテンツは旧サーバーから引き続き提供され、フォロワーがここであなたを見つけるまで数分かかる場合があります。"
@@ -5521,6 +5703,10 @@ msgstr "あなたのデータ"
 #: src/features/user/data.tsx
 msgid "Your data is downloading"
 msgstr "データをダウンロード中"
+
+#: src/features/user/data.tsx
+msgid "Your data is ready to download"
+msgstr "データをダウンロードする準備ができました"
 
 #: src/features/user/data.tsx
 msgid "Your private keys are included, encrypted with this passphrase. Store it safely. You'll need it to restore."

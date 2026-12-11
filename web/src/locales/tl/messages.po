@@ -57,6 +57,7 @@ msgid "\"{0}\" will be unlinked. What was published through it stays on {1}."
 msgstr "Ia-unlink ang \"{0}\". Mananatili sa {1} ang nai-publish sa pamamagitan nito."
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "\"{address}\" will be yours on every network this server offers. A handle cannot be renamed; releasing it later removes its accounts and their followers."
 msgstr "Magiging iyo ang \"{address}\" sa bawat network na inaalok ng server na ito. Hindi mapapalitan ang pangalan ng isang palayaw; kapag pinalaya ito sa ibang pagkakataon, aalisin ang mga account nito at ang kanilang mga follower."
 
@@ -93,6 +94,7 @@ msgstr "(ikaw)"
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-tree-view.tsx
 msgid "[not set]"
 msgstr "[hindi naitakda]"
@@ -126,7 +128,7 @@ msgstr "{0, plural, one {# file ang binago} other {# file ang binago}}"
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# resulta} other {# resulta}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -168,8 +170,8 @@ msgstr "{0} · push"
 msgid "{0} (development)"
 msgstr "{0} (pagbuo)"
 
-#. placeholder {0}: formatNumber(network.relay.accounts ?? 0)
-#. placeholder {1}: formatNumber(network.relay.limit)
+#. placeholder {0}: formatNumber(relay.accounts ?? 0)
+#. placeholder {1}: formatNumber(relay.limit)
 #: src/features/system/status.tsx
 msgid "{0} / {1} accounts"
 msgstr "{0} / {1} account"
@@ -202,10 +204,6 @@ msgstr "{count, plural, one {Ipinapakita ang {first}–{last} sa {total} na pala
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day}, {from} hanggang {to}"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "Pangalan ng {entityLabel}"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -386,6 +384,7 @@ msgstr "Account sa ibang lugar"
 msgid "Account linked"
 msgstr "Naka-link na ang account"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Account moved"
 msgstr "Nailipat ang account"
@@ -605,10 +604,6 @@ msgstr "Lahat ng komento"
 msgid "All day"
 msgstr "Buong araw"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "Payagan ang sinuman na maghanap ng {entityLabel}"
-
 #: src/features/system/settings.tsx
 msgid "Allow new signups"
 msgstr "Payagan ang mga bagong signup"
@@ -629,6 +624,11 @@ msgstr "Payagan ang mga user na mag-install ng app"
 msgid "Allowed"
 msgstr "Pinapayagan"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "Ambar"
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "May naganap na error"
@@ -639,6 +639,7 @@ msgid "An unexpected error occurred"
 msgstr "May naganap na hindi inaasahang error"
 
 #: src/features/user/connected-accounts.tsx
+#: src/hooks/use-account.ts
 msgid "Android client"
 msgstr "Kliyente ng Android"
 
@@ -663,7 +664,12 @@ msgstr "Sinumang naka-log in"
 msgid "Anything subscribed to this feed will stop receiving it. You can copy a new URL afterwards."
 msgstr "Titigil sa pagtanggap nito ang lahat ng naka-subscribe sa feed na ito. Maaari kang kumopya ng bagong URL pagkatapos."
 
+#: src/features/user/sessions.tsx
+msgid "Anything using it will no longer act as you."
+msgstr "Wala nang anumang gumagamit nito ang makakakilos para sa iyo."
+
 #: src/features/domains/index.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "App"
 msgstr "App"
@@ -765,6 +771,7 @@ msgid "Automatic certificates"
 msgstr "Awtomatikong mga sertipiko"
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Available"
 msgstr "Magagamit"
 
@@ -811,6 +818,11 @@ msgstr "Na-update ang banner"
 msgid "Binary file not shown"
 msgstr "Hindi ipinapakita ang binary na file"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "Itim"
+
 #: src/features/system/blocks.tsx
 #: src/features/system/reports.tsx
 #: src/features/user/networks.tsx
@@ -828,9 +840,12 @@ msgid "Block {0}?"
 msgstr "I-block ang {0}?"
 
 #: ../../../lib/web/src/components/member-list.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "I-block si {name}"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "I-block ang miyembro"
 
 #: src/features/system/reports.tsx
 msgid "Block server {host}"
@@ -872,9 +887,18 @@ msgstr "Hinarang ang pag-navigate sa di-pinagkakatiwalaang link"
 msgid "Blocks"
 msgstr "Hinaharangan"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "Asul"
+
 #: src/features/system/settings.tsx
 msgid "Bluesky labellers"
 msgstr "Mga tagapag-label ng Bluesky"
+
+#: src/features/system/status.tsx
+msgid "Bluesky relay"
+msgstr "Relay ng Bluesky"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
@@ -932,10 +956,12 @@ msgstr "Hindi available ang camera"
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/login.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
@@ -1051,9 +1077,15 @@ msgstr "Pumili ng file"
 msgid "Choose language"
 msgstr "Pumili ng wika"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "Klase"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1063,10 +1095,6 @@ msgstr "Pumili ng wika"
 #: src/features/system/settings.tsx
 msgid "Clear"
 msgstr "Burahin"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "Burahin lahat"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -1094,13 +1122,9 @@ msgstr "Isara ang account"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "Isara ang navigation"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "Isara ang panel"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1235,10 +1259,6 @@ msgstr "Hindi nahanap ang nilalaman."
 msgid "Content not modified"
 msgstr "Hindi nabago ang nilalaman"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "Contextual na impormasyon at detalye."
-
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 #: src/features/user/networks.tsx
 msgid "Continue"
@@ -1263,6 +1283,7 @@ msgid "Copied"
 msgstr "Nakopya"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Nakopya sa clipboard"
@@ -1304,6 +1325,10 @@ msgstr "Hindi mabago ang block"
 msgid "Could not change the profile"
 msgstr "Hindi mabago ang profile"
 
+#: src/features/user/networks.tsx
+msgid "Could not check the name"
+msgstr "Hindi nasuri ang pangalan"
+
 #: src/features/user/close-account.tsx
 msgid "Could not close your account"
 msgstr "Hindi maisara ang iyong account"
@@ -1321,6 +1346,10 @@ msgstr "Hindi makopya ang mga code. Piliin at kopyahin ang mga ito nang manu-man
 #: src/features/user/networks.tsx
 msgid "Could not create the account"
 msgstr "Hindi nagawa ang account"
+
+#: src/features/system/handles.tsx
+msgid "Could not give the handle"
+msgstr "Hindi naibigay ang palayaw"
 
 #: src/hooks/use-oauth-result.ts
 msgid "Could not link account"
@@ -1343,6 +1372,7 @@ msgstr "Hindi magawa ang password"
 msgid "Could not make the recovery key"
 msgstr "Hindi nagawa ang key sa pagbawi"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Could not move the account"
 msgstr "Hindi mailipat ang account"
@@ -1368,6 +1398,7 @@ msgstr "Hindi nareserba ang palayaw"
 msgid "Could not resolve the report"
 msgstr "Hindi maresolba ang report"
 
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "Could not revoke"
 msgstr "Hindi mabawi"
@@ -1416,10 +1447,6 @@ msgstr "Hindi ma-verify gamit ang account na iyon. Pakisubukang muli."
 msgid "Create"
 msgstr "Gumawa"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "Gumawa ng {entityLabel}"
-
 #: src/features/domains/index.tsx
 msgid "Create a TXT record for <0>{record}</0>"
 msgstr "Gumawa ng TXT record para sa <0>{record}</0>"
@@ -1442,6 +1469,7 @@ msgstr "Gumawa ng user"
 #: src/features/user/networks.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Created"
 msgstr "Nagawa"
 
@@ -1449,14 +1477,15 @@ msgstr "Nagawa"
 msgid "Created {field}"
 msgstr "Ginawa ang {field}"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "Kasalukuyang lokasyon"
-
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "Pasadya"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "Siyan"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -1662,10 +1691,6 @@ msgstr "Paglalarawan"
 msgid "Destinations"
 msgstr "Mga destinasyon"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "Panel ng mga detalye"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1781,6 +1806,8 @@ msgid "Does not match the required pattern"
 msgstr "Hindi tumutugma sa kinakailangang pattern"
 
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Domain"
 msgstr "Domain"
@@ -1801,6 +1828,7 @@ msgstr "Domain o tao na iba-block"
 msgid "Domain to block"
 msgstr "Domain na ibo-block"
 
+#: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 msgid "Domain updated"
@@ -1827,6 +1855,7 @@ msgstr "Tapos na"
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: src/features/user/data.tsx
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Download"
 msgstr "I-download"
 
@@ -1851,6 +1880,10 @@ msgstr "I-download ang Mochi {latest} at i-restart ang server"
 #: src/features/user/data.tsx
 msgid "Download your data"
 msgstr "I-download ang iyong data"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "Dinoble ng"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1921,6 +1954,7 @@ msgid "Edit view"
 msgstr "I-edit ang view"
 
 #: ../../../lib/web/src/features/accounts/types.ts
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
@@ -1988,6 +2022,7 @@ msgid "Expand sidebar"
 msgstr "I-expand ang sidebar"
 
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Export failed"
 msgstr "Nabigo ang pag-export"
 
@@ -2017,6 +2052,7 @@ msgid "Failed to add interest"
 msgstr "Nabigong magdagdag ng interest"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -2030,8 +2066,13 @@ msgstr "Nabigong gumawa ng delegation"
 msgid "Failed to create domain"
 msgstr "Nabigong gumawa ng domain"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "Nabigong gumawa ng item"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Nabigong gumawa ng link"
 
@@ -2255,6 +2296,7 @@ msgstr "Nabigong i-update ang default"
 
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/domains/index.tsx
 msgid "Failed to update domain"
 msgstr "Nabigong i-update ang domain"
 
@@ -2436,6 +2478,15 @@ msgstr "ID ng client ng GitHub"
 msgid "GitHub client secret"
 msgstr "Sikreto ng client ng GitHub"
 
+#: src/features/system/handles.tsx
+msgid "Give"
+msgstr "Ibigay"
+
+#: src/features/system/handles.tsx
+#: src/features/system/handles.tsx
+msgid "Give a handle"
+msgstr "Magbigay ng palayaw"
+
 #: ../../../lib/web/src/features/errors/access-denied-error.tsx
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
@@ -2453,6 +2504,11 @@ msgstr "ID ng client ng Google"
 msgid "Google client secret"
 msgstr "Sikreto ng client ng Google"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "Berde"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
 msgstr "Grupo"
@@ -2466,6 +2522,8 @@ msgstr "Pangkatin ayon sa"
 msgid "Group: {0}"
 msgstr "Grupo: {0}"
 
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Handle"
 msgstr "Palayaw"
@@ -2474,6 +2532,10 @@ msgstr "Palayaw"
 #: src/features/user/networks.tsx
 msgid "Handle actions"
 msgstr "Mga aksyon sa palayaw"
+
+#: src/features/system/handles.tsx
+msgid "Handle given"
+msgstr "Naibigay ang palayaw"
 
 #: src/features/user/networks.tsx
 msgid "Handle on {domain}"
@@ -2489,6 +2551,7 @@ msgid "Handle reserved"
 msgstr "Nareserba ang palayaw"
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/domains/index.tsx
 #: src/features/system/handles.tsx
 #: src/features/system/handles.tsx
 msgid "Handles"
@@ -2497,6 +2560,10 @@ msgstr "Mga palayaw"
 #: src/features/system/settings.tsx
 msgid "Handles each user may reserve"
 msgstr "Mga palayaw na maaaring ireserba ng bawat user"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "Kodigong hex"
 
 #: src/features/user/networks.tsx
 msgid "Hide from profile"
@@ -2557,6 +2624,8 @@ msgid "Hot"
 msgstr "Sikat"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "ID"
 
@@ -2643,6 +2712,11 @@ msgstr "Detalye ng item"
 msgid "Just now"
 msgstr "Ngayon lang"
 
+#: src/features/user/networks.tsx
+msgctxt "cryptographic"
+msgid "Key"
+msgstr "Susi"
+
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Mga keyboard shortcut"
@@ -2727,6 +2801,7 @@ msgstr "Huling tagumpay"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Last used"
 msgstr "Huling ginamit"
 
@@ -2743,6 +2818,10 @@ msgstr "Legal"
 msgid "Letters and digits only, starting with a letter, 3 to 20 characters"
 msgstr "Mga titik at numero lang, nagsisimula sa titik, 3 hanggang 20 karakter"
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "Mga titik, numero, gitling, at underscore lamang"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "Mga titik, numero, espasyo, gitling, at slash lamang"
@@ -2751,10 +2830,10 @@ msgstr "Mga titik, numero, espasyo, gitling, at slash lamang"
 msgid "Light"
 msgstr "Maliwanag"
 
-#: ../../../lib/web/src/components/options-menu.tsx
 #: src/features/user/networks.tsx
+msgctxt "verb"
 msgid "Link"
-msgstr "Link"
+msgstr "I-link"
 
 #: src/features/user/login.tsx
 msgid "Link account"
@@ -2774,6 +2853,8 @@ msgid "Linked accounts"
 msgstr "Mga naka-link na account"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Mga link"
@@ -2943,6 +3024,7 @@ msgid "Members"
 msgstr "Mga Miyembro"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "Menu"
 
@@ -3013,6 +3095,11 @@ msgstr "Lunes"
 msgid "Month"
 msgstr "Buwan"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "Higit pang aksyon"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Iba pang opsyon"
@@ -3027,6 +3114,17 @@ msgstr "Ilipat dito ang isang Bluesky account"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
+msgid "Move here"
+msgstr "Ilipat dito"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "Ilipat sa"
+
+#: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Move to another account"
 msgstr "Ilipat sa ibang account"
 
@@ -3038,6 +3136,10 @@ msgstr "Inilipat"
 #: src/features/user/networks.tsx
 msgid "Moved to {0}"
 msgstr "Inilipat sa {0}"
+
+#: src/features/user/networks.tsx
+msgid "Moving here"
+msgstr "Lumilipat dito"
 
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
@@ -3059,6 +3161,7 @@ msgstr "Aking passkey"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 #: src/features/system/handles.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3067,6 +3170,7 @@ msgstr "Aking passkey"
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/notifications.tsx
+#: src/features/user/sessions.tsx
 msgid "Name"
 msgstr "Pangalan"
 
@@ -3124,6 +3228,8 @@ msgstr "Mga network"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
@@ -3310,10 +3416,6 @@ msgstr "Walang naresolbang report."
 msgid "No results found"
 msgstr "Walang nahanap na resulta"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "Walang nakitang resulta."
-
 #: src/features/domains/index.tsx
 msgid "No routes configured"
 msgstr "Walang naka-configure na route"
@@ -3356,6 +3458,7 @@ msgstr "Walang view"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3404,6 +3507,10 @@ msgstr "Hindi konektado"
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Not found"
 msgstr "Hindi nahanap"
+
+#: src/features/user/networks.tsx
+msgid "Not moved here yet"
+msgstr "Hindi pa nailipat dito"
 
 #: ../../../lib/web/src/components/ui/editable-field-row.tsx
 msgid "Not set"
@@ -3465,10 +3572,6 @@ msgstr "Format ng numero"
 msgid "Oldest queued message"
 msgstr "Pinakalumang mensaheng nakapila"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "Naka-on"
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
 msgstr "Ay! Hindi Nahanap ang Pahina!"
@@ -3487,7 +3590,6 @@ msgid "Open menu"
 msgstr "Buksan ang menu"
 
 #: ../../../lib/web/src/components/layout/top-bar.tsx
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "Buksan ang navigation"
 
@@ -3498,6 +3600,10 @@ msgstr "Buksan ang mga aksyon ng opsyon"
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Open selected card"
 msgstr "Buksan ang piniling card"
+
+#: src/features/domains/index.tsx
+msgid "Open to everyone"
+msgstr "Buksan sa lahat"
 
 #: src/features/system/users.tsx
 msgid "Open user actions"
@@ -3537,6 +3643,11 @@ msgstr "Pangalan ng opsyon"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Options"
 msgstr "Mga Opsyon"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "Kahel"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
@@ -3686,6 +3797,11 @@ msgctxt "block kind"
 msgid "Person"
 msgstr "Tao"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "Rosas"
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -3724,6 +3840,10 @@ msgstr "Mga Kagustuhan"
 #: src/features/user/preferences.tsx
 msgid "Preferences reset to defaults"
 msgstr "Na-reset ang mga kagustuhan sa default"
+
+#: src/features/user/data.tsx
+msgid "Preparing your data"
+msgstr "Inihahanda ang iyong data"
 
 #: src/features/system/handles.tsx
 #: src/features/system/users.tsx
@@ -3771,6 +3891,10 @@ msgstr "Pinoproseso…"
 #: src/features/user/networks.tsx
 msgid "Profile"
 msgstr "Profile"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "Na-reset sa default ang prompt"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
@@ -3863,10 +3987,24 @@ msgstr "Walang tunog ang recording"
 msgid "Recovery codes"
 msgstr "Mga recovery code"
 
+#: src/features/user/login.tsx
+msgid "Recovery codes are turned off by the server administrator."
+msgstr "Naka-off ang mga code sa pagbawi ng administrator ng server."
+
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Recovery key"
 msgstr "Key sa pagbawi"
+
+#: src/features/user/networks.tsx
+msgid "Recovery key (unconfirmed)"
+msgstr "Key sa pagbawi (hindi pa nakumpirma)"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "Pula"
 
 #: src/features/domains/index.tsx
 msgid "Redirect"
@@ -3982,6 +4120,7 @@ msgstr "Paalala"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3996,12 +4135,6 @@ msgstr "Alisin"
 msgid "Remove (re-create on next notification)"
 msgstr "Alisin (muling gagawin sa susunod na notification)"
 
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "Alisin ang filter na {0}"
-
 #: src/features/user/networks.tsx
 msgid "Remove {alias}"
 msgstr "Alisin ang {alias}"
@@ -4011,7 +4144,6 @@ msgid "Remove {labeler}"
 msgstr "Alisin ang {labeler}"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -4050,6 +4182,10 @@ msgstr "Alisin ang item"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Alisin ang link"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "Alisin ang miyembro"
 
 #: src/features/system/users.tsx
 msgid "Remove suspension"
@@ -4103,10 +4239,11 @@ msgstr "Palitan ang susi ng server ng Matrix para sa {replacing}?"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "Tumugon"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "Sagutin si {0}"
@@ -4145,9 +4282,11 @@ msgstr "Muling ipadala ang email"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Reserve"
 msgstr "Ireserba"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Reserve this handle?"
 msgstr "Ireserba ang palayaw na ito?"
@@ -4221,6 +4360,8 @@ msgstr "Ibalik sa default"
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Revoke"
 msgstr "Bawiin"
 
@@ -4266,6 +4407,10 @@ msgstr "Bawiin ang password na ito?"
 msgid "Revoke this sign-in?"
 msgstr "Bawiin ang pag-sign in na ito?"
 
+#: src/features/user/sessions.tsx
+msgid "Revoke this token?"
+msgstr "Bawiin ang token na ito?"
+
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 msgid "Role"
@@ -4275,6 +4420,10 @@ msgstr "Tungkulin"
 msgctxt "chat"
 msgid "Room"
 msgstr "Kuwarto"
+
+#: src/features/user/networks.tsx
+msgid "Rotation key"
+msgstr "Key sa pag-ikot"
 
 #: src/features/domains/index.tsx
 msgid "Route created"
@@ -4306,12 +4455,9 @@ msgid "RSS access revoked"
 msgstr "Nabawi ang RSS access"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "Feed ng RSS"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "Nakopya ang RSS URL sa clipboard"
 
 #. placeholder {0}: feed.name
 #: src/features/user/notifications.tsx
@@ -4359,12 +4505,10 @@ msgstr "I-save ang mga code na ito"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/combo-select.tsx
 msgid "Search"
 msgstr "Maghanap"
@@ -4562,6 +4706,7 @@ msgstr "Mga setting"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Share"
 msgstr "Ibahagi"
 
@@ -4619,6 +4764,14 @@ msgstr "Pag-login"
 msgid "Sign-in revoked"
 msgstr "Binawi ang pag-sign in"
 
+#: src/features/user/networks.tsx
+msgid "Signing key"
+msgstr "Key sa paglagda"
+
+#: src/features/user/networks.tsx
+msgid "Signing key (unconfirmed)"
+msgstr "Key sa paglagda (hindi pa nakumpirma)"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Signing out..."
 msgstr "Nag-si-sign out..."
@@ -4627,6 +4780,11 @@ msgstr "Nag-si-sign out..."
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Single line of text only"
 msgstr "Isang linya ng teksto lamang"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "Abuhing slate"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
@@ -4803,6 +4961,11 @@ msgstr "Ibinaba"
 msgid "Target"
 msgstr "Target"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "Asul-berde"
+
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
 msgid "Tentative"
@@ -4866,6 +5029,10 @@ msgstr "May gumagamit na ng pangalang iyon"
 msgid "That was too large to upload. Remove or shrink files and try again."
 msgstr "Masyadong malaki para i-upload. Alisin o paliitin ang mga file at subukang muli."
 
+#: src/features/user/login.tsx
+msgid "The authenticator app is turned off by the server administrator."
+msgstr "Naka-off ang app na pang-authenticate ng administrator ng server."
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The camera is already in use"
 msgstr "Ginagamit na ang camera"
@@ -4889,6 +5056,10 @@ msgstr "Natanggal na ang pangunahing feed"
 #: src/features/user/networks.tsx
 msgid "The home feed is private"
 msgstr "Pribado ang pangunahing feed"
+
+#: src/features/user/networks.tsx
+msgid "The identity directory did not confirm this key, but may be using it. Keep it, and make another later if the account still shows no recovery key."
+msgstr "Hindi kinumpirma ng direktoryo ng pagkakakilanlan ang key na ito, pero maaaring ginagamit nito ito. Itago ito, at gumawa ng isa pa mamaya kung wala pa ring ipinapakitang key sa pagbawi ang account."
 
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The microphone request was not answered"
@@ -5050,13 +5221,6 @@ msgstr "Papunta"
 msgid "Toggle section"
 msgstr "I-toggle ang seksyon"
 
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "I-toggle ang sidebar"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
 msgstr "I-toggle ang mga pagpipilian sa view"
@@ -5064,6 +5228,14 @@ msgstr "I-toggle ang mga pagpipilian sa view"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 msgid "Toggle watched filter"
 msgstr "I-toggle ang watched filter"
+
+#: src/features/user/sessions.tsx
+msgid "Token revoked"
+msgstr "Binawi ang token"
+
+#: src/features/user/sessions.tsx
+msgid "Tokens"
+msgstr "Mga token"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Too many requests"
@@ -5123,10 +5295,6 @@ msgstr "Hindi nakita ang TXT record"
 #: src/features/user/connected-accounts.tsx
 msgid "Type"
 msgstr "Uri"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "Mag-type ng command o maghanap"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5194,9 +5362,10 @@ msgstr "Mga yunit"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5406,6 +5575,11 @@ msgstr "Tingnan at i-edit ang mga detalye ng item"
 msgid "View controls"
 msgstr "Mga view control"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "Lila"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Hindi suportado ang voice recording sa browser na ito"
@@ -5422,7 +5596,6 @@ msgid "Watch"
 msgstr "Manood"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "Binabantayan"
 
@@ -5447,6 +5620,11 @@ msgstr "Miyerkules"
 #: src/features/user/preferences.tsx
 msgid "Week starts on"
 msgstr "Nagsisimula ang linggo sa"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "Puti"
 
 #: src/features/system/status.tsx
 #: src/features/system/status.tsx
@@ -5498,6 +5676,10 @@ msgstr "Naabot mo na ang limitasyon mo sa mga palayaw"
 msgid "You won't be able to sign in with {0} anymore. Make sure you still have another way to log in."
 msgstr "Hindi ka na makakapag-sign in gamit ang {0}. Tiyaking mayroon ka pa ring ibang paraan upang mag-log in."
 
+#: src/features/user/login.tsx
+msgid "You won't be able to sign in with {account} anymore. The account stays linked. Make sure you still have another way to log in."
+msgstr "Hindi ka na makakapag-sign in gamit ang {account}. Mananatiling naka-link ang account. Tiyaking mayroon ka pa ring ibang paraan upang mag-log in."
+
 #: ../../../lib/web/src/components/restore-banner.tsx
 msgid "Your account was moved here from {source}. Until you delete it there, messages and notifications may reach both servers, some of your content keeps being served from the old server, and followers may take a few minutes to find you here."
 msgstr "Ang iyong account ay inilipat dito mula sa {source}. Hanggang hindi mo ito binubura doon, ang mga mensahe at abiso ay maaaring maabot ang parehong mga server, ang ilan sa iyong nilalaman ay patuloy na pinaglilingkuran mula sa lumang server, at ang mga tagasunod ay maaaring maglaan ng ilang minuto upang mahanap ka dito."
@@ -5521,6 +5703,10 @@ msgstr "Ang iyong data"
 #: src/features/user/data.tsx
 msgid "Your data is downloading"
 msgstr "Ang iyong data ay nagda-download"
+
+#: src/features/user/data.tsx
+msgid "Your data is ready to download"
+msgstr "Handa nang i-download ang iyong data"
 
 #: src/features/user/data.tsx
 msgid "Your private keys are included, encrypted with this passphrase. Store it safely. You'll need it to restore."

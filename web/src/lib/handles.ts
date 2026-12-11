@@ -16,3 +16,9 @@ export function suggestHandle(name: string): string {
     .slice(0, 20)
   return cleaned.length >= 3 ? cleaned : ''
 }
+
+// A handle as the server keeps it: lower case, its separator an underscore
+// where a network's address writes a hyphen.
+export function normaliseHandle(name: string): string {
+  return name.trim().toLowerCase().replace(/-/g, '_')
+}

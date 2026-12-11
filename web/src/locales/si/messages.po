@@ -57,6 +57,7 @@ msgid "\"{0}\" will be unlinked. What was published through it stays on {1}."
 msgstr "\"{0}\" හි සම්බන්ධතාවය ඉවත් කෙරේ. එය හරහා ප්‍රකාශ කළ දේ {1} හි රැඳේ."
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "\"{address}\" will be yours on every network this server offers. A handle cannot be renamed; releasing it later removes its accounts and their followers."
 msgstr "මෙම සේවාදායකය පිරිනමන සෑම ජාලයකම \"{address}\" ඔබගේ වනු ඇත. අන්වර්ථ නාමයක් නැවත නම් කළ නොහැක; පසුව එය නිදහස් කිරීමෙන් එහි ගිණුම් සහ ඒවායේ අනුගාමිකයින් ඉවත් වේ."
 
@@ -93,6 +94,7 @@ msgstr "(ඔබ)"
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-tree-view.tsx
 msgid "[not set]"
 msgstr "[සකසා නැත]"
@@ -126,7 +128,7 @@ msgstr "{0, plural, one {ගොනු #ක් වෙනස් විය} other {
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# ප්‍රතිඵලය} other {# ප්‍රතිඵල}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -168,8 +170,8 @@ msgstr "{0} · පුෂ්"
 msgid "{0} (development)"
 msgstr "{0} (සංවර්ධනය)"
 
-#. placeholder {0}: formatNumber(network.relay.accounts ?? 0)
-#. placeholder {1}: formatNumber(network.relay.limit)
+#. placeholder {0}: formatNumber(relay.accounts ?? 0)
+#. placeholder {1}: formatNumber(relay.limit)
 #: src/features/system/status.tsx
 msgid "{0} / {1} accounts"
 msgstr "ගිණුම් {0} / {1}"
@@ -202,10 +204,6 @@ msgstr "{count, plural, one {අන්වර්ථ නාම {total} කින�
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day}, {from} සිට {to} දක්වා"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "{entityLabel} නම"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -386,6 +384,7 @@ msgstr "වෙනත් තැනක ගිණුම"
 msgid "Account linked"
 msgstr "ගිණුම සම්බන්ධ කළා"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Account moved"
 msgstr "ගිණුම ගෙන යන ලදී"
@@ -605,10 +604,6 @@ msgstr "සියලු අදහස්"
 msgid "All day"
 msgstr "මුළු දිනය"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "ඕනෑම කෙනෙකුට {entityLabel} සෙවීමට ඉඩ දෙන්න"
-
 #: src/features/system/settings.tsx
 msgid "Allow new signups"
 msgstr "නව ලියාපදිංචි කිරීම්වලට අවසර දෙන්න"
@@ -629,6 +624,11 @@ msgstr "පරිශීලකයන්ට apps ස්ථාපනය කිර�
 msgid "Allowed"
 msgstr "අවසර ඇත"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "ඇම්බර්"
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "දෝෂයක් සිදු විය"
@@ -639,6 +639,7 @@ msgid "An unexpected error occurred"
 msgstr "අනපේක්ෂිත දෝෂයක් සිදු විය"
 
 #: src/features/user/connected-accounts.tsx
+#: src/hooks/use-account.ts
 msgid "Android client"
 msgstr "Android සේවාලාභියා"
 
@@ -663,7 +664,12 @@ msgstr "පිවිසී සිටින ඕනෑම කෙනෙක්"
 msgid "Anything subscribed to this feed will stop receiving it. You can copy a new URL afterwards."
 msgstr "මෙම සංග්‍රහයට දායක වූ සියල්ල එය ලැබීම නවත්වනු ඇත. පසුව ඔබට නව URL එකක් පිටපත් කළ හැකිය."
 
+#: src/features/user/sessions.tsx
+msgid "Anything using it will no longer act as you."
+msgstr "එය භාවිත කරන කිසිවකට තවදුරටත් ඔබ වෙනුවෙන් ක්‍රියා කළ නොහැක."
+
 #: src/features/domains/index.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "App"
 msgstr "යෙදුම"
@@ -765,6 +771,7 @@ msgid "Automatic certificates"
 msgstr "ස්වයංක්‍රීය සහතික"
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Available"
 msgstr "ලබා ගත හැක"
 
@@ -811,6 +818,11 @@ msgstr "බැනරය යාවත්කාලීන කළා"
 msgid "Binary file not shown"
 msgstr "ද්විමය ගොනුව නොපෙන්වයි"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "කළු"
+
 #: src/features/system/blocks.tsx
 #: src/features/system/reports.tsx
 #: src/features/user/networks.tsx
@@ -828,9 +840,12 @@ msgid "Block {0}?"
 msgstr "{0} අවහිර කරන්නද?"
 
 #: ../../../lib/web/src/components/member-list.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "{name} අවහිර කරන්න"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "සාමාජිකයා අවහිර කරන්න"
 
 #: src/features/system/reports.tsx
 msgid "Block server {host}"
@@ -872,9 +887,18 @@ msgstr "විශ්වාස නොකළ සබැඳියකට සංචා
 msgid "Blocks"
 msgstr "අවහිර කරයි"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "නිල්"
+
 #: src/features/system/settings.tsx
 msgid "Bluesky labellers"
 msgstr "Bluesky ලේබල්කරුවන්"
+
+#: src/features/system/status.tsx
+msgid "Bluesky relay"
+msgstr "Bluesky රිලේ"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
@@ -932,10 +956,12 @@ msgstr "කැමරාව නොමැත"
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/login.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
@@ -1051,9 +1077,15 @@ msgstr "ගොනුව තෝරන්න"
 msgid "Choose language"
 msgstr "භාෂාව තෝරන්න"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "පංතිය"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1063,10 +1095,6 @@ msgstr "භාෂාව තෝරන්න"
 #: src/features/system/settings.tsx
 msgid "Clear"
 msgstr "හිස් කරන්න"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "සියල්ල හිස් කරන්න"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -1094,13 +1122,9 @@ msgstr "ගිණුම වසන්න"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "සංචාලනය වසන්න"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "පැනලය වසන්න"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1235,10 +1259,6 @@ msgstr "අන්තර්ගතය හමු නොවීය."
 msgid "Content not modified"
 msgstr "අන්තර්ගතය වෙනස් කර නැත"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "සන්දර්භීය තොරතුරු සහ විස්තර."
-
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 #: src/features/user/networks.tsx
 msgid "Continue"
@@ -1263,6 +1283,7 @@ msgid "Copied"
 msgstr "පිටපත් කළා"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "ක්ලිප්බෝඩ් වෙත පිටපත් කරන ලදී"
@@ -1304,6 +1325,10 @@ msgstr "අවහිරය වෙනස් කළ නොහැකි විය"
 msgid "Could not change the profile"
 msgstr "පැතිකඩ වෙනස් කළ නොහැකි විය"
 
+#: src/features/user/networks.tsx
+msgid "Could not check the name"
+msgstr "නම පරීක්ෂා කළ නොහැකි විය"
+
 #: src/features/user/close-account.tsx
 msgid "Could not close your account"
 msgstr "ඔබේ ගිණුම වැසීමට නොහැකි විය"
@@ -1321,6 +1346,10 @@ msgstr "කේත පිටපත් කළ නොහැකි විය. ඒව
 #: src/features/user/networks.tsx
 msgid "Could not create the account"
 msgstr "ගිණුම සෑදිය නොහැකි විය"
+
+#: src/features/system/handles.tsx
+msgid "Could not give the handle"
+msgstr "අන්වර්ථ නාමය ලබා දිය නොහැකි විය"
 
 #: src/hooks/use-oauth-result.ts
 msgid "Could not link account"
@@ -1343,6 +1372,7 @@ msgstr "මුරපදය සෑදිය නොහැකි විය"
 msgid "Could not make the recovery key"
 msgstr "ප්‍රතිසාධන යතුර සෑදිය නොහැකි විය"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Could not move the account"
 msgstr "ගිණුම ගෙන යා නොහැකි විය"
@@ -1368,6 +1398,7 @@ msgstr "අන්වර්ථ නාමය වෙන් කළ නොහැක�
 msgid "Could not resolve the report"
 msgstr "වාර්තාව විසඳිය නොහැකි විය"
 
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "Could not revoke"
 msgstr "අහෝසි කළ නොහැකි විය"
@@ -1416,10 +1447,6 @@ msgstr "එම ගිණුම සමඟ සත්‍යාපනය කළ න�
 msgid "Create"
 msgstr "නිර්මාණය කරන්න"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "{entityLabel} සාදන්න"
-
 #: src/features/domains/index.tsx
 msgid "Create a TXT record for <0>{record}</0>"
 msgstr "<0>{record}</0> සඳහා TXT වාර්තාවක් සාදන්න"
@@ -1442,6 +1469,7 @@ msgstr "පරිශීලකයෙකු නිර්මාණය කරන්�
 #: src/features/user/networks.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Created"
 msgstr "නිර්මාණය කරන ලදී"
 
@@ -1449,14 +1477,15 @@ msgstr "නිර්මාණය කරන ලදී"
 msgid "Created {field}"
 msgstr "{field} සාදන ලදී"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "වත්මන් ස්ථානය"
-
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "අභිරුචි"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "සයන්"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -1662,10 +1691,6 @@ msgstr "විස්තරය"
 msgid "Destinations"
 msgstr "ගමනාන්ත"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "විස්තර පුවරුව"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1781,6 +1806,8 @@ msgid "Does not match the required pattern"
 msgstr "අවශ්‍ය රටාවට නොගැළපේ"
 
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Domain"
 msgstr "වසම"
@@ -1801,6 +1828,7 @@ msgstr "අවහිර කළ යුතු වසම හෝ පුද්ගල�
 msgid "Domain to block"
 msgstr "අවහිර කළ යුතු වසම"
 
+#: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 msgid "Domain updated"
@@ -1827,6 +1855,7 @@ msgstr "නිමයි"
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: src/features/user/data.tsx
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Download"
 msgstr "බාගත කරන්න"
 
@@ -1851,6 +1880,10 @@ msgstr "Mochi {latest} බාගත කර සේවාදායකය නැව
 #: src/features/user/data.tsx
 msgid "Download your data"
 msgstr "ඔබේ දත්ත බාගත කරන්න"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "අනුපිටපත් කළ"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1921,6 +1954,7 @@ msgid "Edit view"
 msgstr "දසුන සංස්කරණය කරන්න"
 
 #: ../../../lib/web/src/features/accounts/types.ts
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
@@ -1988,6 +2022,7 @@ msgid "Expand sidebar"
 msgstr "පැති තීරුව ප්‍රසාරණය කරන්න"
 
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Export failed"
 msgstr "අපනයනය අසාර්ථක විය"
 
@@ -2017,6 +2052,7 @@ msgid "Failed to add interest"
 msgstr "උනන්දුව එක් කිරීමට අසමත් විය"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -2030,8 +2066,13 @@ msgstr "පැවරුමක් සෑදීමට අසමත් විය"
 msgid "Failed to create domain"
 msgstr "වසමක් සෑදීමට අසමත් විය"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "අයිතමයක් සෑදීමට අසමත් විය"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "සබැඳියක් සෑදීමට අසමත් විය"
 
@@ -2255,6 +2296,7 @@ msgstr "පෙරනිමිය යාවත්කාලීන කිරීම�
 
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/domains/index.tsx
 msgid "Failed to update domain"
 msgstr "වසම යාවත්කාලීන කිරීමට අසමත් විය"
 
@@ -2436,6 +2478,15 @@ msgstr "GitHub සේවාලාභී ID"
 msgid "GitHub client secret"
 msgstr "GitHub සේවාලාභී රහස"
 
+#: src/features/system/handles.tsx
+msgid "Give"
+msgstr "ලබා දෙන්න"
+
+#: src/features/system/handles.tsx
+#: src/features/system/handles.tsx
+msgid "Give a handle"
+msgstr "අන්වර්ථ නාමයක් ලබා දෙන්න"
+
 #: ../../../lib/web/src/features/errors/access-denied-error.tsx
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
@@ -2453,6 +2504,11 @@ msgstr "Google සේවාලාභී ID"
 msgid "Google client secret"
 msgstr "Google සේවාලාභී රහස"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "කොළ"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
 msgstr "කණ්ඩායම"
@@ -2466,6 +2522,8 @@ msgstr "අනුව කාණ්ඩ කරන්න"
 msgid "Group: {0}"
 msgstr "කණ්ඩායම: {0}"
 
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Handle"
 msgstr "අන්වර්ථ නාමය"
@@ -2474,6 +2532,10 @@ msgstr "අන්වර්ථ නාමය"
 #: src/features/user/networks.tsx
 msgid "Handle actions"
 msgstr "අන්වර්ථ නාම ක්‍රියා"
+
+#: src/features/system/handles.tsx
+msgid "Handle given"
+msgstr "අන්වර්ථ නාමය ලබා දෙන ලදී"
 
 #: src/features/user/networks.tsx
 msgid "Handle on {domain}"
@@ -2489,6 +2551,7 @@ msgid "Handle reserved"
 msgstr "අන්වර්ථ නාමය වෙන් කරන ලදී"
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/domains/index.tsx
 #: src/features/system/handles.tsx
 #: src/features/system/handles.tsx
 msgid "Handles"
@@ -2497,6 +2560,10 @@ msgstr "අන්වර්ථ නාම"
 #: src/features/system/settings.tsx
 msgid "Handles each user may reserve"
 msgstr "එක් එක් පරිශීලකයාට වෙන් කළ හැකි අන්වර්ථ නාම"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "හෙක්ස් කේතය"
 
 #: src/features/user/networks.tsx
 msgid "Hide from profile"
@@ -2557,6 +2624,8 @@ msgid "Hot"
 msgstr "උණුසුම්"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "හැඳුනුම"
 
@@ -2643,6 +2712,11 @@ msgstr "අයිතම විස්තර"
 msgid "Just now"
 msgstr "මේ දැන්"
 
+#: src/features/user/networks.tsx
+msgctxt "cryptographic"
+msgid "Key"
+msgstr "යතුර"
+
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "යතුරුපුවරු කෙටි මං"
@@ -2727,6 +2801,7 @@ msgstr "අවසන් සාර්ථකත්වය"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Last used"
 msgstr "අවසන් වරට භාවිත කළ"
 
@@ -2743,6 +2818,10 @@ msgstr "නීතිමය"
 msgid "Letters and digits only, starting with a letter, 3 to 20 characters"
 msgstr "අකුරු සහ ඉලක්කම් පමණි, අකුරකින් ආරම්භ වන, අක්ෂර 3 සිට 20 දක්වා"
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "අකුරු, ඉලක්කම්, හයිෆන් සහ යටි ඉරි පමණි"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "අකුරු, ඉලක්කම්, හිස්තැන්, ඉරි සහ ස්ලෑෂ් පමණි"
@@ -2751,10 +2830,10 @@ msgstr "අකුරු, ඉලක්කම්, හිස්තැන්, ඉර
 msgid "Light"
 msgstr "ලා"
 
-#: ../../../lib/web/src/components/options-menu.tsx
 #: src/features/user/networks.tsx
+msgctxt "verb"
 msgid "Link"
-msgstr "සබැඳිය"
+msgstr "සම්බන්ධ කරන්න"
 
 #: src/features/user/login.tsx
 msgid "Link account"
@@ -2774,6 +2853,8 @@ msgid "Linked accounts"
 msgstr "සම්බන්ධ කළ ගිණුම්"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "සබැඳි"
@@ -2943,6 +3024,7 @@ msgid "Members"
 msgstr "සාමාජිකයින්"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "මෙනුව"
 
@@ -3013,6 +3095,11 @@ msgstr "සඳුදා"
 msgid "Month"
 msgstr "මාසය"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "තවත් ක්‍රියා"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "තවත් විකල්ප"
@@ -3027,6 +3114,17 @@ msgstr "Bluesky ගිණුමක් මෙහි ගෙන එන්න"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
+msgid "Move here"
+msgstr "මෙහි ගෙන එන්න"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "වෙත ගෙන යන්න"
+
+#: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Move to another account"
 msgstr "වෙනත් ගිණුමකට ගෙන යන්න"
 
@@ -3038,6 +3136,10 @@ msgstr "ගෙන යන ලදී"
 #: src/features/user/networks.tsx
 msgid "Moved to {0}"
 msgstr "{0} වෙත ගෙන යන ලදී"
+
+#: src/features/user/networks.tsx
+msgid "Moving here"
+msgstr "මෙහි ගෙන එමින්"
 
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
@@ -3059,6 +3161,7 @@ msgstr "මගේ මුරයතුර"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 #: src/features/system/handles.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3067,6 +3170,7 @@ msgstr "මගේ මුරයතුර"
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/notifications.tsx
+#: src/features/user/sessions.tsx
 msgid "Name"
 msgstr "නම"
 
@@ -3124,6 +3228,8 @@ msgstr "ජාල"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
@@ -3310,10 +3416,6 @@ msgstr "කිසිදු වාර්තාවක් විසඳා නැත
 msgid "No results found"
 msgstr "ප්‍රතිඵල හමු නොවීය"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "ප්‍රතිඵල හමු නොවීය."
-
 #: src/features/domains/index.tsx
 msgid "No routes configured"
 msgstr "මාර්ග සැකසී නැත"
@@ -3356,6 +3458,7 @@ msgstr "බැලීම් නැත"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3404,6 +3507,10 @@ msgstr "සම්බන්ධ නැත"
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Not found"
 msgstr "හමු නොවීය"
+
+#: src/features/user/networks.tsx
+msgid "Not moved here yet"
+msgstr "තවම මෙහි ගෙන ආවේ නැත"
 
 #: ../../../lib/web/src/components/ui/editable-field-row.tsx
 msgid "Not set"
@@ -3465,10 +3572,6 @@ msgstr "අංක ආකෘතිය"
 msgid "Oldest queued message"
 msgstr "පෝලිමේ පැරණිතම පණිවිඩය"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "සක්‍රීයයි"
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
 msgstr "අහෝ! පිටුව හමු නොවීය!"
@@ -3487,7 +3590,6 @@ msgid "Open menu"
 msgstr "මෙනුව විවෘත කරන්න"
 
 #: ../../../lib/web/src/components/layout/top-bar.tsx
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "සංචාලනය විවෘත කරන්න"
 
@@ -3498,6 +3600,10 @@ msgstr "විකල්ප ක්‍රියා විවෘත කරන්න
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Open selected card"
 msgstr "තේරූ කාඩ්පත විවෘත කරන්න"
+
+#: src/features/domains/index.tsx
+msgid "Open to everyone"
+msgstr "සැමට විවෘත කරන්න"
 
 #: src/features/system/users.tsx
 msgid "Open user actions"
@@ -3537,6 +3643,11 @@ msgstr "විකල්ප නම"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Options"
 msgstr "විකල්ප"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "තැඹිලි"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
@@ -3686,6 +3797,11 @@ msgctxt "block kind"
 msgid "Person"
 msgstr "පුද්ගලයා"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "රෝස"
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -3724,6 +3840,10 @@ msgstr "මනාපයන්"
 #: src/features/user/preferences.tsx
 msgid "Preferences reset to defaults"
 msgstr "අභිරුචියන් පෙරනිමි අගයන් වෙත යළි සකසන ලදී"
+
+#: src/features/user/data.tsx
+msgid "Preparing your data"
+msgstr "ඔබගේ දත්ත සූදානම් කරමින්"
 
 #: src/features/system/handles.tsx
 #: src/features/system/users.tsx
@@ -3771,6 +3891,10 @@ msgstr "සකසමින්…"
 #: src/features/user/networks.tsx
 msgid "Profile"
 msgstr "පැතිකඩ"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "විමසුම පෙරනිමියට යළි සකසන ලදී"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
@@ -3863,10 +3987,24 @@ msgstr "පටිගත කිරීමේ ශබ්දයක් නැත"
 msgid "Recovery codes"
 msgstr "ප්‍රතිසාධන කේත"
 
+#: src/features/user/login.tsx
+msgid "Recovery codes are turned off by the server administrator."
+msgstr "ප්‍රතිසාධන කේත සේවාදායක පරිපාලක විසින් ක්‍රියාවිරහිත කර ඇත."
+
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Recovery key"
 msgstr "ප්‍රතිසාධන යතුර"
+
+#: src/features/user/networks.tsx
+msgid "Recovery key (unconfirmed)"
+msgstr "ප්‍රතිසාධන යතුර (තහවුරු නොකළ)"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "රතු"
 
 #: src/features/domains/index.tsx
 msgid "Redirect"
@@ -3982,6 +4120,7 @@ msgstr "මතක් කිරීම"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3996,12 +4135,6 @@ msgstr "ඉවත් කරන්න"
 msgid "Remove (re-create on next notification)"
 msgstr "ඉවත් කරන්න (ඊළඟ දැනුම්දීම මත නැවත සාදන්න)"
 
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "{0} පෙරහන ඉවත් කරන්න"
-
 #: src/features/user/networks.tsx
 msgid "Remove {alias}"
 msgstr "{alias} ඉවත් කරන්න"
@@ -4011,7 +4144,6 @@ msgid "Remove {labeler}"
 msgstr "{labeler} ඉවත් කරන්න"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -4050,6 +4182,10 @@ msgstr "අයිතමය ඉවත් කරන්න"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "සබැඳිය ඉවත් කරන්න"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "සාමාජිකයා ඉවත් කරන්න"
 
 #: src/features/system/users.tsx
 msgid "Remove suspension"
@@ -4103,10 +4239,11 @@ msgstr "{replacing} සඳහා Matrix සේවාදායක යතුර �
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "පිළිතුර"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "{0} ට පිළිතුරු දෙන්න"
@@ -4145,9 +4282,11 @@ msgstr "විද්‍යුත් තැපෑල නැවත එවන්න
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Reserve"
 msgstr "වෙන් කරන්න"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Reserve this handle?"
 msgstr "මෙම අන්වර්ථ නාමය වෙන් කරන්නද?"
@@ -4221,6 +4360,8 @@ msgstr "පෙරනිමියට ආපසු හරවන්න"
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Revoke"
 msgstr "අහෝසි කරන්න"
 
@@ -4266,6 +4407,10 @@ msgstr "මෙම මුරපදය අහෝසි කරන්නද?"
 msgid "Revoke this sign-in?"
 msgstr "මෙම පුරනය වීම අහෝසි කරන්නද?"
 
+#: src/features/user/sessions.tsx
+msgid "Revoke this token?"
+msgstr "මෙම ටෝකනය අහෝසි කරන්නද?"
+
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 msgid "Role"
@@ -4275,6 +4420,10 @@ msgstr "භූමිකාව"
 msgctxt "chat"
 msgid "Room"
 msgstr "කාමරය"
+
+#: src/features/user/networks.tsx
+msgid "Rotation key"
+msgstr "භ්‍රමණ යතුර"
 
 #: src/features/domains/index.tsx
 msgid "Route created"
@@ -4306,12 +4455,9 @@ msgid "RSS access revoked"
 msgstr "RSS ප්‍රවේශය අහෝසි කරන ලදී"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS සංග්‍රහය"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS URL ක්ලිප්බෝඩ් වෙත පිටපත් කරන ලදී"
 
 #. placeholder {0}: feed.name
 #: src/features/user/notifications.tsx
@@ -4359,12 +4505,10 @@ msgstr "මෙම කේත සුරකින්න"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/combo-select.tsx
 msgid "Search"
 msgstr "සොයන්න"
@@ -4562,6 +4706,7 @@ msgstr "සැකසුම්"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Share"
 msgstr "බෙදාගන්න"
 
@@ -4619,6 +4764,14 @@ msgstr "පුරනය වීම"
 msgid "Sign-in revoked"
 msgstr "පුරනය වීම අහෝසි කළා"
 
+#: src/features/user/networks.tsx
+msgid "Signing key"
+msgstr "අත්සන් යතුර"
+
+#: src/features/user/networks.tsx
+msgid "Signing key (unconfirmed)"
+msgstr "අත්සන් යතුර (තහවුරු නොකළ)"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Signing out..."
 msgstr "පිට වෙමින්..."
@@ -4627,6 +4780,11 @@ msgstr "පිට වෙමින්..."
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Single line of text only"
 msgstr "පෙළ එක් පේළියක් පමණි"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "ස්ලේට් අළු"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
@@ -4803,6 +4961,11 @@ msgstr "අත්හිටුවා ඇත"
 msgid "Target"
 msgstr "ඉලක්කය"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "නිල්-කොළ"
+
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
 msgid "Tentative"
@@ -4866,6 +5029,10 @@ msgstr "එම නම දැනටමත් ගෙන ඇත"
 msgid "That was too large to upload. Remove or shrink files and try again."
 msgstr "උඩුගත කිරීමට ඉතා විශාල විය. ගොනු ඉවත් කරන්න හෝ කුඩා කර නැවත උත්සාහ කරන්න."
 
+#: src/features/user/login.tsx
+msgid "The authenticator app is turned off by the server administrator."
+msgstr "සත්‍යාපන යෙදුම සේවාදායක පරිපාලක විසින් ක්‍රියාවිරහිත කර ඇත."
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The camera is already in use"
 msgstr "කැමරාව දැනටමත් භාවිතයේ පවතී"
@@ -4889,6 +5056,10 @@ msgstr "මුල් සංග්‍රහය මකා ඇත"
 #: src/features/user/networks.tsx
 msgid "The home feed is private"
 msgstr "මුල් සංග්‍රහය පෞද්ගලිකයි"
+
+#: src/features/user/networks.tsx
+msgid "The identity directory did not confirm this key, but may be using it. Keep it, and make another later if the account still shows no recovery key."
+msgstr "අනන්‍යතා නාමාවලිය මෙම යතුර තහවුරු නොකළ නමුත් එය භාවිත කරමින් සිටිය හැක. එය තබාගෙන, ගිණුමේ තවමත් ප්‍රතිසාධන යතුරක් නොපෙන්වයි නම් පසුව තවත් එකක් සාදන්න."
 
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The microphone request was not answered"
@@ -5050,13 +5221,6 @@ msgstr "වෙත"
 msgid "Toggle section"
 msgstr "කොටස ටොගල් කරන්න"
 
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "පැති තීරුව මාරු කරන්න"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
 msgstr "දර්ශන විකල්ප ටොගල කරන්න"
@@ -5064,6 +5228,14 @@ msgstr "දර්ශන විකල්ප ටොගල කරන්න"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 msgid "Toggle watched filter"
 msgstr "නැරඹූ පෙරහන මාරු කරන්න"
+
+#: src/features/user/sessions.tsx
+msgid "Token revoked"
+msgstr "ටෝකනය අහෝසි කළා"
+
+#: src/features/user/sessions.tsx
+msgid "Tokens"
+msgstr "ටෝකන"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Too many requests"
@@ -5123,10 +5295,6 @@ msgstr "TXT ලේඛනය හමු නොවීය"
 #: src/features/user/connected-accounts.tsx
 msgid "Type"
 msgstr "වර්ගය"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "විධානයක් ටයිප් කරන්න හෝ සොයන්න"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5194,9 +5362,10 @@ msgstr "ඒකක"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5406,6 +5575,11 @@ msgstr "අයිතමයේ විස්තර බලන්න සහ සං�
 msgid "View controls"
 msgstr "පාලන බලන්න"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "දම්"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "මෙම බ්‍රව්සරයේ හඬ පටිගත කිරීමට සහාය නැත"
@@ -5422,7 +5596,6 @@ msgid "Watch"
 msgstr "නරඹන්න"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "නැරඹූ"
 
@@ -5447,6 +5620,11 @@ msgstr "බදාදා"
 #: src/features/user/preferences.tsx
 msgid "Week starts on"
 msgstr "සතිය ආරම්භ වන්නේ"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "සුදු"
 
 #: src/features/system/status.tsx
 #: src/features/system/status.tsx
@@ -5498,6 +5676,10 @@ msgstr "ඔබ අන්වර්ථ නාම සීමාවට ළඟා ව�
 msgid "You won't be able to sign in with {0} anymore. Make sure you still have another way to log in."
 msgstr "ඔබට තවදුරටත් {0} සමඟ පුරනය විය නොහැක. ඔබට තවමත් පුරනය වීමට වෙනත් ක්‍රමයක් ඇති බවට වග බලා ගන්න."
 
+#: src/features/user/login.tsx
+msgid "You won't be able to sign in with {account} anymore. The account stays linked. Make sure you still have another way to log in."
+msgstr "ඔබට තවදුරටත් {account} සමඟ පුරනය විය නොහැක. ගිණුම සම්බන්ධව පවතී. ඔබට තවමත් පුරනය වීමට වෙනත් ක්‍රමයක් ඇති බවට වග බලා ගන්න."
+
 #: ../../../lib/web/src/components/restore-banner.tsx
 msgid "Your account was moved here from {source}. Until you delete it there, messages and notifications may reach both servers, some of your content keeps being served from the old server, and followers may take a few minutes to find you here."
 msgstr "ඔබේ ගිණුම {source} සිට මෙහි ගෙන ආවා. එතන ඉවත් කරන තෙක්, පණිවිඩ සහ දැනුම්දීම් සේවාදායකයන් දෙකටම ළඟා විය හැකිය, ඔබේ සමහර අන්තර්ගතය පැරණි සේවාදායකයෙන් ලබාදීම ඉදිරියටත් සිදු වේ, සහ අනුගාමිකයින්ට ඔබව මෙහිදී සොයා ගැනීමට මිනිත්තු කිහිපයක් ගත වනු ඇත."
@@ -5521,6 +5703,10 @@ msgstr "ඔබගේ දත්ත"
 #: src/features/user/data.tsx
 msgid "Your data is downloading"
 msgstr "ඔබේ දත්ත බාගත වෙමින් ඇත"
+
+#: src/features/user/data.tsx
+msgid "Your data is ready to download"
+msgstr "ඔබගේ දත්ත බාගත කිරීමට සූදානම්"
 
 #: src/features/user/data.tsx
 msgid "Your private keys are included, encrypted with this passphrase. Store it safely. You'll need it to restore."

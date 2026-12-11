@@ -57,6 +57,7 @@ msgid "\"{0}\" will be unlinked. What was published through it stays on {1}."
 msgstr "\"{0}\" ግንኙነቱ ይቋረጣል። በእሱ በኩል የታተመው በ{1} ላይ ይቆያል።"
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "\"{address}\" will be yours on every network this server offers. A handle cannot be renamed; releasing it later removes its accounts and their followers."
 msgstr "\"{address}\" ይህ ሰርቨር በሚያቀርበው በእያንዳንዱ አውታረ መረብ ላይ የእርስዎ ይሆናል። የተጠቃሚ ስም እንደገና ሊሰየም አይችልም፤ በኋላ ነፃ ማድረግ መለያዎቹን እና ተከታዮቻቸውን ያስወግዳል።"
 
@@ -93,6 +94,7 @@ msgstr "(እርስዎ)"
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-tree-view.tsx
 msgid "[not set]"
 msgstr "[አልተዘጋጀም]"
@@ -126,7 +128,7 @@ msgstr "{0, plural, one {# ፋይል ተቀይሯል} other {# ፋይሎች ተ�
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# ውጤት} other {# ውጤቶች}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -168,8 +170,8 @@ msgstr "{0} · ግፋ"
 msgid "{0} (development)"
 msgstr "{0} (ልማት)"
 
-#. placeholder {0}: formatNumber(network.relay.accounts ?? 0)
-#. placeholder {1}: formatNumber(network.relay.limit)
+#. placeholder {0}: formatNumber(relay.accounts ?? 0)
+#. placeholder {1}: formatNumber(relay.limit)
 #: src/features/system/status.tsx
 msgid "{0} / {1} accounts"
 msgstr "{0} / {1} መለያዎች"
@@ -202,10 +204,6 @@ msgstr "{count, plural, one {ከ{total} የተጠቃሚ ስም {first}–{last} 
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day}, ከ{from} እስከ {to}"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "የ{entityLabel} ስም"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -386,6 +384,7 @@ msgstr "በሌላ ቦታ ያለ መለያ"
 msgid "Account linked"
 msgstr "መለያ ተገናኝቷል"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Account moved"
 msgstr "መለያው ተዛውሯል"
@@ -605,10 +604,6 @@ msgstr "ሁሉም አስተያየቶች"
 msgid "All day"
 msgstr "ሙሉ ቀን"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "ማንኛውም ሰው {entityLabel} እንዲፈልግ ፍቀድ"
-
 #: src/features/system/settings.tsx
 msgid "Allow new signups"
 msgstr "አዲስ ምዝገባዎችን ፍቀድ"
@@ -629,6 +624,11 @@ msgstr "ተጠቃሚዎች መተግበሪያዎችን እንዲጭኑ ፍቀድ
 msgid "Allowed"
 msgstr "የተፈቀደ"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "አምበር"
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "ስህተት ተከስቷል"
@@ -639,6 +639,7 @@ msgid "An unexpected error occurred"
 msgstr "ያልተጠበቀ ስህተት ተከስቷል"
 
 #: src/features/user/connected-accounts.tsx
+#: src/hooks/use-account.ts
 msgid "Android client"
 msgstr "የAndroid መተግበሪያ"
 
@@ -663,7 +664,12 @@ msgstr "የገባ ማንኛውም ሰው"
 msgid "Anything subscribed to this feed will stop receiving it. You can copy a new URL afterwards."
 msgstr "በዚህ ፊድ የተመዘገበ ማንኛውም ነገር መቀበሉን ያቆማል። ከዚያ በኋላ አዲስ URL መቅዳት ይችላሉ።"
 
+#: src/features/user/sessions.tsx
+msgid "Anything using it will no longer act as you."
+msgstr "የሚጠቀመው ማንኛውም ነገር ከእንግዲህ እርስዎን ወክሎ መስራት አይችልም።"
+
 #: src/features/domains/index.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "App"
 msgstr "መተግበሪያ"
@@ -765,6 +771,7 @@ msgid "Automatic certificates"
 msgstr "ራስ-ሰር የምስክር ወረቀቶች"
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Available"
 msgstr "ይገኛል"
 
@@ -811,6 +818,11 @@ msgstr "ባነር ተዘምኗል"
 msgid "Binary file not shown"
 msgstr "ሁለትዮሽ ፋይል አይታይም"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "ጥቁር"
+
 #: src/features/system/blocks.tsx
 #: src/features/system/reports.tsx
 #: src/features/user/networks.tsx
@@ -828,9 +840,12 @@ msgid "Block {0}?"
 msgstr "{0} ይታገድ?"
 
 #: ../../../lib/web/src/components/member-list.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "{name}ን አግድ"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "አባል አግድ"
 
 #: src/features/system/reports.tsx
 msgid "Block server {host}"
@@ -872,9 +887,18 @@ msgstr "ወደማይታመን አገናኝ ማሰስ ተከልክሏል"
 msgid "Blocks"
 msgstr "ይገድባል"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "ሰማያዊ"
+
 #: src/features/system/settings.tsx
 msgid "Bluesky labellers"
 msgstr "የBluesky ስያሜ ሰጪዎች"
+
+#: src/features/system/status.tsx
+msgid "Bluesky relay"
+msgstr "የBluesky ማስተላለፊያ"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
@@ -932,10 +956,12 @@ msgstr "ካሜራ አይገኝም"
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/login.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
@@ -1051,9 +1077,15 @@ msgstr "ፋይል ምረጥ"
 msgid "Choose language"
 msgstr "ቋንቋ ምረጥ"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "ክፍል"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1063,10 +1095,6 @@ msgstr "ቋንቋ ምረጥ"
 #: src/features/system/settings.tsx
 msgid "Clear"
 msgstr "አጽዳ"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "ሁሉንም አጽዳ"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -1094,13 +1122,9 @@ msgstr "መለያ ዝጋ"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "ማሰሻን ዝጋ"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "ፓኔሉን ዝጋ"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1235,10 +1259,6 @@ msgstr "ይዘቱ አልተገኘም።"
 msgid "Content not modified"
 msgstr "ይዘት አልተስተካከለም"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "የአውድ መረጃና ዝርዝሮች።"
-
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 #: src/features/user/networks.tsx
 msgid "Continue"
@@ -1263,6 +1283,7 @@ msgid "Copied"
 msgstr "ተቀድቷል"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "ወደ ቅንጥብ ሰሌዳ ተቀድቷል"
@@ -1304,6 +1325,10 @@ msgstr "እገዳውን መቀየር አልተቻለም"
 msgid "Could not change the profile"
 msgstr "መገለጫውን መቀየር አልተቻለም"
 
+#: src/features/user/networks.tsx
+msgid "Could not check the name"
+msgstr "ስሙን ማረጋገጥ አልተቻለም"
+
 #: src/features/user/close-account.tsx
 msgid "Could not close your account"
 msgstr "መለያዎን መዝጋት አልተቻለም"
@@ -1321,6 +1346,10 @@ msgstr "ኮዶቹን መቅዳት አልተቻለም። እራስዎ ይምረ�
 #: src/features/user/networks.tsx
 msgid "Could not create the account"
 msgstr "መለያውን መፍጠር አልተቻለም"
+
+#: src/features/system/handles.tsx
+msgid "Could not give the handle"
+msgstr "የተጠቃሚ ስሙን መስጠት አልተቻለም"
 
 #: src/hooks/use-oauth-result.ts
 msgid "Could not link account"
@@ -1343,6 +1372,7 @@ msgstr "የይለፍ ቃሉን መፍጠር አልተቻለም"
 msgid "Could not make the recovery key"
 msgstr "የመልሶ ማግኛ ቁልፉን መፍጠር አልተቻለም"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Could not move the account"
 msgstr "መለያውን ማዛወር አልተቻለም"
@@ -1368,6 +1398,7 @@ msgstr "የተጠቃሚ ስሙን መያዝ አልተቻለም"
 msgid "Could not resolve the report"
 msgstr "ሪፖርቱን መፍታት አልተቻለም"
 
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "Could not revoke"
 msgstr "መሻር አልተቻለም"
@@ -1416,10 +1447,6 @@ msgstr "በዚያ መለያ ማረጋገጥ አልተቻለም። እባክዎ �
 msgid "Create"
 msgstr "ፍጠር"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "{entityLabel} ፍጠር"
-
 #: src/features/domains/index.tsx
 msgid "Create a TXT record for <0>{record}</0>"
 msgstr "ለ<0>{record}</0> የTXT መዝገብ ይፍጠሩ"
@@ -1442,6 +1469,7 @@ msgstr "ተጠቃሚ ፍጠር"
 #: src/features/user/networks.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Created"
 msgstr "ተፈጥሯል"
 
@@ -1449,14 +1477,15 @@ msgstr "ተፈጥሯል"
 msgid "Created {field}"
 msgstr "{field} ተፈጥሯል"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "የአሁኑ ቦታ"
-
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "ብጁ"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "ሳያን"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -1662,10 +1691,6 @@ msgstr "መግለጫ"
 msgid "Destinations"
 msgstr "መድረሻዎች"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "የዝርዝሮች ፓነል"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1781,6 +1806,8 @@ msgid "Does not match the required pattern"
 msgstr "ከሚያስፈልገው ስርዓተ ጥለት ጋር አይዛመድም"
 
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Domain"
 msgstr "ዶሜን"
@@ -1801,6 +1828,7 @@ msgstr "የሚታገድ ዶሜን ወይም ሰው"
 msgid "Domain to block"
 msgstr "የሚታገድ ጎራ"
 
+#: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 msgid "Domain updated"
@@ -1827,6 +1855,7 @@ msgstr "ተጠናቅቋል"
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: src/features/user/data.tsx
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Download"
 msgstr "አውርድ"
 
@@ -1851,6 +1880,10 @@ msgstr "Mochi {latest} አውርደው አገልጋዩን ዳግም ያስጀም
 #: src/features/user/data.tsx
 msgid "Download your data"
 msgstr "ውሂብዎን ያውርዱ"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "የተባዛው በ"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1921,6 +1954,7 @@ msgid "Edit view"
 msgstr "እይታ አስተካክል"
 
 #: ../../../lib/web/src/features/accounts/types.ts
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
@@ -1988,6 +2022,7 @@ msgid "Expand sidebar"
 msgstr "ጎንደርን ዘርጋ"
 
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Export failed"
 msgstr "ላኪ አልተሳካም"
 
@@ -2017,6 +2052,7 @@ msgid "Failed to add interest"
 msgstr "ፍላጎት መጨመር አልተሳካም"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -2030,8 +2066,13 @@ msgstr "ውክልና መፍጠር አልተሳካም"
 msgid "Failed to create domain"
 msgstr "ዶሜን መፍጠር አልተሳካም"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "ንጥል መፍጠር አልተሳካም"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "አገናኝ መፍጠር አልተሳካም"
 
@@ -2255,6 +2296,7 @@ msgstr "ነባሪን ማዘመን አልተሳካም"
 
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/domains/index.tsx
 msgid "Failed to update domain"
 msgstr "ዶሜንን ማዘመን አልተሳካም"
 
@@ -2436,6 +2478,15 @@ msgstr "የGitHub ደንበኛ መለያ"
 msgid "GitHub client secret"
 msgstr "የGitHub ደንበኛ ሚስጥር"
 
+#: src/features/system/handles.tsx
+msgid "Give"
+msgstr "ስጥ"
+
+#: src/features/system/handles.tsx
+#: src/features/system/handles.tsx
+msgid "Give a handle"
+msgstr "የተጠቃሚ ስም ይስጡ"
+
 #: ../../../lib/web/src/features/errors/access-denied-error.tsx
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
@@ -2453,6 +2504,11 @@ msgstr "የGoogle ደንበኛ መለያ"
 msgid "Google client secret"
 msgstr "የGoogle ደንበኛ ሚስጥር"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "አረንጓዴ"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
 msgstr "ቡድን"
@@ -2466,6 +2522,8 @@ msgstr "በቡድን ይመድቡ"
 msgid "Group: {0}"
 msgstr "ቡድን፦ {0}"
 
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Handle"
 msgstr "የተጠቃሚ ስም"
@@ -2474,6 +2532,10 @@ msgstr "የተጠቃሚ ስም"
 #: src/features/user/networks.tsx
 msgid "Handle actions"
 msgstr "የተጠቃሚ ስም እርምጃዎች"
+
+#: src/features/system/handles.tsx
+msgid "Handle given"
+msgstr "የተጠቃሚ ስም ተሰጥቷል"
 
 #: src/features/user/networks.tsx
 msgid "Handle on {domain}"
@@ -2489,6 +2551,7 @@ msgid "Handle reserved"
 msgstr "የተጠቃሚ ስም ተይዟል"
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/domains/index.tsx
 #: src/features/system/handles.tsx
 #: src/features/system/handles.tsx
 msgid "Handles"
@@ -2497,6 +2560,10 @@ msgstr "የተጠቃሚ ስሞች"
 #: src/features/system/settings.tsx
 msgid "Handles each user may reserve"
 msgstr "እያንዳንዱ ተጠቃሚ ሊይዛቸው የሚችላቸው የተጠቃሚ ስሞች"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "ሄክስ ኮድ"
 
 #: src/features/user/networks.tsx
 msgid "Hide from profile"
@@ -2557,6 +2624,8 @@ msgid "Hot"
 msgstr "ሞቅ ያለ"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "መታወቂያ"
 
@@ -2643,6 +2712,11 @@ msgstr "የንጥል ዝርዝሮች"
 msgid "Just now"
 msgstr "አሁን"
 
+#: src/features/user/networks.tsx
+msgctxt "cryptographic"
+msgid "Key"
+msgstr "ቁልፍ"
+
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "የቁልፍ ሰሌዳ አቋራጮች"
@@ -2727,6 +2801,7 @@ msgstr "የመጨረሻ ስኬት"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Last used"
 msgstr "መጨረሻ የተጠቀመው"
 
@@ -2743,6 +2818,10 @@ msgstr "ሕጋዊ"
 msgid "Letters and digits only, starting with a letter, 3 to 20 characters"
 msgstr "ፊደላት እና አሃዞች ብቻ፣ በፊደል የሚጀምር፣ ከ3 እስከ 20 ቁምፊዎች"
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "ፊደላት፣ ቁጥሮች፣ ሰረዞች እና የስር መስመሮች ብቻ"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "ፊደላት፣ ቁጥሮች፣ ክፍተቶች፣ ሰረዞች እና ሰያፍ መስመሮች ብቻ"
@@ -2751,8 +2830,8 @@ msgstr "ፊደላት፣ ቁጥሮች፣ ክፍተቶች፣ ሰረዞች እና �
 msgid "Light"
 msgstr "ብርሃን"
 
-#: ../../../lib/web/src/components/options-menu.tsx
 #: src/features/user/networks.tsx
+msgctxt "verb"
 msgid "Link"
 msgstr "አገናኝ"
 
@@ -2774,6 +2853,8 @@ msgid "Linked accounts"
 msgstr "የተገናኙ መለያዎች"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "አገናኞች"
@@ -2943,6 +3024,7 @@ msgid "Members"
 msgstr "አባላት"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "ምናሌ"
 
@@ -3013,6 +3095,11 @@ msgstr "ሰኞ"
 msgid "Month"
 msgstr "ወር"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "ተጨማሪ እርምጃዎች"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "ተጨማሪ አማራጮች"
@@ -3027,6 +3114,17 @@ msgstr "የBluesky መለያን ወደዚህ ያዛውሩ"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
+msgid "Move here"
+msgstr "ወደዚህ አዛውር"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "ወደ አንቀሳቅስ"
+
+#: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Move to another account"
 msgstr "ወደ ሌላ መለያ አዛውር"
 
@@ -3038,6 +3136,10 @@ msgstr "ተንቀሳቅሷል"
 #: src/features/user/networks.tsx
 msgid "Moved to {0}"
 msgstr "ወደ {0} ተዛውሯል"
+
+#: src/features/user/networks.tsx
+msgid "Moving here"
+msgstr "ወደዚህ በመዛወር ላይ"
 
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
@@ -3059,6 +3161,7 @@ msgstr "የእኔ ፓስኪ"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 #: src/features/system/handles.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3067,6 +3170,7 @@ msgstr "የእኔ ፓስኪ"
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/notifications.tsx
+#: src/features/user/sessions.tsx
 msgid "Name"
 msgstr "ስም"
 
@@ -3124,6 +3228,8 @@ msgstr "አውታረ መረቦች"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
@@ -3310,10 +3416,6 @@ msgstr "የተፈቱ ሪፖርቶች የሉም።"
 msgid "No results found"
 msgstr "ምንም ውጤት አልተገኘም"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "ምንም ውጤቶች አልተገኙም።"
-
 #: src/features/domains/index.tsx
 msgid "No routes configured"
 msgstr "ምንም መንገዶች አልተዋቀሩም"
@@ -3356,6 +3458,7 @@ msgstr "ምንም እይታዎች የሉም"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3404,6 +3507,10 @@ msgstr "አልተገናኘም"
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Not found"
 msgstr "አልተገኘም"
+
+#: src/features/user/networks.tsx
+msgid "Not moved here yet"
+msgstr "ገና ወደዚህ አልተዛወረም"
 
 #: ../../../lib/web/src/components/ui/editable-field-row.tsx
 msgid "Not set"
@@ -3465,10 +3572,6 @@ msgstr "የቁጥር ቅርጸት"
 msgid "Oldest queued message"
 msgstr "በሰልፍ ላይ ያለ በጣም የቆየ መልዕክት"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "በርቷል"
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
 msgstr "ኦህ! ገጽ አልተገኘም!"
@@ -3487,7 +3590,6 @@ msgid "Open menu"
 msgstr "ምናሌ ክፈት"
 
 #: ../../../lib/web/src/components/layout/top-bar.tsx
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "ዳሰሳ ክፈት"
 
@@ -3498,6 +3600,10 @@ msgstr "የአማራጭ ድርጊቶችን ክፈት"
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Open selected card"
 msgstr "የተመረጠውን ካርድ ክፈት"
+
+#: src/features/domains/index.tsx
+msgid "Open to everyone"
+msgstr "ለሁሉም ክፈት"
 
 #: src/features/system/users.tsx
 msgid "Open user actions"
@@ -3537,6 +3643,11 @@ msgstr "የአማራጭ ስም"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Options"
 msgstr "አማራጮች"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "ብርቱካናማ"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
@@ -3686,6 +3797,11 @@ msgctxt "block kind"
 msgid "Person"
 msgstr "ሰው"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "ሮዝ"
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -3724,6 +3840,10 @@ msgstr "ምርጫዎች"
 #: src/features/user/preferences.tsx
 msgid "Preferences reset to defaults"
 msgstr "ምርጫዎች ወደ ነባሪዎች ተመልሰዋል"
+
+#: src/features/user/data.tsx
+msgid "Preparing your data"
+msgstr "ውሂብዎን በማዘጋጀት ላይ"
 
 #: src/features/system/handles.tsx
 #: src/features/system/users.tsx
@@ -3771,6 +3891,10 @@ msgstr "በሂደት ላይ…"
 #: src/features/user/networks.tsx
 msgid "Profile"
 msgstr "መገለጫ"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "ጥያቄው ወደ ነባሪ ተመልሷል"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
@@ -3863,10 +3987,24 @@ msgstr "ቀረጻው ድምፅ የለውም"
 msgid "Recovery codes"
 msgstr "የመልሶ ማግኛ ኮዶች"
 
+#: src/features/user/login.tsx
+msgid "Recovery codes are turned off by the server administrator."
+msgstr "የመልሶ ማግኛ ኮዶች በአገልጋይ አስተዳዳሪው ተሰናክለዋል።"
+
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Recovery key"
 msgstr "የመልሶ ማግኛ ቁልፍ"
+
+#: src/features/user/networks.tsx
+msgid "Recovery key (unconfirmed)"
+msgstr "የመልሶ ማግኛ ቁልፍ (ያልተረጋገጠ)"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "ቀይ"
 
 #: src/features/domains/index.tsx
 msgid "Redirect"
@@ -3982,6 +4120,7 @@ msgstr "አስታዋሽ"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3996,12 +4135,6 @@ msgstr "አስወግድ"
 msgid "Remove (re-create on next notification)"
 msgstr "አስወግድ (በቀጣዩ ማሳወቂያ ላይ እንደገና ፍጠር)"
 
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "የ{0} ማጣሪያን ያስወግዱ"
-
 #: src/features/user/networks.tsx
 msgid "Remove {alias}"
 msgstr "{alias}ን አስወግድ"
@@ -4011,7 +4144,6 @@ msgid "Remove {labeler}"
 msgstr "{labeler}ን አስወግድ"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -4050,6 +4182,10 @@ msgstr "ንጥል አስወግድ"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "አገናኙን አስወግድ"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "አባል አስወግድ"
 
 #: src/features/system/users.tsx
 msgid "Remove suspension"
@@ -4103,10 +4239,11 @@ msgstr "የ{replacing} የMatrix አገልጋይ ቁልፍ ይተካ?"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "ምላሽ ስጥ"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "ለ {0} መልስ"
@@ -4145,9 +4282,11 @@ msgstr "ኢሜይል እንደገና ላክ"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Reserve"
 msgstr "ያዝ"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Reserve this handle?"
 msgstr "ይህ የተጠቃሚ ስም ይያዝ?"
@@ -4221,6 +4360,8 @@ msgstr "ወደ ነባሪ መልስ"
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Revoke"
 msgstr "ይሻሩ"
 
@@ -4266,6 +4407,10 @@ msgstr "ይህ የይለፍ ቃል ይሻር?"
 msgid "Revoke this sign-in?"
 msgstr "ይህ መግቢያ ይሻር?"
 
+#: src/features/user/sessions.tsx
+msgid "Revoke this token?"
+msgstr "ይህ ቶከን ይሻር?"
+
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 msgid "Role"
@@ -4275,6 +4420,10 @@ msgstr "ሚና"
 msgctxt "chat"
 msgid "Room"
 msgstr "ክፍል"
+
+#: src/features/user/networks.tsx
+msgid "Rotation key"
+msgstr "የማዞሪያ ቁልፍ"
 
 #: src/features/domains/index.tsx
 msgid "Route created"
@@ -4306,12 +4455,9 @@ msgid "RSS access revoked"
 msgstr "የRSS መዳረሻ ተሽሯል"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS ፊድ"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS ዩአርኤል ወደ ቅንጥብ ሰሌዳ ተቀድቷል"
 
 #. placeholder {0}: feed.name
 #: src/features/user/notifications.tsx
@@ -4359,12 +4505,10 @@ msgstr "እነዚህን ኮዶች ያስቀምጡ"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/combo-select.tsx
 msgid "Search"
 msgstr "ይፈልጉ"
@@ -4562,6 +4706,7 @@ msgstr "ቅንብሮች"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Share"
 msgstr "አጋራ"
 
@@ -4619,6 +4764,14 @@ msgstr "መግቢያ"
 msgid "Sign-in revoked"
 msgstr "መግቢያ ተሽሯል"
 
+#: src/features/user/networks.tsx
+msgid "Signing key"
+msgstr "የመፈረሚያ ቁልፍ"
+
+#: src/features/user/networks.tsx
+msgid "Signing key (unconfirmed)"
+msgstr "የመፈረሚያ ቁልፍ (ያልተረጋገጠ)"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Signing out..."
 msgstr "በመውጣት ላይ..."
@@ -4627,6 +4780,11 @@ msgstr "በመውጣት ላይ..."
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Single line of text only"
 msgstr "የአንድ መስመር ጽሁፍ ብቻ"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "ሰሌዳ ግራጫ"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
@@ -4803,6 +4961,11 @@ msgstr "ወርዷል"
 msgid "Target"
 msgstr "ዒላማ"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "ሰማያዊ አረንጓዴ"
+
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
 msgid "Tentative"
@@ -4866,6 +5029,10 @@ msgstr "ያ ስም ተወስዷል"
 msgid "That was too large to upload. Remove or shrink files and try again."
 msgstr "ለመስቀል በጣም ትልቅ ነበር። ፋይሎችን ያስወግዱ ወይም ያሳንሱ እና እንደገና ይሞክሩ።"
 
+#: src/features/user/login.tsx
+msgid "The authenticator app is turned off by the server administrator."
+msgstr "የማረጋገጫ መተግበሪያው በአገልጋይ አስተዳዳሪው ተሰናክሏል።"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The camera is already in use"
 msgstr "ካሜራው አስቀድሞ በጥቅም ላይ ነው"
@@ -4889,6 +5056,10 @@ msgstr "መነሻ ፊዱ ተሰርዟል"
 #: src/features/user/networks.tsx
 msgid "The home feed is private"
 msgstr "መነሻ ፊዱ የግል ነው"
+
+#: src/features/user/networks.tsx
+msgid "The identity directory did not confirm this key, but may be using it. Keep it, and make another later if the account still shows no recovery key."
+msgstr "የማንነት ማውጫው ይህን ቁልፍ አላረጋገጠም፣ ግን እየተጠቀመበት ሊሆን ይችላል። ያስቀምጡት፣ እና መለያው አሁንም ምንም የመልሶ ማግኛ ቁልፍ ካላሳየ በኋላ ሌላ ይፍጠሩ።"
 
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The microphone request was not answered"
@@ -5050,13 +5221,6 @@ msgstr "ወደ"
 msgid "Toggle section"
 msgstr "ክፍልን ቀያይር"
 
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "የጎን አሞሌ ቀይር"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
 msgstr "የእይታ አማራጮችን ቀይር"
@@ -5064,6 +5228,14 @@ msgstr "የእይታ አማራጮችን ቀይር"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 msgid "Toggle watched filter"
 msgstr "የተመለከቱ ማጣሪያ ቀይር"
+
+#: src/features/user/sessions.tsx
+msgid "Token revoked"
+msgstr "ቶከን ተሽሯል"
+
+#: src/features/user/sessions.tsx
+msgid "Tokens"
+msgstr "ቶከኖች"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Too many requests"
@@ -5123,10 +5295,6 @@ msgstr "የTXT መዝገብ አልተገኘም"
 #: src/features/user/connected-accounts.tsx
 msgid "Type"
 msgstr "አይነት"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "ትዕዛዝ ይተይቡ ወይም ይፈልጉ"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5194,9 +5362,10 @@ msgstr "አሃዶች"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5406,6 +5575,11 @@ msgstr "የእቃ ዝርዝሮችን ይመልከቱ እና ያርትዑ"
 msgid "View controls"
 msgstr "የእይታ መቆጣጠሪያዎች"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "ወይን ጠጅ"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "በዚህ አሳሽ ውስጥ የድምፅ ቀረጻ አይደገፍም"
@@ -5422,7 +5596,6 @@ msgid "Watch"
 msgstr "ተከታተል"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "ተመልክቷል"
 
@@ -5447,6 +5620,11 @@ msgstr "ረቡዕ"
 #: src/features/user/preferences.tsx
 msgid "Week starts on"
 msgstr "ሳምንት የሚጀምረው"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "ነጭ"
 
 #: src/features/system/status.tsx
 #: src/features/system/status.tsx
@@ -5498,6 +5676,10 @@ msgstr "የተጠቃሚ ስሞች ገደብዎ ላይ ደርሰዋል"
 msgid "You won't be able to sign in with {0} anymore. Make sure you still have another way to log in."
 msgstr "ከእንግዲህ በ{0} መግባት አይችሉም። ሌላ የመግቢያ መንገድ እንዳለዎት ያረጋግጡ።"
 
+#: src/features/user/login.tsx
+msgid "You won't be able to sign in with {account} anymore. The account stays linked. Make sure you still have another way to log in."
+msgstr "ከእንግዲህ በ{account} መግባት አይችሉም። መለያው እንደተገናኘ ይቆያል። ሌላ የመግቢያ መንገድ እንዳለዎት ያረጋግጡ።"
+
 #: ../../../lib/web/src/components/restore-banner.tsx
 msgid "Your account was moved here from {source}. Until you delete it there, messages and notifications may reach both servers, some of your content keeps being served from the old server, and followers may take a few minutes to find you here."
 msgstr "መለያህ ከ{source} ወደዚህ ተዛውሯል። እዚያ እስኪሰርዝ ድረስ፣ መልዕክቶችና ማሳወቂያዎች ሁለቱ ሰርቨሮች ሊደርሱ ይችላሉ፣ አንዳንድ ይዘቶችህ ከድሮ ሰርቨር ሲቀርቡ ይቀጥላሉ፣ ተከታዮችህ ወደዚህ ለማግኘት ጥቂት ደቂቃዎች ሊወስድ ይችላል።"
@@ -5521,6 +5703,10 @@ msgstr "ውሂብዎ"
 #: src/features/user/data.tsx
 msgid "Your data is downloading"
 msgstr "ዳታዎ እየወረደ ነው"
+
+#: src/features/user/data.tsx
+msgid "Your data is ready to download"
+msgstr "ውሂብዎ ለማውረድ ዝግጁ ነው"
 
 #: src/features/user/data.tsx
 msgid "Your private keys are included, encrypted with this passphrase. Store it safely. You'll need it to restore."

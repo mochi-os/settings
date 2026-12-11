@@ -57,6 +57,7 @@ msgid "\"{0}\" will be unlinked. What was published through it stays on {1}."
 msgstr "بەستنی \"{0}\" لادەبرێت. ئەوەی لە ڕێگەیەوە بڵاوکراوەتەوە لە {1} دەمێنێتەوە."
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "\"{address}\" will be yours on every network this server offers. A handle cannot be renamed; releasing it later removes its accounts and their followers."
 msgstr "\"{address}\" لە هەموو ئەو تۆڕانەی ئەم ڕاژەکارە پێشکەشیان دەکات هی تۆ دەبێت. ناوی بەکارهێنەر ناتوانرێت بگۆڕدرێت؛ ئەگەر دواتر ئازادی بکەیت، هەژمارەکانی و شوێنکەوتووانیان لادەبرێن."
 
@@ -93,6 +94,7 @@ msgstr "(تۆ)"
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-tree-view.tsx
 msgid "[not set]"
 msgstr "[دانەنراوە]"
@@ -126,7 +128,7 @@ msgstr "{0, plural, one {# فایل گۆڕدرا} other {# فایل گۆڕدرا
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# ئەنجام} other {# ئەنجام}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -168,8 +170,8 @@ msgstr "{0} · پوش"
 msgid "{0} (development)"
 msgstr "{0} (پەرەپێدان)"
 
-#. placeholder {0}: formatNumber(network.relay.accounts ?? 0)
-#. placeholder {1}: formatNumber(network.relay.limit)
+#. placeholder {0}: formatNumber(relay.accounts ?? 0)
+#. placeholder {1}: formatNumber(relay.limit)
 #: src/features/system/status.tsx
 msgid "{0} / {1} accounts"
 msgstr "{0} / {1} هەژمار"
@@ -202,10 +204,6 @@ msgstr "{count, plural, one {پیشاندانی {first}–{last} لە {total} ن
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day}، لە {from} بۆ {to}"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "ناوی {entityLabel}"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -386,6 +384,7 @@ msgstr "هەژمار لە شوێنێکی تر"
 msgid "Account linked"
 msgstr "هەژمار بەستراوە"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Account moved"
 msgstr "هەژمار گواسترایەوە"
@@ -605,10 +604,6 @@ msgstr "هەموو لێدوانەکان"
 msgid "All day"
 msgstr "هەموو ڕۆژ"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "ڕێگە بدە بە هەموان بۆ گەڕان بەدوای {entityLabel}"
-
 #: src/features/system/settings.tsx
 msgid "Allow new signups"
 msgstr "ڕێگە بدە بە تۆمارکردنی نوێ"
@@ -629,6 +624,11 @@ msgstr "ڕێگە بدە بە بەکارهێنەران ئەپ دامەزرێنن"
 msgid "Allowed"
 msgstr "ڕێگەپێدراو"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "کارەبایی"
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "هەڵەیەک ڕوویدا"
@@ -639,6 +639,7 @@ msgid "An unexpected error occurred"
 msgstr "هەڵەیەکی چاوەڕواننەکراو ڕوویدا"
 
 #: src/features/user/connected-accounts.tsx
+#: src/hooks/use-account.ts
 msgid "Android client"
 msgstr "ئەپی Android"
 
@@ -663,7 +664,12 @@ msgstr "هەر کەسێک کە چووبێتە ژوورەوە"
 msgid "Anything subscribed to this feed will stop receiving it. You can copy a new URL afterwards."
 msgstr "هەر شتێک بەم لێدوانە بەشداری کردبێت وەرگرتنی ڕادەگرێت. دواتر دەتوانیت URLی نوێ لەبەربگریت."
 
+#: src/features/user/sessions.tsx
+msgid "Anything using it will no longer act as you."
+msgstr "هیچ شتێک کە بەکاری دەهێنێت چیتر ناتوانێت لە جیاتی تۆ کار بکات."
+
 #: src/features/domains/index.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "App"
 msgstr "ئەپ"
@@ -765,6 +771,7 @@ msgid "Automatic certificates"
 msgstr "بڕوانامەی خۆکار"
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Available"
 msgstr "بەردەستە"
 
@@ -811,6 +818,11 @@ msgstr "بانەر نوێکرایەوە"
 msgid "Binary file not shown"
 msgstr "فایلی دووانەیی پیشان نەدراوە"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "ڕەش"
+
 #: src/features/system/blocks.tsx
 #: src/features/system/reports.tsx
 #: src/features/user/networks.tsx
@@ -828,9 +840,12 @@ msgid "Block {0}?"
 msgstr "{0} بلۆک بکرێت؟"
 
 #: ../../../lib/web/src/components/member-list.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "بلۆککردنی {name}"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "بلۆککردنی ئەندام"
 
 #: src/features/system/reports.tsx
 msgid "Block server {host}"
@@ -872,9 +887,18 @@ msgstr "ڕێگەنەدرا بە چوون بۆ بەستەری نامتمانە"
 msgid "Blocks"
 msgstr "بلۆکەکان"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "شین"
+
 #: src/features/system/settings.tsx
 msgid "Bluesky labellers"
 msgstr "نیشانەکەرەکانی Bluesky"
+
+#: src/features/system/status.tsx
+msgid "Bluesky relay"
+msgstr "ڕاژەکاری گواستنەوەی Bluesky"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
@@ -932,10 +956,12 @@ msgstr "کامێرا بەردەست نییە"
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/login.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
@@ -1051,9 +1077,15 @@ msgstr "فایل هەڵبژێرە"
 msgid "Choose language"
 msgstr "زمان هەڵبژێرە"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "پۆل"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1063,10 +1095,6 @@ msgstr "زمان هەڵبژێرە"
 #: src/features/system/settings.tsx
 msgid "Clear"
 msgstr "پاککردنەوە"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "پاککردنەوەی هەموو"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -1094,13 +1122,9 @@ msgstr "داخستنی هەژمار"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "داخستنی ڕێدۆزی"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "داخستنی پانێل"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1235,10 +1259,6 @@ msgstr "ناوەڕۆک نەدۆزرایەوە."
 msgid "Content not modified"
 msgstr "ناوەڕۆک گۆڕانکاری تێدا نەکراوە"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "زانیاری و وردەکاری چوارچێوە."
-
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 #: src/features/user/networks.tsx
 msgid "Continue"
@@ -1263,6 +1283,7 @@ msgid "Copied"
 msgstr "کۆپی کرا"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "کۆپی کرا بۆ کلیپبۆرد"
@@ -1304,6 +1325,10 @@ msgstr "بلۆکەکە نەگۆڕدرا"
 msgid "Could not change the profile"
 msgstr "نەتوانرا پڕۆفایل بگۆڕدرێت"
 
+#: src/features/user/networks.tsx
+msgid "Could not check the name"
+msgstr "نەتوانرا ناوەکە بپشکنرێت"
+
 #: src/features/user/close-account.tsx
 msgid "Could not close your account"
 msgstr "نەتوانرا هەژمارەکەت دابخرێت"
@@ -1321,6 +1346,10 @@ msgstr "نەتوانرا کۆدەکان لەبەربگیرێن. خۆت دیار�
 #: src/features/user/networks.tsx
 msgid "Could not create the account"
 msgstr "نەتوانرا هەژمارەکە دروست بکرێت"
+
+#: src/features/system/handles.tsx
+msgid "Could not give the handle"
+msgstr "نەتوانرا ناوی بەکارهێنەر بدرێت"
 
 #: src/hooks/use-oauth-result.ts
 msgid "Could not link account"
@@ -1343,6 +1372,7 @@ msgstr "نەتوانرا وشەی نهێنی دروست بکرێت"
 msgid "Could not make the recovery key"
 msgstr "نەتوانرا کلیلی گەڕاندنەوە دروست بکرێت"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Could not move the account"
 msgstr "گواستنەوەی هەژمار سەرکەوتوو نەبوو"
@@ -1368,6 +1398,7 @@ msgstr "نەتوانرا ناوی بەکارهێنەر تەرخان بکرێت"
 msgid "Could not resolve the report"
 msgstr "نەتوانرا ڕاپۆرتەکە چارەسەر بکرێت"
 
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "Could not revoke"
 msgstr "نەتوانرا هەڵبوەشێنرێتەوە"
@@ -1416,10 +1447,6 @@ msgstr "نەتوانرا بەو هەژمارە پشتڕاست بکرێتەوە. 
 msgid "Create"
 msgstr "دروستکردن"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "دروستکردنی {entityLabel}"
-
 #: src/features/domains/index.tsx
 msgid "Create a TXT record for <0>{record}</0>"
 msgstr "تۆمارێکی TXT دروست بکە بۆ <0>{record}</0>"
@@ -1442,6 +1469,7 @@ msgstr "دروستکردنی بەکارهێنەر"
 #: src/features/user/networks.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Created"
 msgstr "دروستکرا"
 
@@ -1449,14 +1477,15 @@ msgstr "دروستکرا"
 msgid "Created {field}"
 msgstr "{field} دروستکرا"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "شوێنی ئێستا"
-
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "تایبەت"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "شینی ئاسمانی"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -1662,10 +1691,6 @@ msgstr "وەسف"
 msgid "Destinations"
 msgstr "مەبەستەکان"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "پانێلی وردەکاری"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1781,6 +1806,8 @@ msgid "Does not match the required pattern"
 msgstr "لەگەڵ ئەو نەخشەیەی داواکراوە ناگونجێت"
 
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Domain"
 msgstr "دۆمەین"
@@ -1801,6 +1828,7 @@ msgstr "دۆمەین یان کەس بۆ بلۆککردن"
 msgid "Domain to block"
 msgstr "دۆمەین بۆ بلۆک کردن"
 
+#: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 msgid "Domain updated"
@@ -1827,6 +1855,7 @@ msgstr "تەواوبوو"
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: src/features/user/data.tsx
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Download"
 msgstr "داگرتن"
 
@@ -1851,6 +1880,10 @@ msgstr "داگرتنی Mochi {latest} و سێرڤەرەکە دووبارە دە�
 #: src/features/user/data.tsx
 msgid "Download your data"
 msgstr "داتاکەت داگرە"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "دووبارەکراوە لەلایەن"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1921,6 +1954,7 @@ msgid "Edit view"
 msgstr "دەستکاری بینین"
 
 #: ../../../lib/web/src/features/accounts/types.ts
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
@@ -1988,6 +2022,7 @@ msgid "Expand sidebar"
 msgstr "فراوانکردنی لاتەنیشت"
 
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Export failed"
 msgstr "ناردن شکست هێنا"
 
@@ -2017,6 +2052,7 @@ msgid "Failed to add interest"
 msgstr "زیادکردنی ئارەزوو سەرکەوتوو نەبوو"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -2030,8 +2066,13 @@ msgstr "دروستکردنی نوێنەرایەتی سەرکەوتوو نەبو�
 msgid "Failed to create domain"
 msgstr "دروستکردنی دۆمەین سەرکەوتوو نەبوو"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "دروستکردنی بڕگە سەرکەوتوو نەبوو"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "دروستکردنی بەستەر سەرکەوتوو نەبوو"
 
@@ -2255,6 +2296,7 @@ msgstr "نوێکردنەوەی بنەڕەتی سەرکەوتوو نەبوو"
 
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/domains/index.tsx
 msgid "Failed to update domain"
 msgstr "نوێکردنەوەی دۆمەین سەرکەوتوو نەبوو"
 
@@ -2436,6 +2478,15 @@ msgstr "ناسنامەی کڵاینتی GitHub"
 msgid "GitHub client secret"
 msgstr "نهێنی کڵاینتی GitHub"
 
+#: src/features/system/handles.tsx
+msgid "Give"
+msgstr "بدە"
+
+#: src/features/system/handles.tsx
+#: src/features/system/handles.tsx
+msgid "Give a handle"
+msgstr "ناوی بەکارهێنەر بدە"
+
 #: ../../../lib/web/src/features/errors/access-denied-error.tsx
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
@@ -2453,6 +2504,11 @@ msgstr "ناسنامەی کڵاینتی Google"
 msgid "Google client secret"
 msgstr "نهێنی کڵاینتی Google"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "سەوز"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
 msgstr "گرووپ"
@@ -2466,6 +2522,8 @@ msgstr "گرووپکردن بەپێی"
 msgid "Group: {0}"
 msgstr "گروپ: {0}"
 
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Handle"
 msgstr "ناوی بەکارهێنەر"
@@ -2474,6 +2532,10 @@ msgstr "ناوی بەکارهێنەر"
 #: src/features/user/networks.tsx
 msgid "Handle actions"
 msgstr "کردارەکانی ناوی بەکارهێنەر"
+
+#: src/features/system/handles.tsx
+msgid "Handle given"
+msgstr "ناوی بەکارهێنەر درا"
 
 #: src/features/user/networks.tsx
 msgid "Handle on {domain}"
@@ -2489,6 +2551,7 @@ msgid "Handle reserved"
 msgstr "ناوی بەکارهێنەر تەرخانکرا"
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/domains/index.tsx
 #: src/features/system/handles.tsx
 #: src/features/system/handles.tsx
 msgid "Handles"
@@ -2497,6 +2560,10 @@ msgstr "ناوەکانی بەکارهێنەر"
 #: src/features/system/settings.tsx
 msgid "Handles each user may reserve"
 msgstr "ئەو ناوانەی بەکارهێنەر کە هەر بەکارهێنەرێک دەتوانێت تەرخانیان بکات"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "کۆدی هێکس"
 
 #: src/features/user/networks.tsx
 msgid "Hide from profile"
@@ -2557,6 +2624,8 @@ msgid "Hot"
 msgstr "گەرم"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "ناسنامە"
 
@@ -2643,6 +2712,11 @@ msgstr "وردەکارییەکانی بڕگە"
 msgid "Just now"
 msgstr "هەر ئێستا"
 
+#: src/features/user/networks.tsx
+msgctxt "cryptographic"
+msgid "Key"
+msgstr "کلیل"
+
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "کورتە کلیلەکان"
@@ -2727,6 +2801,7 @@ msgstr "دوایین سەرکەوتن"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Last used"
 msgstr "دواین جار بەکار هاتووە"
 
@@ -2743,6 +2818,10 @@ msgstr "یاسایی"
 msgid "Letters and digits only, starting with a letter, 3 to 20 characters"
 msgstr "تەنها پیت و ژمارە، بە پیتێک دەست پێدەکات، ٣ تا ٢٠ نووسە"
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "تەنها پیت، ژمارە، هێڵی ناوەڕاست و هێڵی ژێرەوە"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "تەنها پیت، ژمارە، بۆشایی، هێڵی بچووک و سلاش"
@@ -2751,10 +2830,10 @@ msgstr "تەنها پیت، ژمارە، بۆشایی، هێڵی بچووک و �
 msgid "Light"
 msgstr "ڕووناک"
 
-#: ../../../lib/web/src/components/options-menu.tsx
 #: src/features/user/networks.tsx
+msgctxt "verb"
 msgid "Link"
-msgstr "بەستەر"
+msgstr "بەستن"
 
 #: src/features/user/login.tsx
 msgid "Link account"
@@ -2774,6 +2853,8 @@ msgid "Linked accounts"
 msgstr "هەژمارە بەستراوەکان"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "بەستەرەکان"
@@ -2943,6 +3024,7 @@ msgid "Members"
 msgstr "ئەندامەکان"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "مێنیو"
 
@@ -3013,6 +3095,11 @@ msgstr "دووشەممە"
 msgid "Month"
 msgstr "مانگ"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "کارە زیاترەکان"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "بژاردەی زیاتر"
@@ -3027,6 +3114,17 @@ msgstr "هەژمارێکی Bluesky بگوازەرەوە بۆ ئێرە"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
+msgid "Move here"
+msgstr "بگوازەرەوە بۆ ئێرە"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "گواستنەوە بۆ"
+
+#: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Move to another account"
 msgstr "گواستنەوە بۆ هەژمارێکی تر"
 
@@ -3038,6 +3136,10 @@ msgstr "گواسترایەوە"
 #: src/features/user/networks.tsx
 msgid "Moved to {0}"
 msgstr "گواسترایەوە بۆ {0}"
+
+#: src/features/user/networks.tsx
+msgid "Moving here"
+msgstr "گواستنەوە بۆ ئێرە"
 
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
@@ -3059,6 +3161,7 @@ msgstr "پاسکی من"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 #: src/features/system/handles.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3067,6 +3170,7 @@ msgstr "پاسکی من"
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/notifications.tsx
+#: src/features/user/sessions.tsx
 msgid "Name"
 msgstr "ناو"
 
@@ -3124,6 +3228,8 @@ msgstr "تۆڕەکان"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
@@ -3310,10 +3416,6 @@ msgstr "هیچ ڕاپۆرتێک چارەسەر نەکراوە."
 msgid "No results found"
 msgstr "هیچ ئەنجامێک نەدۆزرایەوە"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "هیچ ئەنجامێک نەدۆزرایەوە."
-
 #: src/features/domains/index.tsx
 msgid "No routes configured"
 msgstr "هیچ ڕێگایەک ڕێکنەخراوە"
@@ -3356,6 +3458,7 @@ msgstr "هیچ بینینێک نییە"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3404,6 +3507,10 @@ msgstr "پەیوەست نەکراوە"
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Not found"
 msgstr "نەدۆزرایەوە"
+
+#: src/features/user/networks.tsx
+msgid "Not moved here yet"
+msgstr "هێشتا نەگوازراوەتەوە بۆ ئێرە"
 
 #: ../../../lib/web/src/components/ui/editable-field-row.tsx
 msgid "Not set"
@@ -3465,10 +3572,6 @@ msgstr "شێوازی ژمارە"
 msgid "Oldest queued message"
 msgstr "کۆنترین پەیامی ناو ڕیز"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "کارا"
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
 msgstr "ئۆه! پەڕە نەدۆزرایەوە!"
@@ -3487,7 +3590,6 @@ msgid "Open menu"
 msgstr "کردنەوەی لیست"
 
 #: ../../../lib/web/src/components/layout/top-bar.tsx
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "کردنەوەی ڕێدۆزی"
 
@@ -3498,6 +3600,10 @@ msgstr "کردنەوەی کردارەکانی هەڵبژاردە"
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Open selected card"
 msgstr "کردنەوەی کارتی هەڵبژێردراو"
+
+#: src/features/domains/index.tsx
+msgid "Open to everyone"
+msgstr "کردنەوە بۆ هەمووان"
 
 #: src/features/system/users.tsx
 msgid "Open user actions"
@@ -3537,6 +3643,11 @@ msgstr "ناوی هەڵبژاردە"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Options"
 msgstr "هەڵبژاردەکان"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "پرتەقاڵی"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
@@ -3686,6 +3797,11 @@ msgctxt "block kind"
 msgid "Person"
 msgstr "کەس"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "پەمەیی"
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -3724,6 +3840,10 @@ msgstr "پەسەندییەکان"
 #: src/features/user/preferences.tsx
 msgid "Preferences reset to defaults"
 msgstr "پەسەندییەکان بۆ بنەڕەت گەڕێنرانەوە"
+
+#: src/features/user/data.tsx
+msgid "Preparing your data"
+msgstr "داتاکەت ئامادە دەکرێت"
 
 #: src/features/system/handles.tsx
 #: src/features/system/users.tsx
@@ -3771,6 +3891,10 @@ msgstr "پرۆسەکردن…"
 #: src/features/user/networks.tsx
 msgid "Profile"
 msgstr "پڕۆفایل"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "پرۆمپت گەڕێندرایەوە بۆ بنەڕەت"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
@@ -3863,10 +3987,24 @@ msgstr "تۆمارەکە هیچ دەنگێکی تێدا نییە"
 msgid "Recovery codes"
 msgstr "کۆدەکانی گەڕانەوە"
 
+#: src/features/user/login.tsx
+msgid "Recovery codes are turned off by the server administrator."
+msgstr "کۆدەکانی گەڕانەوە لەلایەن بەڕێوەبەری ڕاژەکارەوە کوژێنراونەتەوە."
+
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Recovery key"
 msgstr "کلیلی گەڕاندنەوە"
+
+#: src/features/user/networks.tsx
+msgid "Recovery key (unconfirmed)"
+msgstr "کلیلی گەڕاندنەوە (پشتڕاستنەکراوە)"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "سوور"
 
 #: src/features/domains/index.tsx
 msgid "Redirect"
@@ -3982,6 +4120,7 @@ msgstr "بیرخەرەوە"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3996,12 +4135,6 @@ msgstr "لابردن"
 msgid "Remove (re-create on next notification)"
 msgstr "لابردن (دروستکردنەوە لە ئاگادارکردنەوەی داهاتوو)"
 
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "لابردنی فیلتەری {0}"
-
 #: src/features/user/networks.tsx
 msgid "Remove {alias}"
 msgstr "لابردنی {alias}"
@@ -4011,7 +4144,6 @@ msgid "Remove {labeler}"
 msgstr "لابردنی {labeler}"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -4050,6 +4182,10 @@ msgstr "لابردنی بڕگە"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "بەستەر بسڕەوە"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "لابردنی ئەندام"
 
 #: src/features/system/users.tsx
 msgid "Remove suspension"
@@ -4103,10 +4239,11 @@ msgstr "کلیلی ڕاژەکاری Matrix بۆ {replacing} بگۆڕدرێت؟"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "وەڵام"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "وەڵامدانەوەی {0}"
@@ -4145,9 +4282,11 @@ msgstr "ئیمەیڵ دووبارە بنێرە"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Reserve"
 msgstr "تەرخانکردن"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Reserve this handle?"
 msgstr "ئەم ناوی بەکارهێنەرە تەرخان بکرێت؟"
@@ -4221,6 +4360,8 @@ msgstr "گەڕاندنەوە بۆ بنەڕەت"
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Revoke"
 msgstr "ڕاگرتن"
 
@@ -4266,6 +4407,10 @@ msgstr "ئەم وشەی نهێنییە هەڵبوەشێنرێتەوە؟"
 msgid "Revoke this sign-in?"
 msgstr "ئەم چوونەژوورەوەیە هەڵبوەشێنرێتەوە؟"
 
+#: src/features/user/sessions.tsx
+msgid "Revoke this token?"
+msgstr "ئەم تۆکنە هەڵبوەشێنرێتەوە؟"
+
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 msgid "Role"
@@ -4275,6 +4420,10 @@ msgstr "ڕۆڵ"
 msgctxt "chat"
 msgid "Room"
 msgstr "ژوور"
+
+#: src/features/user/networks.tsx
+msgid "Rotation key"
+msgstr "کلیلی خولاندنەوە"
 
 #: src/features/domains/index.tsx
 msgid "Route created"
@@ -4306,12 +4455,9 @@ msgid "RSS access revoked"
 msgstr "دەستپێگەیشتنی RSS ڕەتکرایەوە"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "فیدی RSS"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "URLی RSS لەبەر کرایەوە بۆ کلیپ بۆرد"
 
 #. placeholder {0}: feed.name
 #: src/features/user/notifications.tsx
@@ -4359,12 +4505,10 @@ msgstr "ئەم کۆدانە پاشەکەوت بکە"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/combo-select.tsx
 msgid "Search"
 msgstr "گەڕان"
@@ -4562,6 +4706,7 @@ msgstr "ڕێکخستنەکان"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Share"
 msgstr "هاوبەش بکە"
 
@@ -4619,6 +4764,14 @@ msgstr "چوونەژوورەوە"
 msgid "Sign-in revoked"
 msgstr "چوونەژوورەوە هەڵوەشێنرایەوە"
 
+#: src/features/user/networks.tsx
+msgid "Signing key"
+msgstr "کلیلی واژۆکردن"
+
+#: src/features/user/networks.tsx
+msgid "Signing key (unconfirmed)"
+msgstr "کلیلی واژۆکردن (پشتڕاستنەکراوە)"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Signing out..."
 msgstr "چوونە دەرەوە..."
@@ -4627,6 +4780,11 @@ msgstr "چوونە دەرەوە..."
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Single line of text only"
 msgstr "تەنها یەک ڕیز دەق"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "خۆڵەمێشی شین"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
@@ -4803,6 +4961,11 @@ msgstr "داگیراوە"
 msgid "Target"
 msgstr "ئامانج"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "سەوزی شین"
+
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
 msgid "Tentative"
@@ -4866,6 +5029,10 @@ msgstr "ئەو ناوە گیراوە"
 msgid "That was too large to upload. Remove or shrink files and try again."
 msgstr "زۆر گەورە بوو بۆ بارکردن. فایلەکان لاببە یان بچووکیان بکەرەوە و دووبارە هەوڵبدەرەوە."
 
+#: src/features/user/login.tsx
+msgid "The authenticator app is turned off by the server administrator."
+msgstr "ئەپی پشتڕاستکەرەوە لەلایەن بەڕێوەبەری ڕاژەکارەوە کوژێنراوەتەوە."
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The camera is already in use"
 msgstr "کامێرا پێشتر لە بەکارهێناندایە"
@@ -4889,6 +5056,10 @@ msgstr "فیدی سەرەکی سڕاوەتەوە"
 #: src/features/user/networks.tsx
 msgid "The home feed is private"
 msgstr "فیدی سەرەکی تایبەتە"
+
+#: src/features/user/networks.tsx
+msgid "The identity directory did not confirm this key, but may be using it. Keep it, and make another later if the account still shows no recovery key."
+msgstr "دایرێکتۆری ناسنامەکان ئەم کلیلەی پشتڕاست نەکردەوە، بەڵام لەوانەیە بەکاری بهێنێت. بیپارێزە، و ئەگەر هەژمارەکە هێشتا هیچ کلیلی گەڕاندنەوە پیشان نادات، دواتر یەکێکی تر دروست بکە."
 
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The microphone request was not answered"
@@ -5050,13 +5221,6 @@ msgstr "بۆ"
 msgid "Toggle section"
 msgstr "بەش بگۆڕە"
 
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "گۆڕینی بەشی لاتەنیشت"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
 msgstr "گۆڕینی بژاردەکانی پیشاندان"
@@ -5064,6 +5228,14 @@ msgstr "گۆڕینی بژاردەکانی پیشاندان"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 msgid "Toggle watched filter"
 msgstr "گۆڕینی پاڵێوی چاودێریکراو"
+
+#: src/features/user/sessions.tsx
+msgid "Token revoked"
+msgstr "تۆکن هەڵوەشێنرایەوە"
+
+#: src/features/user/sessions.tsx
+msgid "Tokens"
+msgstr "تۆکنەکان"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Too many requests"
@@ -5123,10 +5295,6 @@ msgstr "تۆماری TXT نەدۆزرایەوە"
 #: src/features/user/connected-accounts.tsx
 msgid "Type"
 msgstr "جۆر"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "فەرمانێک یان گەڕان بنووسە"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5194,9 +5362,10 @@ msgstr "یەکەکان"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5406,6 +5575,11 @@ msgstr "وردەکارییەکانی بابەت ببینە و دەستکاری �
 msgid "View controls"
 msgstr "کۆنترۆڵەکانی بینین"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "وەنەوشەیی"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "تۆمارکردنی دەنگ لەم وێبگەڕەدا پشتگیری ناکرێت"
@@ -5422,7 +5596,6 @@ msgid "Watch"
 msgstr "چاودێری"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "چاودێریکراو"
 
@@ -5447,6 +5620,11 @@ msgstr "چوارشەممە"
 #: src/features/user/preferences.tsx
 msgid "Week starts on"
 msgstr "هەفتە دەستپێدەکات لە"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "سپی"
 
 #: src/features/system/status.tsx
 #: src/features/system/status.tsx
@@ -5498,6 +5676,10 @@ msgstr "گەیشتوویتە سنووری ناوەکانی بەکارهێنەر"
 msgid "You won't be able to sign in with {0} anymore. Make sure you still have another way to log in."
 msgstr "چیتر ناتوانیت بە {0} بچیتە ژوورەوە. دڵنیابە کە هێشتا ڕێگەیەکی تری چوونەژوورەوەت هەیە."
 
+#: src/features/user/login.tsx
+msgid "You won't be able to sign in with {account} anymore. The account stays linked. Make sure you still have another way to log in."
+msgstr "چیتر ناتوانیت بە {account} بچیتە ژوورەوە. هەژمارەکە بەستراوە دەمێنێتەوە. دڵنیابە کە هێشتا ڕێگەیەکی تری چوونەژوورەوەت هەیە."
+
 #: ../../../lib/web/src/components/restore-banner.tsx
 msgid "Your account was moved here from {source}. Until you delete it there, messages and notifications may reach both servers, some of your content keeps being served from the old server, and followers may take a few minutes to find you here."
 msgstr "هەژمارەکەت لە {source} بۆ ئێرە گواستراوەتەوە. تا کاتێک ئەوێ بیسڕیتەوە، پەیام و ئاگادارکردنەوەکان دەتوانن بگەنە هەردوو سێرڤەرەکە، بەشێک لە ناوەڕۆکەکەت لە سێرڤەری کۆنەکەوە دەمێنێتەوە، و بەدواداچووەکانت دەتوانن چەند خولەکێک بخایەن تا بیتدۆزنەوە."
@@ -5521,6 +5703,10 @@ msgstr "داتاکەت"
 #: src/features/user/data.tsx
 msgid "Your data is downloading"
 msgstr "داتاکەت دابەزێنراوە"
+
+#: src/features/user/data.tsx
+msgid "Your data is ready to download"
+msgstr "داتاکەت ئامادەیە بۆ داگرتن"
 
 #: src/features/user/data.tsx
 msgid "Your private keys are included, encrypted with this passphrase. Store it safely. You'll need it to restore."

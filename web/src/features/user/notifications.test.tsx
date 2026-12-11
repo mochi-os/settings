@@ -9,7 +9,10 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { UserNotifications } from './notifications'
 
-const state = vi.hoisted(() => ({ post: vi.fn() }))
+const state = vi.hoisted(() => ({
+  post: vi.fn(),
+  categories: null as unknown[] | null,
+}))
 
 vi.mock('@tanstack/react-router', () => ({
   useSearch: () => ({}),
@@ -27,7 +30,7 @@ vi.mock('@mochi/web', async (original) => {
         Promise.resolve(
           url.includes('destinations')
             ? { accounts: [], feeds: [], devices: [] }
-            : [
+            : (state.categories ?? [
                 {
                   id: '7',
                   label: 'Harness',
@@ -51,7 +54,7 @@ vi.mock('@mochi/web', async (original) => {
                   created: 0,
                   destinations: [],
                 },
-              ]
+              ])
         )
       ),
       post: state.post,
@@ -135,5 +138,53 @@ describe('Editing a seeded category', () => {
       fireEvent.click(within(dialog).getByRole('button', { name: /Save/ }))
     })
     expect(sent()).toBe('Everyday')
+  })
+})
+
+describe('Deleting the default category', () => {
+  it('offers no "No notifications" target, which cannot take the default', async () => {
+    // A fresh account: the two seeded categories alone.
+    state.categories = [
+      {
+        id: '0',
+        label: 'No notifications',
+        display: 'Keine',
+        default: 0,
+        created: 0,
+        destinations: [],
+      },
+      {
+        id: '1',
+        label: 'Normal',
+        display: 'Normale',
+        default: 1,
+        created: 0,
+        destinations: [],
+      },
+    ]
+    state.post.mockReset().mockResolvedValue({})
+    try {
+      render(
+        <QueryClientProvider client={new QueryClient()}>
+          <I18nProvider i18n={i18n}>
+            <UserNotifications />
+          </I18nProvider>
+        </QueryClientProvider>
+      )
+      const row = (await screen.findByText('Normale')).closest(
+        'div.flex-col'
+      ) as HTMLElement
+      fireEvent.click(within(row).getByRole('button', { name: /Delete/ }))
+      const dialog = await screen.findByRole('dialog')
+      expect(within(dialog).queryByText('Keine')).toBeNull()
+      const confirm = within(dialog).getByRole('button', { name: /Delete/ })
+      expect(confirm).toBeDisabled()
+      await act(async () => {
+        fireEvent.click(confirm)
+      })
+      expect(state.post).not.toHaveBeenCalled()
+    } finally {
+      state.categories = null
+    }
   })
 })

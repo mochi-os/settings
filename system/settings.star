@@ -30,9 +30,6 @@ def action_system_settings_set(a):
     """Set a system setting"""
     if not require_admin(a):
         return
-    if not mochi.user.session.reauthenticate(a.input("token", "")):
-        a.error.label(400, "errors.reauthentication_required")
-        return
     name = a.input("name")
     value = a.input("value")
     if not name:
@@ -43,14 +40,26 @@ def action_system_settings_set(a):
         return
     # Core rejects an unknown name by aborting the action, which the server
     # reports as a 500 carrying the raw Go text. The catalogue is readable, so
-    # check against it and answer a clean 400.
-    known = False
+    # check against it and answer a clean 400. Its read-only and pattern
+    # refusals are mirrored too: they come after the step-up, which spends
+    # the proof, and a core from before they were translated answers a 500.
+    setting = None
     for s in mochi.setting.list() or []:
         if s.get("name") == name:
-            known = True
+            setting = s
             break
-    if not known:
+    if not setting:
         a.error.label(400, "errors.invalid_value_for_key", key="name")
+        return
+    if setting.get("read_only"):
+        a.error.label(403, "errors.setting_read_only")
+        return
+    # The default is always taken, so a clearable setting can be reset.
+    if value != setting.get("default", "") and not mochi.text.valid(value, setting.get("pattern", "")):
+        a.error.label(400, "errors.invalid_value_for_key", key=name)
+        return
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        a.error.label(400, "errors.reauthentication_required")
         return
     mochi.setting.set(name, value)
     a.json({"ok": True})

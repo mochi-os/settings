@@ -57,6 +57,7 @@ msgid "\"{0}\" will be unlinked. What was published through it stays on {1}."
 msgstr "\"{0}\" ຈະຖືກຕັດການເຊື່ອມໂຍງ. ສິ່ງທີ່ເຜີຍແຜ່ຜ່ານມັນຈະຍັງຄົງຢູ່ໃນ {1}."
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "\"{address}\" will be yours on every network this server offers. A handle cannot be renamed; releasing it later removes its accounts and their followers."
 msgstr "\"{address}\" ຈະເປັນຂອງທ່ານໃນທຸກເຄືອຂ່າຍທີ່ເຊີບເວີນີ້ໃຫ້ບໍລິການ. ຊື່ຜູ້ໃຊ້ບໍ່ສາມາດປ່ຽນຊື່ໄດ້; ການປ່ອຍມັນໃນພາຍຫຼັງຈະລຶບບັນຊີຂອງມັນ ແລະ ຜູ້ຕິດຕາມຂອງບັນຊີເຫຼົ່ານັ້ນອອກ."
 
@@ -93,6 +94,7 @@ msgstr "(ທ່ານ)"
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-tree-view.tsx
 msgid "[not set]"
 msgstr "[ບໍ່ໄດ້ຕັ້ງຄ່າ]"
@@ -126,7 +128,7 @@ msgstr "{0, plural, one {ປ່ຽນແປງ # ໄຟລ໌} other {ປ່ຽ�
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, other {# ຜົນ}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -168,8 +170,8 @@ msgstr "{0} · ການແຈ້ງເຕືອນແບບພຸຊ"
 msgid "{0} (development)"
 msgstr "{0} (ການພັດທະນາ)"
 
-#. placeholder {0}: formatNumber(network.relay.accounts ?? 0)
-#. placeholder {1}: formatNumber(network.relay.limit)
+#. placeholder {0}: formatNumber(relay.accounts ?? 0)
+#. placeholder {1}: formatNumber(relay.limit)
 #: src/features/system/status.tsx
 msgid "{0} / {1} accounts"
 msgstr "{0} / {1} ບັນຊີ"
@@ -202,10 +204,6 @@ msgstr "{count, plural, other {ກຳລັງສະແດງ {first}–{last} �
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day} {from} ຫາ {to}"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "ຊື່ {entityLabel}"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -386,6 +384,7 @@ msgstr "ບັນຊີຢູ່ບ່ອນອື່ນ"
 msgid "Account linked"
 msgstr "ເຊື່ອມບັນຊີແລ້ວ"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Account moved"
 msgstr "ຍ້າຍບັນຊີແລ້ວ"
@@ -605,10 +604,6 @@ msgstr "ຄຳເຫັນທັງໝົດ"
 msgid "All day"
 msgstr "ຕະຫຼອດມື້"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "ອະນຸຍາດໃຫ້ທຸກຄົນຄົ້ນຫາ {entityLabel}"
-
 #: src/features/system/settings.tsx
 msgid "Allow new signups"
 msgstr "ອະນຸຍາດການລົງທະບຽນໃໝ່"
@@ -629,6 +624,11 @@ msgstr "ອະນຸຍາດໃຫ້ຜູ້ໃຊ້ຕິດຕັ້ງແ
 msgid "Allowed"
 msgstr "ອະນຸຍາດແລ້ວ"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "ອຳພັນ"
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "ເກີດຂໍ້ຜິດພາດ"
@@ -639,6 +639,7 @@ msgid "An unexpected error occurred"
 msgstr "ເກີດຂໍ້ຜິດພາດທີ່ບໍ່ຄາດຄິດ"
 
 #: src/features/user/connected-accounts.tsx
+#: src/hooks/use-account.ts
 msgid "Android client"
 msgstr "ແອັບ Android"
 
@@ -663,7 +664,12 @@ msgstr "ໃຜກໍໄດ້ທີ່ເຂົ້າສູ່ລະບົບ"
 msgid "Anything subscribed to this feed will stop receiving it. You can copy a new URL afterwards."
 msgstr "ທຸກຢ່າງທີ່ສະໝັກຮັບຟີດນີ້ຈະຢຸດຮັບມັນ. ທ່ານສາມາດສຳເນົາ URL ໃໝ່ໄດ້ຫຼັງຈາກນັ້ນ."
 
+#: src/features/user/sessions.tsx
+msgid "Anything using it will no longer act as you."
+msgstr "ສິ່ງໃດທີ່ໃຊ້ມັນຈະບໍ່ສາມາດດຳເນີນການແທນທ່ານໄດ້ອີກ."
+
 #: src/features/domains/index.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "App"
 msgstr "ແອັບ"
@@ -765,6 +771,7 @@ msgid "Automatic certificates"
 msgstr "ໃບຮັບຮອງອັດຕະໂນມັດ"
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Available"
 msgstr "ວ່າງ"
 
@@ -811,6 +818,11 @@ msgstr "ອັບເດດປ້າຍແລ້ວ"
 msgid "Binary file not shown"
 msgstr "ບໍ່ສະແດງໄຟລ໌ຖານສອງ"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "ດຳ"
+
 #: src/features/system/blocks.tsx
 #: src/features/system/reports.tsx
 #: src/features/user/networks.tsx
@@ -828,9 +840,12 @@ msgid "Block {0}?"
 msgstr "ບລັອກ {0}?"
 
 #: ../../../lib/web/src/components/member-list.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "ບລັອກ {name}"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "ບລັອກສະມາຊິກ"
 
 #: src/features/system/reports.tsx
 msgid "Block server {host}"
@@ -872,9 +887,18 @@ msgstr "ບລັອກການນຳທາງໄປຫາລິ້ງທີ່
 msgid "Blocks"
 msgstr "ບລັອກ"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "ຟ້າ"
+
 #: src/features/system/settings.tsx
 msgid "Bluesky labellers"
 msgstr "ຜູ້ຕິດປ້າຍກຳກັບ Bluesky"
+
+#: src/features/system/status.tsx
+msgid "Bluesky relay"
+msgstr "ຣີເລ Bluesky"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
@@ -932,10 +956,12 @@ msgstr "ບໍ່ມີກ້ອງຖ່າຍຮູບ"
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/login.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
@@ -1051,9 +1077,15 @@ msgstr "ເລືອກໄຟລ໌"
 msgid "Choose language"
 msgstr "ເລືອກພາສາ"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "ຄລາສ"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1063,10 +1095,6 @@ msgstr "ເລືອກພາສາ"
 #: src/features/system/settings.tsx
 msgid "Clear"
 msgstr "ລ້າງ"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "ລ້າງທັງໝົດ"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -1094,13 +1122,9 @@ msgstr "ປິດບັນຊີ"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "ປິດການນຳທາງ"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "ປິດແຜງ"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1235,10 +1259,6 @@ msgstr "ບໍ່ພົບເນື້ອຫາ."
 msgid "Content not modified"
 msgstr "ເນື້ອຫາບໍ່ໄດ້ຖືກແກ້ໄຂ"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "ຂໍ້ມູນຕາມບໍລິບົດ ແລະ ລາຍລະອຽດ."
-
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 #: src/features/user/networks.tsx
 msgid "Continue"
@@ -1263,6 +1283,7 @@ msgid "Copied"
 msgstr "ສຳເນົາແລ້ວ"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "ສຳເນົາໄປຄລິບບອດແລ້ວ"
@@ -1304,6 +1325,10 @@ msgstr "ບໍ່ສາມາດປ່ຽນການບລັອກໄດ້"
 msgid "Could not change the profile"
 msgstr "ບໍ່ສາມາດປ່ຽນໂປຣໄຟລ໌ໄດ້"
 
+#: src/features/user/networks.tsx
+msgid "Could not check the name"
+msgstr "ບໍ່ສາມາດກວດສອບຊື່ໄດ້"
+
 #: src/features/user/close-account.tsx
 msgid "Could not close your account"
 msgstr "ບໍ່ສາມາດປິດບັນຊີຂອງທ່ານໄດ້"
@@ -1321,6 +1346,10 @@ msgstr "ບໍ່ສາມາດສຳເນົາລະຫັດໄດ້. ເ�
 #: src/features/user/networks.tsx
 msgid "Could not create the account"
 msgstr "ບໍ່ສາມາດສ້າງບັນຊີໄດ້"
+
+#: src/features/system/handles.tsx
+msgid "Could not give the handle"
+msgstr "ບໍ່ສາມາດມອບຊື່ຜູ້ໃຊ້ໄດ້"
 
 #: src/hooks/use-oauth-result.ts
 msgid "Could not link account"
@@ -1343,6 +1372,7 @@ msgstr "ບໍ່ສາມາດສ້າງລະຫັດຜ່ານໄດ້
 msgid "Could not make the recovery key"
 msgstr "ບໍ່ສາມາດສ້າງກະແຈກູ້ຄືນໄດ້"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Could not move the account"
 msgstr "ບໍ່ສາມາດຍ້າຍບັນຊີໄດ້"
@@ -1368,6 +1398,7 @@ msgstr "ບໍ່ສາມາດຈອງຊື່ຜູ້ໃຊ້ໄດ້"
 msgid "Could not resolve the report"
 msgstr "ບໍ່ສາມາດແກ້ໄຂລາຍງານໄດ້"
 
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "Could not revoke"
 msgstr "ບໍ່ສາມາດຖອນໄດ້"
@@ -1416,10 +1447,6 @@ msgstr "ບໍ່ສາມາດຢືນຢັນດ້ວຍບັນຊີນ
 msgid "Create"
 msgstr "ສ້າງ"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "ສ້າງ {entityLabel}"
-
 #: src/features/domains/index.tsx
 msgid "Create a TXT record for <0>{record}</0>"
 msgstr "ສ້າງລະບຽນ TXT ສຳລັບ <0>{record}</0>"
@@ -1442,6 +1469,7 @@ msgstr "ສ້າງຜູ້ໃຊ້"
 #: src/features/user/networks.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Created"
 msgstr "ສ້າງແລ້ວ"
 
@@ -1449,14 +1477,15 @@ msgstr "ສ້າງແລ້ວ"
 msgid "Created {field}"
 msgstr "ສ້າງ {field} ແລ້ວ"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "ຕຳແໜ່ງປັດຈຸບັນ"
-
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "ກຳນົດເອງ"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "ໄຊແອນ"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -1662,10 +1691,6 @@ msgstr "ລາຍລະອຽດ"
 msgid "Destinations"
 msgstr "ປາຍທາງ"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "ແຜງລາຍລະອຽດ"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1781,6 +1806,8 @@ msgid "Does not match the required pattern"
 msgstr "ບໍ່ກົງກັບຮູບແບບທີ່ຕ້ອງການ"
 
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Domain"
 msgstr "ໂດເມນ"
@@ -1801,6 +1828,7 @@ msgstr "ໂດເມນ ຫຼື ຄົນທີ່ຈະບລັອກ"
 msgid "Domain to block"
 msgstr "ໂດເມນທີ່ຈະບລັອກ"
 
+#: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 msgid "Domain updated"
@@ -1827,6 +1855,7 @@ msgstr "ສຳເລັດແລ້ວ"
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: src/features/user/data.tsx
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Download"
 msgstr "ດາວໂຫຼດ"
 
@@ -1851,6 +1880,10 @@ msgstr "ດາວໂຫຼດ Mochi {latest} ແລະ ເລີ່ມເຊີ�
 #: src/features/user/data.tsx
 msgid "Download your data"
 msgstr "ດາວໂຫລດຂໍ້ມູນຂອງທ່ານ"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "ຖືກຊ້ຳໂດຍ"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1921,6 +1954,7 @@ msgid "Edit view"
 msgstr "ແກ້ໄຂມຸມມອງ"
 
 #: ../../../lib/web/src/features/accounts/types.ts
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
@@ -1988,6 +2022,7 @@ msgid "Expand sidebar"
 msgstr "ຂະຫຍາຍແຖບຂ້າງ"
 
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Export failed"
 msgstr "ການສົ່ງອອກລົ້ມເຫລວ"
 
@@ -2017,6 +2052,7 @@ msgid "Failed to add interest"
 msgstr "ເພີ່ມຄວາມສົນໃຈລົ້ມເຫຼວ"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -2030,8 +2066,13 @@ msgstr "ສ້າງການມອບໝາຍລົ້ມເຫຼວ"
 msgid "Failed to create domain"
 msgstr "ສ້າງໂດເມນລົ້ມເຫຼວ"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "ສ້າງລາຍການລົ້ມເຫຼວ"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "ສ້າງລິ້ງລົ້ມເຫຼວ"
 
@@ -2255,6 +2296,7 @@ msgstr "ອັບເດດຄ່າເລີ່ມຕົ້ນລົ້ມເຫ
 
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/domains/index.tsx
 msgid "Failed to update domain"
 msgstr "ອັບເດດໂດເມນລົ້ມເຫຼວ"
 
@@ -2436,6 +2478,15 @@ msgstr "ID ລູກຄ້າ GitHub"
 msgid "GitHub client secret"
 msgstr "ຄວາມລັບລູກຄ້າ GitHub"
 
+#: src/features/system/handles.tsx
+msgid "Give"
+msgstr "ມອບ"
+
+#: src/features/system/handles.tsx
+#: src/features/system/handles.tsx
+msgid "Give a handle"
+msgstr "ມອບຊື່ຜູ້ໃຊ້"
+
 #: ../../../lib/web/src/features/errors/access-denied-error.tsx
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
@@ -2453,6 +2504,11 @@ msgstr "ID ລູກຄ້າ Google"
 msgid "Google client secret"
 msgstr "ຄວາມລັບລູກຄ້າ Google"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "ຂຽວ"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
 msgstr "ກຸ່ມ"
@@ -2466,6 +2522,8 @@ msgstr "ຈັດກຸ່ມຕາມ"
 msgid "Group: {0}"
 msgstr "ກຸ່ມ: {0}"
 
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Handle"
 msgstr "ຊື່ຜູ້ໃຊ້"
@@ -2474,6 +2532,10 @@ msgstr "ຊື່ຜູ້ໃຊ້"
 #: src/features/user/networks.tsx
 msgid "Handle actions"
 msgstr "ການດຳເນີນການຊື່ຜູ້ໃຊ້"
+
+#: src/features/system/handles.tsx
+msgid "Handle given"
+msgstr "ມອບຊື່ຜູ້ໃຊ້ແລ້ວ"
 
 #: src/features/user/networks.tsx
 msgid "Handle on {domain}"
@@ -2489,6 +2551,7 @@ msgid "Handle reserved"
 msgstr "ຈອງຊື່ຜູ້ໃຊ້ແລ້ວ"
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/domains/index.tsx
 #: src/features/system/handles.tsx
 #: src/features/system/handles.tsx
 msgid "Handles"
@@ -2497,6 +2560,10 @@ msgstr "ຊື່ຜູ້ໃຊ້"
 #: src/features/system/settings.tsx
 msgid "Handles each user may reserve"
 msgstr "ຈຳນວນຊື່ຜູ້ໃຊ້ທີ່ຜູ້ໃຊ້ແຕ່ລະຄົນຈອງໄດ້"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "ລະຫັດເລກຖານສິບຫົກ"
 
 #: src/features/user/networks.tsx
 msgid "Hide from profile"
@@ -2557,6 +2624,8 @@ msgid "Hot"
 msgstr "ມາແຮງ"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "ID"
 
@@ -2643,6 +2712,11 @@ msgstr "ລາຍລະອຽດລາຍການ"
 msgid "Just now"
 msgstr "ຫາກໍ່ດຽວນີ້"
 
+#: src/features/user/networks.tsx
+msgctxt "cryptographic"
+msgid "Key"
+msgstr "ກະແຈ"
+
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "ປຸ່ມລັດແປ້ນພິມ"
@@ -2727,6 +2801,7 @@ msgstr "ສຳເລັດຫຼ້າສຸດ"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Last used"
 msgstr "ໃຊ້ຄັ້ງສຸດທ້າຍ"
 
@@ -2743,6 +2818,10 @@ msgstr "ກົດໝາຍ"
 msgid "Letters and digits only, starting with a letter, 3 to 20 characters"
 msgstr "ຕົວອັກສອນລາຕິນ ແລະ ຕົວເລກເທົ່ານັ້ນ, ເລີ່ມດ້ວຍຕົວອັກສອນ, 3 ຫາ 20 ຕົວ"
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "ຕົວອັກສອນ, ຕົວເລກ, ຂີດເຊື່ອມ ແລະ ຂີດກ້ອງເທົ່ານັ້ນ"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "ໃຊ້ໄດ້ສະເພາະຕົວອັກສອນ ຕົວເລກ ຍະຫວ່າງ ຂີດກາງ ແລະ ຂີດຂວາງ"
@@ -2751,10 +2830,10 @@ msgstr "ໃຊ້ໄດ້ສະເພາະຕົວອັກສອນ ຕົ�
 msgid "Light"
 msgstr "ສະຫວ່າງ"
 
-#: ../../../lib/web/src/components/options-menu.tsx
 #: src/features/user/networks.tsx
+msgctxt "verb"
 msgid "Link"
-msgstr "ລິ້ງ"
+msgstr "ເຊື່ອມຕໍ່"
 
 #: src/features/user/login.tsx
 msgid "Link account"
@@ -2774,6 +2853,8 @@ msgid "Linked accounts"
 msgstr "ບັນຊີທີ່ເຊື່ອມຕໍ່"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "ລິ້ງ"
@@ -2943,6 +3024,7 @@ msgid "Members"
 msgstr "ສະມາຊິກ"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "ເມນູ"
 
@@ -3013,6 +3095,11 @@ msgstr "ວັນຈັນ"
 msgid "Month"
 msgstr "ເດືອນ"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "ການກະທຳເພີ່ມເຕີມ"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "ຕົວເລືອກເພີ່ມເຕີມ"
@@ -3027,6 +3114,17 @@ msgstr "ຍ້າຍບັນຊີ Bluesky ມາທີ່ນີ້"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
+msgid "Move here"
+msgstr "ຍ້າຍມາທີ່ນີ້"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "ຍ້າຍໄປ"
+
+#: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Move to another account"
 msgstr "ຍ້າຍໄປບັນຊີອື່ນ"
 
@@ -3038,6 +3136,10 @@ msgstr "ຍ້າຍແລ້ວ"
 #: src/features/user/networks.tsx
 msgid "Moved to {0}"
 msgstr "ຍ້າຍໄປ {0} ແລ້ວ"
+
+#: src/features/user/networks.tsx
+msgid "Moving here"
+msgstr "ກຳລັງຍ້າຍມາທີ່ນີ້"
 
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
@@ -3059,6 +3161,7 @@ msgstr "ກະແຈຜ່ານຂອງຂ້ອຍ"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 #: src/features/system/handles.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3067,6 +3170,7 @@ msgstr "ກະແຈຜ່ານຂອງຂ້ອຍ"
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/notifications.tsx
+#: src/features/user/sessions.tsx
 msgid "Name"
 msgstr "ຊື່"
 
@@ -3124,6 +3228,8 @@ msgstr "ເຄືອຂ່າຍ"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
@@ -3310,10 +3416,6 @@ msgstr "ບໍ່ມີລາຍງານທີ່ແກ້ໄຂແລ້ວ."
 msgid "No results found"
 msgstr "ບໍ່ພົບຜົນລັບ"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "ບໍ່ພົບຜົນ."
-
 #: src/features/domains/index.tsx
 msgid "No routes configured"
 msgstr "ບໍ່ມີເສັ້ນທາງທີ່ຕັ້ງຄ່າໄວ້"
@@ -3356,6 +3458,7 @@ msgstr "ບໍ່ມີການເບິ່ງ"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3404,6 +3507,10 @@ msgstr "ບໍ່ໄດ້ເຊື່ອມຕໍ່"
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Not found"
 msgstr "ບໍ່ພົບ"
+
+#: src/features/user/networks.tsx
+msgid "Not moved here yet"
+msgstr "ຍັງບໍ່ໄດ້ຍ້າຍມາທີ່ນີ້"
 
 #: ../../../lib/web/src/components/ui/editable-field-row.tsx
 msgid "Not set"
@@ -3465,10 +3572,6 @@ msgstr "ຮູບແບບຕົວເລກ"
 msgid "Oldest queued message"
 msgstr "ຂໍ້ຄວາມເກົ່າທີ່ສຸດໃນຄິວ"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "ເປີດ"
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
 msgstr "ອຸບຍ! ບໍ່ພົບໜ້າ!"
@@ -3487,7 +3590,6 @@ msgid "Open menu"
 msgstr "ເປີດເມນູ"
 
 #: ../../../lib/web/src/components/layout/top-bar.tsx
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "ເປີດການນຳທາງ"
 
@@ -3498,6 +3600,10 @@ msgstr "ເປີດການກະທຳຕົວເລືອກ"
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Open selected card"
 msgstr "ເປີດກາດທີ່ເລືອກ"
+
+#: src/features/domains/index.tsx
+msgid "Open to everyone"
+msgstr "ເປີດໃຫ້ທຸກຄົນ"
 
 #: src/features/system/users.tsx
 msgid "Open user actions"
@@ -3537,6 +3643,11 @@ msgstr "ຊື່ຕົວເລືອກ"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Options"
 msgstr "ຕົວເລືອກ"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "ສົ້ມ"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
@@ -3686,6 +3797,11 @@ msgctxt "block kind"
 msgid "Person"
 msgstr "ຄົນ"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "ບົວ"
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -3724,6 +3840,10 @@ msgstr "ການຕັ້ງຄ່າ"
 #: src/features/user/preferences.tsx
 msgid "Preferences reset to defaults"
 msgstr "ຣີເຊັດການຕັ້ງຄ່າເປັນຄ່າເລີ່ມຕົ້ນແລ້ວ"
+
+#: src/features/user/data.tsx
+msgid "Preparing your data"
+msgstr "ກຳລັງກະກຽມຂໍ້ມູນຂອງທ່ານ"
 
 #: src/features/system/handles.tsx
 #: src/features/system/users.tsx
@@ -3771,6 +3891,10 @@ msgstr "ກຳລັງປະມວນຜົນ…"
 #: src/features/user/networks.tsx
 msgid "Profile"
 msgstr "ໂປຣໄຟລ໌"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "ຣີເຊັດພຣອມທ໌ເປັນຄ່າເລີ່ມຕົ້ນແລ້ວ"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
@@ -3863,10 +3987,24 @@ msgstr "ການບັນທຶກບໍ່ມີສຽງ"
 msgid "Recovery codes"
 msgstr "ລະຫັດກູ້ຄືນ"
 
+#: src/features/user/login.tsx
+msgid "Recovery codes are turned off by the server administrator."
+msgstr "ລະຫັດກູ້ຄືນຖືກປິດໂດຍຜູ້ດູແລລະບົບເຊີບເວີ."
+
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Recovery key"
 msgstr "ກະແຈກູ້ຄືນ"
+
+#: src/features/user/networks.tsx
+msgid "Recovery key (unconfirmed)"
+msgstr "ກະແຈກູ້ຄືນ (ຍັງບໍ່ຢືນຢັນ)"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "ແດງ"
 
 #: src/features/domains/index.tsx
 msgid "Redirect"
@@ -3982,6 +4120,7 @@ msgstr "ການແຈ້ງເຕືອນ"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3996,12 +4135,6 @@ msgstr "ລຶບອອກ"
 msgid "Remove (re-create on next notification)"
 msgstr "ລຶບອອກ (ສ້າງໃໝ່ໃນການແຈ້ງເຕືອນຄັ້ງຕໍ່ໄປ)"
 
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "ລຶບຕົວກອງ {0}"
-
 #: src/features/user/networks.tsx
 msgid "Remove {alias}"
 msgstr "ລຶບ {alias}"
@@ -4011,7 +4144,6 @@ msgid "Remove {labeler}"
 msgstr "ລຶບ {labeler}"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -4050,6 +4182,10 @@ msgstr "ລຶບລາຍການ"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "ລຶບລິ້ງ"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "ລຶບສະມາຊິກ"
 
 #: src/features/system/users.tsx
 msgid "Remove suspension"
@@ -4103,10 +4239,11 @@ msgstr "ປ່ຽນກະແຈເຊີບເວີ Matrix ສຳລັບ {re
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "ຕອບ"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "ຕອບ {0}"
@@ -4145,9 +4282,11 @@ msgstr "ສົ່ງອີເມວອີກຄັ້ງ"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Reserve"
 msgstr "ຈອງ"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Reserve this handle?"
 msgstr "ຈອງຊື່ຜູ້ໃຊ້ນີ້ບໍ?"
@@ -4221,6 +4360,8 @@ msgstr "ກັບຄືນເປັນຄ່າເລີ່ມຕົ້ນ"
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Revoke"
 msgstr "ຖອນ"
 
@@ -4266,6 +4407,10 @@ msgstr "ຖອນລະຫັດຜ່ານນີ້ບໍ?"
 msgid "Revoke this sign-in?"
 msgstr "ຖອນການເຂົ້າສູ່ລະບົບນີ້ບໍ?"
 
+#: src/features/user/sessions.tsx
+msgid "Revoke this token?"
+msgstr "ຖອນໂທເຄັນນີ້ບໍ?"
+
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 msgid "Role"
@@ -4275,6 +4420,10 @@ msgstr "ບົດບາດ"
 msgctxt "chat"
 msgid "Room"
 msgstr "ຫ້ອງ"
+
+#: src/features/user/networks.tsx
+msgid "Rotation key"
+msgstr "ກະແຈໝູນວຽນ"
 
 #: src/features/domains/index.tsx
 msgid "Route created"
@@ -4306,12 +4455,9 @@ msgid "RSS access revoked"
 msgstr "ຖອນການເຂົ້າເຖິງ RSS ແລ້ວ"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "ຟີດ RSS"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "ຄັດລອກ RSS URL ໄປຄລິບບອດແລ້ວ"
 
 #. placeholder {0}: feed.name
 #: src/features/user/notifications.tsx
@@ -4359,12 +4505,10 @@ msgstr "ບັນທຶກລະຫັດເຫຼົ່ານີ້"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/combo-select.tsx
 msgid "Search"
 msgstr "ຄົ້ນຫາ"
@@ -4562,6 +4706,7 @@ msgstr "ການຕັ້ງຄ່າ"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Share"
 msgstr "ແບ່ງປັນ"
 
@@ -4619,6 +4764,14 @@ msgstr "ເຂົ້າສູ່ລະບົບ"
 msgid "Sign-in revoked"
 msgstr "ຖອນການເຂົ້າສູ່ລະບົບແລ້ວ"
 
+#: src/features/user/networks.tsx
+msgid "Signing key"
+msgstr "ກະແຈລົງລາຍເຊັນ"
+
+#: src/features/user/networks.tsx
+msgid "Signing key (unconfirmed)"
+msgstr "ກະແຈລົງລາຍເຊັນ (ຍັງບໍ່ຢືນຢັນ)"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Signing out..."
 msgstr "ກຳລັງອອກຈາກລະບົບ..."
@@ -4627,6 +4780,11 @@ msgstr "ກຳລັງອອກຈາກລະບົບ..."
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Single line of text only"
 msgstr "ບັນທັດດຽວຂອງຂໍ້ຄວາມເທົ່ານັ້ນ"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "ສີເທົາຫີນ"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
@@ -4803,6 +4961,11 @@ msgstr "ຖືກຖອນອອກ"
 msgid "Target"
 msgstr "ເປົ້າໝາຍ"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "ຂຽວອົມຟ້າ"
+
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
 msgid "Tentative"
@@ -4866,6 +5029,10 @@ msgstr "ຊື່ນັ້ນຖືກໃຊ້ແລ້ວ"
 msgid "That was too large to upload. Remove or shrink files and try again."
 msgstr "ໃຫຍ່ເກີນໄປທີ່ຈະອັບໂຫຼດ. ເອົາໄຟລ໌ອອກ ຫຼືຫຍໍ້ໃຫ້ນ້ອຍລົງ ແລ້ວລອງໃໝ່."
 
+#: src/features/user/login.tsx
+msgid "The authenticator app is turned off by the server administrator."
+msgstr "ແອັບຢືນຢັນຕົວຕົນຖືກປິດໂດຍຜູ້ດູແລລະບົບເຊີບເວີ."
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The camera is already in use"
 msgstr "ກ້ອງກຳລັງຖືກໃຊ້ຢູ່ແລ້ວ"
@@ -4889,6 +5056,10 @@ msgstr "ຟີດຫຼັກຖືກລຶບແລ້ວ"
 #: src/features/user/networks.tsx
 msgid "The home feed is private"
 msgstr "ຟີດຫຼັກເປັນສ່ວນຕົວ"
+
+#: src/features/user/networks.tsx
+msgid "The identity directory did not confirm this key, but may be using it. Keep it, and make another later if the account still shows no recovery key."
+msgstr "ລາຍຊື່ຕົວຕົນບໍ່ໄດ້ຢືນຢັນກະແຈນີ້, ແຕ່ອາດກຳລັງໃຊ້ມັນຢູ່. ເກັບມັນໄວ້, ແລະສ້າງອັນອື່ນພາຍຫຼັງ ຖ້າບັນຊີຍັງບໍ່ສະແດງກະແຈກູ້ຄືນ."
 
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The microphone request was not answered"
@@ -5050,13 +5221,6 @@ msgstr "ໄປ"
 msgid "Toggle section"
 msgstr "ສະຫຼັບພາກສ່ວນ"
 
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "ສະຫຼັບແຖບດ້ານຂ້າງ"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
 msgstr "ສະຫຼັບຕົວເລືອກການເບິ່ງ"
@@ -5064,6 +5228,14 @@ msgstr "ສະຫຼັບຕົວເລືອກການເບິ່ງ"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 msgid "Toggle watched filter"
 msgstr "ສະຫຼັບຕົວກອງທີ່ເບິ່ງ"
+
+#: src/features/user/sessions.tsx
+msgid "Token revoked"
+msgstr "ຖອນໂທເຄັນແລ້ວ"
+
+#: src/features/user/sessions.tsx
+msgid "Tokens"
+msgstr "ໂທເຄັນ"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Too many requests"
@@ -5123,10 +5295,6 @@ msgstr "ບໍ່ພົບລະບຽນ TXT"
 #: src/features/user/connected-accounts.tsx
 msgid "Type"
 msgstr "ປະເພດ"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "ພິມຄຳສັ່ງຫຼືຄົ້ນຫາ"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5194,9 +5362,10 @@ msgstr "ໜ່ວຍ"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5406,6 +5575,11 @@ msgstr "ເບິ່ງແລະແກ້ໄຂລາຍລະອຽດລາຍ
 msgid "View controls"
 msgstr "ການຄວບຄຸມການເບິ່ງ"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "ມ່ວງ"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "ຕົວທ່ອງເວັບນີ້ບໍ່ຮອງຮັບການບັນທຶກສຽງ"
@@ -5422,7 +5596,6 @@ msgid "Watch"
 msgstr "ເບິ່ງ"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "ເບິ່ງແລ້ວ"
 
@@ -5447,6 +5620,11 @@ msgstr "ວັນພຸດ"
 #: src/features/user/preferences.tsx
 msgid "Week starts on"
 msgstr "ອາທິດເລີ່ມໃນວັນ"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "ຂາວ"
 
 #: src/features/system/status.tsx
 #: src/features/system/status.tsx
@@ -5498,6 +5676,10 @@ msgstr "ທ່ານມີຊື່ຜູ້ໃຊ້ຄົບຈຳນວນສ
 msgid "You won't be able to sign in with {0} anymore. Make sure you still have another way to log in."
 msgstr "ທ່ານຈະບໍ່ສາມາດເຂົ້າສູ່ລະບົບດ້ວຍ {0} ໄດ້ອີກຕໍ່ໄປ. ຮັບປະກັນວ່າທ່ານຍັງມີວິທີອື່ນໃນການເຂົ້າສູ່ລະບົບ."
 
+#: src/features/user/login.tsx
+msgid "You won't be able to sign in with {account} anymore. The account stays linked. Make sure you still have another way to log in."
+msgstr "ທ່ານຈະບໍ່ສາມາດເຂົ້າສູ່ລະບົບດ້ວຍ {account} ໄດ້ອີກຕໍ່ໄປ. ບັນຊີຍັງຄົງເຊື່ອມຕໍ່ຢູ່. ຮັບປະກັນວ່າທ່ານຍັງມີວິທີອື່ນໃນການເຂົ້າສູ່ລະບົບ."
+
 #: ../../../lib/web/src/components/restore-banner.tsx
 msgid "Your account was moved here from {source}. Until you delete it there, messages and notifications may reach both servers, some of your content keeps being served from the old server, and followers may take a few minutes to find you here."
 msgstr "ບັນຊີຂອງທ່ານໄດ້ຍ້າຍມາທີ່ນີ້ຈາກ {source}. ຈົນກວ່າທ່ານຈະລຶບມັນທີ່ນັ້ນ, ຂໍ້ຄວາມ ແລະ ການແຈ້ງເຕືອນອາດຈະໄປຮອດທັງສອງເຊີຟເວີ, ບາງເນື້ອຫາຂອງທ່ານຍັງຄົງໃຫ້ບໍລິການຈາກເຊີຟເວີເກົ່າ, ແລະ ຜູ້ຕິດຕາມອາດຈະໃຊ້ເວລາສອງສາມນາທີເພື່ອຊອກຫາທ່ານທີ່ນີ້."
@@ -5521,6 +5703,10 @@ msgstr "ຂໍ້ມູນຂອງທ່ານ"
 #: src/features/user/data.tsx
 msgid "Your data is downloading"
 msgstr "ຂໍ້ມູນຂອງທ່ານກຳລັງດາວໂຫລດ"
+
+#: src/features/user/data.tsx
+msgid "Your data is ready to download"
+msgstr "ຂໍ້ມູນຂອງທ່ານພ້ອມໃຫ້ດາວໂຫລດແລ້ວ"
 
 #: src/features/user/data.tsx
 msgid "Your private keys are included, encrypted with this passphrase. Store it safely. You'll need it to restore."

@@ -118,12 +118,6 @@ def action_system_users_update(a):
     """Update user"""
     if not require_admin(a):
         return
-    # Role changes, deletion and suspension are privilege changes, so a
-    # stolen administrator session must re-verify a factor first, as the
-    # user's own key-bearing actions do.
-    if not mochi.user.session.reauthenticate(a.input("token", "")):
-        a.error.label(400, "errors.reauthentication_required")
-        return
     uid = a.input("uid")
     if not user_identifier(a, uid):
         return
@@ -138,58 +132,67 @@ def action_system_users_update(a):
     # Core refuses this too, but a Starlark API refusal aborts the handler and
     # reaches the administrator as a bare 500. Answer it here so they are told
     # what happened; core stays the invariant for every other caller.
-    target = user_target(a, uid)
-    if not target:
+    if not user_target(a, uid):
         return
-    if role != None and role != "administrator":
-        if target["role"] == "administrator":
-            if mochi.user.count(role="administrator", status="active") <= 1:
-                a.error.label(400, "errors.cannot_demote_last_administrator")
-                return
-    mochi.user.update(uid, username, role)
+    # Role changes, deletion and suspension are privilege changes, so a
+    # stolen administrator session must re-verify a factor first, as the
+    # user's own key-bearing actions do. After the checks, since the proof is
+    # spent whether or not the change is made.
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        a.error.label(400, "errors.reauthentication_required")
+        return
+    # Core answers why it refused rather than aborting: an address another
+    # account holds, or a demotion that leaves no other active administrator.
+    result = mochi.user.update(uid, username, role)
+    if result == "taken":
+        a.error.label(400, "errors.user_exists")
+        return
+    if result == "last":
+        a.error.label(400, "errors.cannot_demote_last_administrator")
+        return
     a.json({"ok": True})
 
 def action_system_users_delete(a):
-    """Delete a user"""
+    """Delete a user. Step-up gated, after the checks."""
     if not require_admin(a):
-        return
-    if not mochi.user.session.reauthenticate(a.input("token", "")):
-        a.error.label(400, "errors.reauthentication_required")
         return
     uid = a.input("uid")
     if not user_identifier(a, uid):
         return
     if not user_other(a, uid):
+        return
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        a.error.label(400, "errors.reauthentication_required")
         return
     mochi.user.delete(uid)
     a.json({"ok": True})
 
 def action_system_users_suspend(a):
-    """Suspend a user"""
+    """Suspend a user. Step-up gated, after the checks."""
     if not require_admin(a):
-        return
-    if not mochi.user.session.reauthenticate(a.input("token", "")):
-        a.error.label(400, "errors.reauthentication_required")
         return
     uid = a.input("uid")
     if not user_identifier(a, uid):
         return
     if not user_other(a, uid):
         return
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        a.error.label(400, "errors.reauthentication_required")
+        return
     mochi.user.suspend(uid)
     a.json({"ok": True})
 
 def action_system_users_activate(a):
-    """Activate a suspended user"""
+    """Activate a suspended user. Step-up gated, after the checks."""
     if not require_admin(a):
-        return
-    if not mochi.user.session.reauthenticate(a.input("token", "")):
-        a.error.label(400, "errors.reauthentication_required")
         return
     uid = a.input("uid")
     if not user_identifier(a, uid):
         return
     if not user_target(a, uid):
+        return
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        a.error.label(400, "errors.reauthentication_required")
         return
     mochi.user.activate(uid)
     a.json({"ok": True})

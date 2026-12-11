@@ -37,7 +37,9 @@ export interface SystemReports {
 
 export interface SystemBlocks {
   domains: { domain: string; created: number }[]
-  people: { actor: string; created: number }[]
+  // A person's name and address as kept with the block; empty where none was
+  // known when they were blocked, or the server's core keeps none.
+  people: { actor: string; name: string; address: string; created: number }[]
 }
 
 export interface FediverseHost {

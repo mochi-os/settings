@@ -59,18 +59,24 @@ export function SystemBlocks() {
     }
   }
 
+  // A person by their name, with their address beneath; their id only where
+  // neither was known when they were blocked.
   const rows = [
     ...(data?.domains ?? []).map((b) => ({
       key: b.domain,
+      label: b.domain,
+      address: '',
       person: false,
       created: b.created,
     })),
     ...(data?.people ?? []).map((b) => ({
       key: b.actor,
+      label: b.name || b.address || b.actor.replace(/^xmpp:/, ''),
+      address: b.name && b.address ? b.address : '',
       person: true,
       created: b.created,
     })),
-  ].sort((a, b) => naturalCompare(a.key, b.key))
+  ].sort((a, b) => naturalCompare(a.label, b.label))
 
   return (
     <>
@@ -144,11 +150,16 @@ export function SystemBlocks() {
                 </TableRow>
               )}
               {rows.map((row) => {
-                const label = row.key.replace(/^xmpp:/, '')
+                const label = row.label
                 return (
                   <TableRow key={row.key}>
-                    <TableCell className='font-medium break-all'>
-                      {label}
+                    <TableCell className='break-all'>
+                      <div className='font-medium'>{label}</div>
+                      {row.address && (
+                        <div className='text-muted-foreground text-sm'>
+                          {row.address}
+                        </div>
+                      )}
                     </TableCell>
                     <TableCell>
                       {row.person ? (

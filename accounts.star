@@ -16,18 +16,6 @@ def action_accounts_list(a):
     capability = a.input("capability")
     a.json(mochi.account.list(capability))
 
-def action_accounts_get(a):
-    """Get a single connected account"""
-    id = a.input("id")
-    if not id:
-        a.error.label(400, "errors.id_is_required")
-        return
-    result = mochi.account.get(id)
-    if not result:
-        a.error.label(404, "errors.account_not_found")
-        return
-    a.json(result)
-
 def action_accounts_add(a):
     """Add a new connected account"""
     type = a.input("type")
@@ -46,15 +34,40 @@ def action_accounts_add(a):
                 break
     if not provider:
         return a.error.label(400, "errors.invalid_type")
+    # Only a form's account, or a browser's push subscription, is added here:
+    # a sign-in provider's is linked through its consent, and a network's is
+    # made or linked on the Networks page.
+    flow = provider.get("flow")
+    if flow != "form" and flow != "browser":
+        return a.error.label(400, "errors.invalid_type")
+
+    # The fields the provider declares, so a field it gains reaches core, and
+    # the label core reads for every kind. A browser push subscription comes
+    # from the browser rather than a form, so its provider declares none.
+    keys = ["label"]
+    for field in provider.get("fields") or []:
+        if field.get("name") not in keys:
+            keys.append(field.get("name"))
+    if flow == "browser":
+        keys.extend(["endpoint", "auth", "p256dh"])
 
     # Build fields dict from form inputs. Bound each field like the
     # notifications app's add path - core's own validation accepts up to 1MB.
+    # An optional field left at its placeholder means its default: the forms
+    # start an AI account's model at the placeholder, which names the default
+    # in the user's language, and core knows only the English word.
+    placeholders = {}
+    for field in provider.get("fields") or []:
+        if not field.get("required") and field.get("placeholder"):
+            placeholders[field.get("name")] = field.get("placeholder")
     fields = {}
-    for key in ["label", "address", "token", "api_key", "url", "endpoint", "auth", "p256dh", "secret", "topic", "server", "username", "password"]:
+    for key in keys:
         val = a.input(key)
         if val:
             if len(val) > 4096:
                 return a.error.label(400, "errors.value_too_long", maximum=4096)
+            if placeholders.get(key) == val:
+                continue
             fields[key] = val
 
     # Core refuses a missing required field with an abort (a 500 that mails the
@@ -69,6 +82,14 @@ def action_accounts_add(a):
         # cannot accept an address the add would then reject, or the reverse.
         if value and field.get("type") == "email" and not mochi.text.valid(value, "email"):
             return a.error.label(400, "errors.field_invalid", field=shown)
+        # A server's address as core takes one (account_address_valid): a
+        # scheme it can reach, then the URL's characters. The add form's
+        # field is plain text, and a core from before this refusal was
+        # translated aborts with a server error.
+        if value and field.get("type") == "url":
+            address = value.strip()
+            if not (address.startswith("https://") or address.startswith("http://")) or not mochi.text.valid(address, "url"):
+                return a.error.label(400, "errors.field_invalid", field=shown)
 
     # The browser provider declares no fields at all - its endpoint comes from
     # the JavaScript push subscription rather than a form - so the loop above
@@ -165,18 +186,26 @@ def action_accounts_default(a):
     mochi.account.update(id, default=type)
     a.json({"ok": True})
 
+def account_remove(id):
+    """Remove an account with what the notifications hold of it: its
+    destination rows and queued push payloads, which a bare
+    mochi.account.remove left in every category list and in the push queue
+    on a core from before it announced each removal to the notifications app.
+    Until every server runs that core the removal goes through the
+    notifications service, and straight to core where that does not answer."""
+    removed = mochi.service.call("notifications", "accounts/remove", id=id)
+    if removed == None:
+        return mochi.account.remove(id)
+    return removed
+
 def action_accounts_remove(a):
-    """Remove a connected account. Routed through the notifications service
-    so the account's destination rows and queued push payloads are cleaned
-    with it - a bare mochi.account.remove left ghost destinations in every
-    category list and stale rows in the push queue."""
+    """Remove a connected account, and what the notifications hold of it."""
     id = a.input("id")
     if not id:
         a.error.label(400, "errors.id_is_required")
         return
 
-    result = mochi.service.call("notifications", "accounts/remove", id=id)
-    a.json(result)
+    a.json(account_remove(id))
 
 def action_accounts_verify(a):
     """Verify an account or resend verification code"""
@@ -195,13 +224,6 @@ def action_accounts_verify(a):
         return
     result = mochi.account.verify(id, code)
     a.json(result)
-
-def action_accounts_vapid(a):
-    """Return VAPID public key for browser push subscription"""
-    key = mochi.webpush.key()
-    if not key:
-        return a.error.label(503, "errors.push_notifications_not_available")
-    a.json({"key": key})
 
 def action_accounts_test(a):
     """Test a connected account"""

@@ -57,6 +57,7 @@ msgid "\"{0}\" will be unlinked. What was published through it stays on {1}."
 msgstr "\"{0}\" desestekatu egingo da. Haren bidez argitaratutakoa {1} zerbitzarian geratuko da."
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "\"{address}\" will be yours on every network this server offers. A handle cannot be renamed; releasing it later removes its accounts and their followers."
 msgstr "\"{address}\" zurea izango da zerbitzari honek eskaintzen duen sare guztietan. Erabiltzaile-izena ezin da berrizendatu; geroago askatzen baduzu, haren kontuak eta horien jarraitzaileak kenduko dira."
 
@@ -93,6 +94,7 @@ msgstr "(zu)"
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-tree-view.tsx
 msgid "[not set]"
 msgstr "[ezarri gabe]"
@@ -126,7 +128,7 @@ msgstr "{0, plural, one {fitxategi # aldatuta} other {# fitxategi aldatuta}}"
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# emaitza} other {# emaitza}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -168,8 +170,8 @@ msgstr "{0} · push jakinarazpenak"
 msgid "{0} (development)"
 msgstr "{0} (garapena)"
 
-#. placeholder {0}: formatNumber(network.relay.accounts ?? 0)
-#. placeholder {1}: formatNumber(network.relay.limit)
+#. placeholder {0}: formatNumber(relay.accounts ?? 0)
+#. placeholder {1}: formatNumber(relay.limit)
 #: src/features/system/status.tsx
 msgid "{0} / {1} accounts"
 msgstr "{0} / {1} kontu"
@@ -202,10 +204,6 @@ msgstr "{count, plural, one {{total} erabiltzaile-izenetik {first}–{last} erak
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day}, {from} - {to}"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "{entityLabel} izena"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -386,6 +384,7 @@ msgstr "Beste nonbaiteko kontua"
 msgid "Account linked"
 msgstr "Kontua lotuta"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Account moved"
 msgstr "Kontua lekuz aldatu da"
@@ -605,10 +604,6 @@ msgstr "Iruzkin guztiak"
 msgid "All day"
 msgstr "Egun osoa"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "Baimendu edonork {entityLabel} bilatzea"
-
 #: src/features/system/settings.tsx
 msgid "Allow new signups"
 msgstr "Baimendu erregistro berriak"
@@ -629,6 +624,11 @@ msgstr "Baimendu erabiltzaileei aplikazioak instalatzea"
 msgid "Allowed"
 msgstr "Baimendua"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "Anbarra"
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "Errore bat gertatu da"
@@ -639,6 +639,7 @@ msgid "An unexpected error occurred"
 msgstr "Ustekabeko errore bat gertatu da"
 
 #: src/features/user/connected-accounts.tsx
+#: src/hooks/use-account.ts
 msgid "Android client"
 msgstr "Android bezeroa"
 
@@ -663,7 +664,12 @@ msgstr "Saioa hasi duen edonor"
 msgid "Anything subscribed to this feed will stop receiving it. You can copy a new URL afterwards."
 msgstr "Jario honetara harpidetutako guztiak jasotzeari utziko dio. Ondoren URL berri bat kopia dezakezu."
 
+#: src/features/user/sessions.tsx
+msgid "Anything using it will no longer act as you."
+msgstr "Erabiltzen duen ezerk ezin izango du zure izenean jardun."
+
 #: src/features/domains/index.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "App"
 msgstr "Aplikazioa"
@@ -765,6 +771,7 @@ msgid "Automatic certificates"
 msgstr "Ziurtagiri automatikoak"
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Available"
 msgstr "Erabilgarri"
 
@@ -811,6 +818,11 @@ msgstr "Iragarki-banda eguneratu da"
 msgid "Binary file not shown"
 msgstr "Fitxategi bitarra ez da erakusten"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "Beltza"
+
 #: src/features/system/blocks.tsx
 #: src/features/system/reports.tsx
 #: src/features/user/networks.tsx
@@ -828,9 +840,12 @@ msgid "Block {0}?"
 msgstr "{0} blokeatu?"
 
 #: ../../../lib/web/src/components/member-list.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "Blokeatu {name}"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "Blokeatu kidea"
 
 #: src/features/system/reports.tsx
 msgid "Block server {host}"
@@ -872,9 +887,18 @@ msgstr "Konfiantzazkoa ez den estekarako nabigazioa blokeatu da"
 msgid "Blocks"
 msgstr "Blokeak"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "Urdina"
+
 #: src/features/system/settings.tsx
 msgid "Bluesky labellers"
 msgstr "Bluesky etiketatzaileak"
+
+#: src/features/system/status.tsx
+msgid "Bluesky relay"
+msgstr "Bluesky errelea"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
@@ -932,10 +956,12 @@ msgstr "Kamera ez dago erabilgarri"
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/login.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
@@ -1051,9 +1077,15 @@ msgstr "Aukeratu fitxategia"
 msgid "Choose language"
 msgstr "Aukeratu hizkuntza"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "Klasea"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1063,10 +1095,6 @@ msgstr "Aukeratu hizkuntza"
 #: src/features/system/settings.tsx
 msgid "Clear"
 msgstr "Garbitu"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "Garbitu dena"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -1094,13 +1122,9 @@ msgstr "Itxi kontua"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "Itxi nabigazioa"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "Itxi panela"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1235,10 +1259,6 @@ msgstr "Ez da edukia aurkitu."
 msgid "Content not modified"
 msgstr "Edukia ez da aldatu"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "Testuinguruko informazioa eta xehetasunak."
-
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 #: src/features/user/networks.tsx
 msgid "Continue"
@@ -1263,6 +1283,7 @@ msgid "Copied"
 msgstr "Kopiatuta"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Arbelera kopiatu da"
@@ -1304,6 +1325,10 @@ msgstr "Ezin izan da blokeoa aldatu"
 msgid "Could not change the profile"
 msgstr "Ezin izan da profila aldatu"
 
+#: src/features/user/networks.tsx
+msgid "Could not check the name"
+msgstr "Ezin izan da izena egiaztatu"
+
 #: src/features/user/close-account.tsx
 msgid "Could not close your account"
 msgstr "Ezin izan da zure kontua itxi"
@@ -1321,6 +1346,10 @@ msgstr "Ezin izan dira kodeak kopiatu. Hautatu eta kopiatu eskuz."
 #: src/features/user/networks.tsx
 msgid "Could not create the account"
 msgstr "Ezin izan da kontua sortu"
+
+#: src/features/system/handles.tsx
+msgid "Could not give the handle"
+msgstr "Ezin izan da erabiltzaile-izena esleitu"
 
 #: src/hooks/use-oauth-result.ts
 msgid "Could not link account"
@@ -1343,6 +1372,7 @@ msgstr "Ezin izan da pasahitza sortu"
 msgid "Could not make the recovery key"
 msgstr "Ezin izan da berreskuratze-gakoa sortu"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Could not move the account"
 msgstr "Ezin izan da kontua lekuz aldatu"
@@ -1368,6 +1398,7 @@ msgstr "Ezin izan da erabiltzaile-izena erreserbatu"
 msgid "Could not resolve the report"
 msgstr "Ezin izan da salaketa ebatzi"
 
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "Could not revoke"
 msgstr "Ezin izan da baliogabetu"
@@ -1416,10 +1447,6 @@ msgstr "Ezin izan da kontu horrekin egiaztatu. Saiatu berriro."
 msgid "Create"
 msgstr "Sortu"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "Sortu {entityLabel}"
-
 #: src/features/domains/index.tsx
 msgid "Create a TXT record for <0>{record}</0>"
 msgstr "Sortu TXT erregistro bat honetarako: <0>{record}</0>"
@@ -1442,6 +1469,7 @@ msgstr "Sortu erabiltzailea"
 #: src/features/user/networks.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Created"
 msgstr "Sortua"
 
@@ -1449,14 +1477,15 @@ msgstr "Sortua"
 msgid "Created {field}"
 msgstr "{field} sortu da"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "Uneko kokapena"
-
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "Pertsonalizatua"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "Ziana"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -1662,10 +1691,6 @@ msgstr "Deskribapena"
 msgid "Destinations"
 msgstr "Helmugak"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "Xehetasun panela"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1781,6 +1806,8 @@ msgid "Does not match the required pattern"
 msgstr "Ez dator bat beharrezko ereduarekin"
 
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Domain"
 msgstr "Domeinua"
@@ -1801,6 +1828,7 @@ msgstr "Blokeatu beharreko domeinua edo pertsona"
 msgid "Domain to block"
 msgstr "Blokeatu beharreko domeinua"
 
+#: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 msgid "Domain updated"
@@ -1827,6 +1855,7 @@ msgstr "Eginda"
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: src/features/user/data.tsx
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Download"
 msgstr "Deskargatu"
 
@@ -1851,6 +1880,10 @@ msgstr "Deskargatu Mochi {latest} eta berrabiarazi zerbitzaria"
 #: src/features/user/data.tsx
 msgid "Download your data"
 msgstr "Deskargatu zure datuak"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "Bikoizten duena"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1921,6 +1954,7 @@ msgid "Edit view"
 msgstr "Editatu ikuspegia"
 
 #: ../../../lib/web/src/features/accounts/types.ts
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
@@ -1988,6 +2022,7 @@ msgid "Expand sidebar"
 msgstr "Zabaldu alboko barra"
 
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Export failed"
 msgstr "Esportazioa huts egin du"
 
@@ -2017,6 +2052,7 @@ msgid "Failed to add interest"
 msgstr "Ezin izan da interesa gehitu"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -2030,8 +2066,13 @@ msgstr "Ezin izan da eskuordetza sortu"
 msgid "Failed to create domain"
 msgstr "Ezin izan da domeinua sortu"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "Ezin izan da elementua sortu"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Ezin izan da esteka sortu"
 
@@ -2255,6 +2296,7 @@ msgstr "Ezin izan da lehenetsia eguneratu"
 
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/domains/index.tsx
 msgid "Failed to update domain"
 msgstr "Ezin izan da domeinua eguneratu"
 
@@ -2436,6 +2478,15 @@ msgstr "GitHub bezeroaren IDa"
 msgid "GitHub client secret"
 msgstr "GitHub bezeroaren sekretua"
 
+#: src/features/system/handles.tsx
+msgid "Give"
+msgstr "Esleitu"
+
+#: src/features/system/handles.tsx
+#: src/features/system/handles.tsx
+msgid "Give a handle"
+msgstr "Esleitu erabiltzaile-izen bat"
+
 #: ../../../lib/web/src/features/errors/access-denied-error.tsx
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
@@ -2453,6 +2504,11 @@ msgstr "Google bezeroaren IDa"
 msgid "Google client secret"
 msgstr "Google bezeroaren sekretua"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "Berdea"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
 msgstr "Taldea"
@@ -2466,6 +2522,8 @@ msgstr "Taldekatu honen arabera"
 msgid "Group: {0}"
 msgstr "Taldea: {0}"
 
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Handle"
 msgstr "Erabiltzaile-izena"
@@ -2474,6 +2532,10 @@ msgstr "Erabiltzaile-izena"
 #: src/features/user/networks.tsx
 msgid "Handle actions"
 msgstr "Erabiltzaile-izenaren ekintzak"
+
+#: src/features/system/handles.tsx
+msgid "Handle given"
+msgstr "Erabiltzaile-izena esleitu da"
 
 #: src/features/user/networks.tsx
 msgid "Handle on {domain}"
@@ -2489,6 +2551,7 @@ msgid "Handle reserved"
 msgstr "Erabiltzaile-izena erreserbatu da"
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/domains/index.tsx
 #: src/features/system/handles.tsx
 #: src/features/system/handles.tsx
 msgid "Handles"
@@ -2497,6 +2560,10 @@ msgstr "Erabiltzaile-izenak"
 #: src/features/system/settings.tsx
 msgid "Handles each user may reserve"
 msgstr "Erabiltzaile bakoitzak erreserba ditzakeen erabiltzaile-izenak"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "Kode hamaseitarra"
 
 #: src/features/user/networks.tsx
 msgid "Hide from profile"
@@ -2557,6 +2624,8 @@ msgid "Hot"
 msgstr "Beroa"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "IDa"
 
@@ -2643,6 +2712,11 @@ msgstr "Elementuaren xehetasunak"
 msgid "Just now"
 msgstr "Oraintxe"
 
+#: src/features/user/networks.tsx
+msgctxt "cryptographic"
+msgid "Key"
+msgstr "Gakoa"
+
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Teklatuko lasterbideak"
@@ -2727,6 +2801,7 @@ msgstr "Azken arrakasta"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Last used"
 msgstr "Azken erabilera"
 
@@ -2743,6 +2818,10 @@ msgstr "Juridikoa"
 msgid "Letters and digits only, starting with a letter, 3 to 20 characters"
 msgstr "Letrak eta zenbakiak soilik, letra batez hasita, 3 eta 20 karaktere artean"
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "Letrak, zenbakiak, marratxoak eta azpimarrak soilik"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "Letrak, zenbakiak, zuriuneak, marratxoak eta barrak soilik"
@@ -2751,10 +2830,10 @@ msgstr "Letrak, zenbakiak, zuriuneak, marratxoak eta barrak soilik"
 msgid "Light"
 msgstr "Argia"
 
-#: ../../../lib/web/src/components/options-menu.tsx
 #: src/features/user/networks.tsx
+msgctxt "verb"
 msgid "Link"
-msgstr "Esteka"
+msgstr "Estekatu"
 
 #: src/features/user/login.tsx
 msgid "Link account"
@@ -2774,6 +2853,8 @@ msgid "Linked accounts"
 msgstr "Estekatutako kontuak"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Estekak"
@@ -2943,6 +3024,7 @@ msgid "Members"
 msgstr "Kideak"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "Menua"
 
@@ -3013,6 +3095,11 @@ msgstr "Astelehena"
 msgid "Month"
 msgstr "Hilabetea"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "Ekintza gehiago"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Aukera gehiago"
@@ -3027,6 +3114,17 @@ msgstr "Ekarri Bluesky kontu bat hona"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
+msgid "Move here"
+msgstr "Ekarri hona"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "Eraman hona"
+
+#: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Move to another account"
 msgstr "Aldatu beste kontu batera"
 
@@ -3038,6 +3136,10 @@ msgstr "Lekuz aldatuta"
 #: src/features/user/networks.tsx
 msgid "Moved to {0}"
 msgstr "Lekuz aldatuta: {0}"
+
+#: src/features/user/networks.tsx
+msgid "Moving here"
+msgstr "Hona mugitzen"
 
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
@@ -3059,6 +3161,7 @@ msgstr "Nire sarbide-gakoa"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 #: src/features/system/handles.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3067,6 +3170,7 @@ msgstr "Nire sarbide-gakoa"
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/notifications.tsx
+#: src/features/user/sessions.tsx
 msgid "Name"
 msgstr "Izena"
 
@@ -3124,6 +3228,8 @@ msgstr "Sareak"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
@@ -3310,10 +3416,6 @@ msgstr "Ez da salaketarik ebatzi."
 msgid "No results found"
 msgstr "Ez da emaitzarik aurkitu"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "Ez da emaitzarik aurkitu."
-
 #: src/features/domains/index.tsx
 msgid "No routes configured"
 msgstr "Ez da ibilbiderik konfiguratu"
@@ -3356,6 +3458,7 @@ msgstr "Ikuspegirik ez"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3404,6 +3507,10 @@ msgstr "Konektatu gabe"
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Not found"
 msgstr "Ez da aurkitu"
+
+#: src/features/user/networks.tsx
+msgid "Not moved here yet"
+msgstr "Oraindik ez da hona ekarri"
 
 #: ../../../lib/web/src/components/ui/editable-field-row.tsx
 msgid "Not set"
@@ -3465,10 +3572,6 @@ msgstr "Zenbaki-formatua"
 msgid "Oldest queued message"
 msgstr "Ilarako mezurik zaharrena"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "Aktibatuta"
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
 msgstr "Hutsegitea! Ez da orria aurkitu!"
@@ -3487,7 +3590,6 @@ msgid "Open menu"
 msgstr "Ireki menua"
 
 #: ../../../lib/web/src/components/layout/top-bar.tsx
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "Ireki nabigazioa"
 
@@ -3498,6 +3600,10 @@ msgstr "Ireki aukera-ekintzak"
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Open selected card"
 msgstr "Ireki hautatutako txartela"
+
+#: src/features/domains/index.tsx
+msgid "Open to everyone"
+msgstr "Ireki denentzat"
 
 #: src/features/system/users.tsx
 msgid "Open user actions"
@@ -3537,6 +3643,11 @@ msgstr "Aukera-izena"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Options"
 msgstr "Aukerak"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "Laranja"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
@@ -3686,6 +3797,11 @@ msgctxt "block kind"
 msgid "Person"
 msgstr "Pertsona"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "Arrosa"
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -3724,6 +3840,10 @@ msgstr "Hobespenak"
 #: src/features/user/preferences.tsx
 msgid "Preferences reset to defaults"
 msgstr "Hobespenak lehenetsietara berrezarri dira"
+
+#: src/features/user/data.tsx
+msgid "Preparing your data"
+msgstr "Zure datuak prestatzen"
 
 #: src/features/system/handles.tsx
 #: src/features/system/users.tsx
@@ -3771,6 +3891,10 @@ msgstr "Prozesatzen…"
 #: src/features/user/networks.tsx
 msgid "Profile"
 msgstr "Profila"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "Galdera-aukera lehenetsira berrezarri da"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
@@ -3863,10 +3987,24 @@ msgstr "Grabazioak ez du audiorik"
 msgid "Recovery codes"
 msgstr "Berreskuratze-kodeak"
 
+#: src/features/user/login.tsx
+msgid "Recovery codes are turned off by the server administrator."
+msgstr "Berreskuratze-kodeak zerbitzariaren administratzaileak desgaitu ditu."
+
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Recovery key"
 msgstr "Berreskuratze-gakoa"
+
+#: src/features/user/networks.tsx
+msgid "Recovery key (unconfirmed)"
+msgstr "Berreskuratze-gakoa (berretsi gabea)"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "Gorria"
 
 #: src/features/domains/index.tsx
 msgid "Redirect"
@@ -3982,6 +4120,7 @@ msgstr "Oroigarria"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3996,12 +4135,6 @@ msgstr "Kendu"
 msgid "Remove (re-create on next notification)"
 msgstr "Kendu (berriro sortu hurrengo jakinarazpenean)"
 
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "Kendu {0} iragazkia"
-
 #: src/features/user/networks.tsx
 msgid "Remove {alias}"
 msgstr "Kendu {alias}"
@@ -4011,7 +4144,6 @@ msgid "Remove {labeler}"
 msgstr "Kendu {labeler}"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -4050,6 +4182,10 @@ msgstr "Kendu elementua"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Kendu esteka"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "Kendu kidea"
 
 #: src/features/system/users.tsx
 msgid "Remove suspension"
@@ -4103,10 +4239,11 @@ msgstr "{replacing}(r)en Matrix zerbitzariaren gakoa ordeztu?"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "Erantzun"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "Erantzun {0}-(r)i"
@@ -4145,9 +4282,11 @@ msgstr "Bidali mezua berriro"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Reserve"
 msgstr "Erreserbatu"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Reserve this handle?"
 msgstr "Erabiltzaile-izen hau erreserbatu?"
@@ -4221,6 +4360,8 @@ msgstr "Itzuli lehenetsira"
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Revoke"
 msgstr "Indargabetu"
 
@@ -4266,6 +4407,10 @@ msgstr "Pasahitz hau baliogabetu?"
 msgid "Revoke this sign-in?"
 msgstr "Saio-hasiera hau baliogabetu?"
 
+#: src/features/user/sessions.tsx
+msgid "Revoke this token?"
+msgstr "Token hau baliogabetu?"
+
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 msgid "Role"
@@ -4275,6 +4420,10 @@ msgstr "Rola"
 msgctxt "chat"
 msgid "Room"
 msgstr "Gela"
+
+#: src/features/user/networks.tsx
+msgid "Rotation key"
+msgstr "Errotazio-gakoa"
 
 #: src/features/domains/index.tsx
 msgid "Route created"
@@ -4306,12 +4455,9 @@ msgid "RSS access revoked"
 msgstr "RSS sarbidea ezeztatuta"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS jarioa"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS URLa arbelera kopiatu da"
 
 #. placeholder {0}: feed.name
 #: src/features/user/notifications.tsx
@@ -4359,12 +4505,10 @@ msgstr "Gorde kode hauek"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/combo-select.tsx
 msgid "Search"
 msgstr "Bilatu"
@@ -4562,6 +4706,7 @@ msgstr "Ezarpenak"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Share"
 msgstr "Partekatu"
 
@@ -4619,6 +4764,14 @@ msgstr "Saio-hasiera"
 msgid "Sign-in revoked"
 msgstr "Saio-hasiera baliogabetuta"
 
+#: src/features/user/networks.tsx
+msgid "Signing key"
+msgstr "Sinatzeko gakoa"
+
+#: src/features/user/networks.tsx
+msgid "Signing key (unconfirmed)"
+msgstr "Sinatzeko gakoa (berretsi gabea)"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Signing out..."
 msgstr "Saioa amaitzen..."
@@ -4627,6 +4780,11 @@ msgstr "Saioa amaitzen..."
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Single line of text only"
 msgstr "Lerro bakarreko testua soilik"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "Arbel-grisa"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
@@ -4803,6 +4961,11 @@ msgstr "Erretiratua"
 msgid "Target"
 msgstr "Helburua"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "Berde urdinxka"
+
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
 msgid "Tentative"
@@ -4866,6 +5029,10 @@ msgstr "Izen hori hartuta dago"
 msgid "That was too large to upload. Remove or shrink files and try again."
 msgstr "Handiegia zen igotzeko. Kendu edo txikitu fitxategiak eta saiatu berriro."
 
+#: src/features/user/login.tsx
+msgid "The authenticator app is turned off by the server administrator."
+msgstr "Autentifikatzaile aplikazioa zerbitzariaren administratzaileak desgaitu du."
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The camera is already in use"
 msgstr "Kamera dagoeneko erabiltzen ari da"
@@ -4889,6 +5056,10 @@ msgstr "Hasierako jarioa ezabatu da"
 #: src/features/user/networks.tsx
 msgid "The home feed is private"
 msgstr "Hasierako jarioa pribatua da"
+
+#: src/features/user/networks.tsx
+msgid "The identity directory did not confirm this key, but may be using it. Keep it, and make another later if the account still shows no recovery key."
+msgstr "Identitate-direktorioak ez du gako hau berretsi, baina agian erabiltzen ari da. Gorde ezazu, eta sortu beste bat geroago kontuak oraindik berreskuratze-gakorik erakusten ez badu."
 
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The microphone request was not answered"
@@ -5050,13 +5221,6 @@ msgstr "Nora"
 msgid "Toggle section"
 msgstr "Txandakatu atala"
 
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "Aldatu alboko barra"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
 msgstr "Txandakatu ikuspegi-aukerak"
@@ -5064,6 +5228,14 @@ msgstr "Txandakatu ikuspegi-aukerak"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 msgid "Toggle watched filter"
 msgstr "Txandakatu ikusitako iragazkia"
+
+#: src/features/user/sessions.tsx
+msgid "Token revoked"
+msgstr "Tokena baliogabetuta"
+
+#: src/features/user/sessions.tsx
+msgid "Tokens"
+msgstr "Tokenak"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Too many requests"
@@ -5123,10 +5295,6 @@ msgstr "TXT erregistroa ez da aurkitu"
 #: src/features/user/connected-accounts.tsx
 msgid "Type"
 msgstr "Mota"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "Idatzi komando bat edo bilatu"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5194,9 +5362,10 @@ msgstr "Unitateak"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5406,6 +5575,11 @@ msgstr "Ikusi eta editatu elementuaren xehetasunak"
 msgid "View controls"
 msgstr "Ikuspegi-kontrolak"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "Bioleta"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Nabigatzaile honek ez du ahots-grabazioa onartzen"
@@ -5422,7 +5596,6 @@ msgid "Watch"
 msgstr "Ikusi"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "Ikusten"
 
@@ -5447,6 +5620,11 @@ msgstr "Asteazkena"
 #: src/features/user/preferences.tsx
 msgid "Week starts on"
 msgstr "Astea hasten da:"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "Zuria"
 
 #: src/features/system/status.tsx
 #: src/features/system/status.tsx
@@ -5498,6 +5676,10 @@ msgstr "Erabiltzaile-izenen mugara iritsi zara"
 msgid "You won't be able to sign in with {0} anymore. Make sure you still have another way to log in."
 msgstr "Ezingo duzu {0}-rekin saioa hasi aurrerantzean. Ziurtatu beste modu bat duzula saioa hasteko."
 
+#: src/features/user/login.tsx
+msgid "You won't be able to sign in with {account} anymore. The account stays linked. Make sure you still have another way to log in."
+msgstr "Ezingo duzu {account}-rekin saioa hasi aurrerantzean. Kontuak lotuta jarraituko du. Ziurtatu beste modu bat duzula saioa hasteko."
+
 #: ../../../lib/web/src/components/restore-banner.tsx
 msgid "Your account was moved here from {source}. Until you delete it there, messages and notifications may reach both servers, some of your content keeps being served from the old server, and followers may take a few minutes to find you here."
 msgstr "Zure kontua {source}-etik hona mugitu da. Han ezabatu arte, mezuak eta jakinarazpenak bi zerbitzarietara irits daitezke, zure edukiaren zati bat zerbitzari zaharretik ematen jarraitzen du, eta jarraitzaileek minutu batzuk behar izan ditzakete zu hemen aurkitzeko."
@@ -5521,6 +5703,10 @@ msgstr "Zure datuak"
 #: src/features/user/data.tsx
 msgid "Your data is downloading"
 msgstr "Zure datuak deskargatzen ari dira"
+
+#: src/features/user/data.tsx
+msgid "Your data is ready to download"
+msgstr "Zure datuak deskargatzeko prest daude"
 
 #: src/features/user/data.tsx
 msgid "Your private keys are included, encrypted with this passphrase. Store it safely. You'll need it to restore."

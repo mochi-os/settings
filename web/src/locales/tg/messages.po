@@ -57,6 +57,7 @@ msgid "\"{0}\" will be unlinked. What was published through it stays on {1}."
 msgstr "Пайвасти \"{0}\" қатъ карда мешавад. Он чи тавассути он нашр шудааст, дар {1} боқӣ мемонад."
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "\"{address}\" will be yours on every network this server offers. A handle cannot be renamed; releasing it later removes its accounts and their followers."
 msgstr "\"{address}\" дар ҳар шабакае, ки ин сервер пешниҳод мекунад, аз они шумо мешавад. Тахаллусро иваз кардан мумкин нест; агар баъдтар онро озод кунед, ҳисобҳояш ва пайравони онҳо хориҷ карда мешаванд."
 
@@ -93,6 +94,7 @@ msgstr "(шумо)"
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-tree-view.tsx
 msgid "[not set]"
 msgstr "[таъин нашудааст]"
@@ -126,7 +128,7 @@ msgstr "{0, plural, one {# файл тағйир ёфт} other {# файл та�
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# натиҷа} other {# натиҷа}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -168,8 +170,8 @@ msgstr "{0} · пуш"
 msgid "{0} (development)"
 msgstr "{0} (тавсеа)"
 
-#. placeholder {0}: formatNumber(network.relay.accounts ?? 0)
-#. placeholder {1}: formatNumber(network.relay.limit)
+#. placeholder {0}: formatNumber(relay.accounts ?? 0)
+#. placeholder {1}: formatNumber(relay.limit)
 #: src/features/system/status.tsx
 msgid "{0} / {1} accounts"
 msgstr "{0} / {1} ҳисоб"
@@ -202,10 +204,6 @@ msgstr "{count, plural, one {{first}–{last} аз {total} тахаллус ни
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day}, аз {from} то {to}"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "Номи {entityLabel}"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -386,6 +384,7 @@ msgstr "Ҳисоб дар ҷои дигар"
 msgid "Account linked"
 msgstr "Ҳисоб пайваст шуд"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Account moved"
 msgstr "Ҳисоб кӯчонида шуд"
@@ -605,10 +604,6 @@ msgstr "Ҳамаи шарҳҳо"
 msgid "All day"
 msgstr "Тамоми рӯз"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "Ба ҳама иҷозат диҳед, ки {entityLabel}-ро ҷустуҷӯ кунанд"
-
 #: src/features/system/settings.tsx
 msgid "Allow new signups"
 msgstr "Иҷозати бақайдгирии нав"
@@ -629,6 +624,11 @@ msgstr "Иҷозати насби барномаҳо ба корбарон"
 msgid "Allowed"
 msgstr "Иҷозатдодашуда"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "Каҳрабоӣ"
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "Хатогӣ рух дод"
@@ -639,6 +639,7 @@ msgid "An unexpected error occurred"
 msgstr "Хатогии ғайричашмдошт рух дод"
 
 #: src/features/user/connected-accounts.tsx
+#: src/hooks/use-account.ts
 msgid "Android client"
 msgstr "Барномаи Android"
 
@@ -663,7 +664,12 @@ msgstr "Ҳар касе ки ворид шудааст"
 msgid "Anything subscribed to this feed will stop receiving it. You can copy a new URL afterwards."
 msgstr "Ҳама чизе, ки ба ин ҷараён обуна шудааст, гирифтани онро қатъ мекунад. Пас аз он шумо метавонед URL-и навро нусха бардоред."
 
+#: src/features/user/sessions.tsx
+msgid "Anything using it will no longer act as you."
+msgstr "Ҳеҷ чизе, ки онро истифода мебарад, дигар наметавонад аз номи шумо амал кунад."
+
 #: src/features/domains/index.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "App"
 msgstr "Барнома"
@@ -765,6 +771,7 @@ msgid "Automatic certificates"
 msgstr "Сертификатҳои худкор"
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Available"
 msgstr "Дастрас"
 
@@ -811,6 +818,11 @@ msgstr "Баннер навсозӣ шуд"
 msgid "Binary file not shown"
 msgstr "Файли дуӣ нишон дода намешавад"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "Сиёҳ"
+
 #: src/features/system/blocks.tsx
 #: src/features/system/reports.tsx
 #: src/features/user/networks.tsx
@@ -828,9 +840,12 @@ msgid "Block {0}?"
 msgstr "{0}-ро манъ кардан?"
 
 #: ../../../lib/web/src/components/member-list.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "{name}-ро манъ кардан"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "Манъ кардани аъзо"
 
 #: src/features/system/reports.tsx
 msgid "Block server {host}"
@@ -872,9 +887,18 @@ msgstr "Гузариш ба пайванди беэътимод манъ шуд"
 msgid "Blocks"
 msgstr "Блокҳо"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "Кабуд"
+
 #: src/features/system/settings.tsx
 msgid "Bluesky labellers"
 msgstr "Тамғагузорони Bluesky"
+
+#: src/features/system/status.tsx
+msgid "Bluesky relay"
+msgstr "Релеи Bluesky"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
@@ -932,10 +956,12 @@ msgstr "Камера дастрас нест"
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/login.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
@@ -1051,9 +1077,15 @@ msgstr "Файлро интихоб кунед"
 msgid "Choose language"
 msgstr "Забон интихоб кунед"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "Синф"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1063,10 +1095,6 @@ msgstr "Забон интихоб кунед"
 #: src/features/system/settings.tsx
 msgid "Clear"
 msgstr "Тоза кардан"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "Ҳамаро тоза кардан"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -1094,13 +1122,9 @@ msgstr "Ҳисобро бастан"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "Пӯшидани навигатсия"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "Панелро пӯшидан"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1235,10 +1259,6 @@ msgstr "Мундариҷа ёфт нашуд."
 msgid "Content not modified"
 msgstr "Мундариҷа тағйир дода нашуд"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "Маълумоти заминавӣ ва тафсилот."
-
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 #: src/features/user/networks.tsx
 msgid "Continue"
@@ -1263,6 +1283,7 @@ msgid "Copied"
 msgstr "Нусхабардорӣ шуд"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Ба буфер нусхабардорӣ шуд"
@@ -1304,6 +1325,10 @@ msgstr "Бастанро тағйир додан нашуд"
 msgid "Could not change the profile"
 msgstr "Профилро тағйир додан нашуд"
 
+#: src/features/user/networks.tsx
+msgid "Could not check the name"
+msgstr "Номро санҷида натавонист"
+
 #: src/features/user/close-account.tsx
 msgid "Could not close your account"
 msgstr "Бастани ҳисоби шумо имконнопазир буд"
@@ -1321,6 +1346,10 @@ msgstr "Рамзҳо нусхабардорӣ нашуданд. Онҳоро и�
 #: src/features/user/networks.tsx
 msgid "Could not create the account"
 msgstr "Ҳисобро эҷод карда натавонист"
+
+#: src/features/system/handles.tsx
+msgid "Could not give the handle"
+msgstr "Тахаллусро дода натавонист"
 
 #: src/hooks/use-oauth-result.ts
 msgid "Could not link account"
@@ -1343,6 +1372,7 @@ msgstr "Рамзро сохта натавонист"
 msgid "Could not make the recovery key"
 msgstr "Калиди барқарорсозиро эҷод карда натавонист"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Could not move the account"
 msgstr "Ҳисобро кӯчонидан нашуд"
@@ -1368,6 +1398,7 @@ msgstr "Тахаллусро захира карда натавонист"
 msgid "Could not resolve the report"
 msgstr "Гузоришро ҳал кардан нашуд"
 
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "Could not revoke"
 msgstr "Бозхонд карда натавонист"
@@ -1416,10 +1447,6 @@ msgstr "Бо он ҳисоб тасдиқ кардан имконнопазир 
 msgid "Create"
 msgstr "Эҷод кардан"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "Сохтани {entityLabel}"
-
 #: src/features/domains/index.tsx
 msgid "Create a TXT record for <0>{record}</0>"
 msgstr "Барои <0>{record}</0> сабти TXT эҷод кунед"
@@ -1442,6 +1469,7 @@ msgstr "Эҷоди корбар"
 #: src/features/user/networks.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Created"
 msgstr "Эҷодшуда"
 
@@ -1449,14 +1477,15 @@ msgstr "Эҷодшуда"
 msgid "Created {field}"
 msgstr "{field} сохта шуд"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "Ҷойгиршавии ҷорӣ"
-
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "Танзимшаванда"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "Осмонӣ"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -1662,10 +1691,6 @@ msgstr "Тавсиф"
 msgid "Destinations"
 msgstr "Ҳадафҳо"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "Панели тафсилот"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1781,6 +1806,8 @@ msgid "Does not match the required pattern"
 msgstr "Ба намунаи талабшуда мувофиқат намекунад"
 
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Domain"
 msgstr "Домен"
@@ -1801,6 +1828,7 @@ msgstr "Домен ё шахс барои бастан"
 msgid "Domain to block"
 msgstr "Домен барои бастан"
 
+#: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 msgid "Domain updated"
@@ -1827,6 +1855,7 @@ msgstr "Иҷро шуд"
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: src/features/user/data.tsx
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Download"
 msgstr "Боргирӣ"
 
@@ -1851,6 +1880,10 @@ msgstr "Mochi {latest}-ро боргирӣ кунед ва серверро аз
 #: src/features/user/data.tsx
 msgid "Download your data"
 msgstr "Маълумоти худро бор кунед"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "Такрор шуд аз ҷониби"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1921,6 +1954,7 @@ msgid "Edit view"
 msgstr "Таҳрири намуди намоиш"
 
 #: ../../../lib/web/src/features/accounts/types.ts
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
@@ -1988,6 +2022,7 @@ msgid "Expand sidebar"
 msgstr "Васеъ кардани панели канорӣ"
 
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Export failed"
 msgstr "Содирот нокомёб шуд"
 
@@ -2017,6 +2052,7 @@ msgid "Failed to add interest"
 msgstr "Илова кардани шавқ ба анҷом нарасид"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -2030,8 +2066,13 @@ msgstr "Эҷоди ваколатдиҳӣ ба анҷом нарасид"
 msgid "Failed to create domain"
 msgstr "Эҷоди домен ба анҷом нарасид"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "Эҷоди ашё ба анҷом нарасид"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Эҷоди пайванд ба анҷом нарасид"
 
@@ -2255,6 +2296,7 @@ msgstr "Навсозии пешфарз ба анҷом нарасид"
 
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/domains/index.tsx
 msgid "Failed to update domain"
 msgstr "Навсозии домен ба анҷом нарасид"
 
@@ -2436,6 +2478,15 @@ msgstr "ID-и муштарии GitHub"
 msgid "GitHub client secret"
 msgstr "Сирри муштарии GitHub"
 
+#: src/features/system/handles.tsx
+msgid "Give"
+msgstr "Додан"
+
+#: src/features/system/handles.tsx
+#: src/features/system/handles.tsx
+msgid "Give a handle"
+msgstr "Додани тахаллус"
+
 #: ../../../lib/web/src/features/errors/access-denied-error.tsx
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
@@ -2453,6 +2504,11 @@ msgstr "ID-и муштарии Google"
 msgid "Google client secret"
 msgstr "Сирри муштарии Google"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "Сабз"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
 msgstr "Гурӯҳ"
@@ -2466,6 +2522,8 @@ msgstr "Гурӯҳбандӣ аз рӯи"
 msgid "Group: {0}"
 msgstr "Гурӯҳ: {0}"
 
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Handle"
 msgstr "Тахаллус"
@@ -2474,6 +2532,10 @@ msgstr "Тахаллус"
 #: src/features/user/networks.tsx
 msgid "Handle actions"
 msgstr "Амалҳои тахаллус"
+
+#: src/features/system/handles.tsx
+msgid "Handle given"
+msgstr "Тахаллус дода шуд"
 
 #: src/features/user/networks.tsx
 msgid "Handle on {domain}"
@@ -2489,6 +2551,7 @@ msgid "Handle reserved"
 msgstr "Тахаллус захира шуд"
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/domains/index.tsx
 #: src/features/system/handles.tsx
 #: src/features/system/handles.tsx
 msgid "Handles"
@@ -2497,6 +2560,10 @@ msgstr "Тахаллусҳо"
 #: src/features/system/settings.tsx
 msgid "Handles each user may reserve"
 msgstr "Тахаллусҳое, ки ҳар корбар захира карда метавонад"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "Рамзи шонздаҳӣ"
 
 #: src/features/user/networks.tsx
 msgid "Hide from profile"
@@ -2557,6 +2624,8 @@ msgid "Hot"
 msgstr "Доғ"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "ID"
 
@@ -2643,6 +2712,11 @@ msgstr "Тафсилоти ашё"
 msgid "Just now"
 msgstr "Ҳозир"
 
+#: src/features/user/networks.tsx
+msgctxt "cryptographic"
+msgid "Key"
+msgstr "Калид"
+
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Миёнбурҳои клавиатура"
@@ -2727,6 +2801,7 @@ msgstr "Муваффақияти охирин"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Last used"
 msgstr "Бори охирин истифода шуд"
 
@@ -2743,6 +2818,10 @@ msgstr "Ҳуқуқӣ"
 msgid "Letters and digits only, starting with a letter, 3 to 20 characters"
 msgstr "Танҳо ҳарфҳо ва рақамҳо, бо ҳарф оғоз шавад, аз 3 то 20 аломат"
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "Танҳо ҳарфҳо, рақамҳо, дефисҳо ва зерхатҳо"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "Танҳо ҳарфҳо, рақамҳо, фосилаҳо, дефисҳо ва хатҳои каҷ"
@@ -2751,10 +2830,10 @@ msgstr "Танҳо ҳарфҳо, рақамҳо, фосилаҳо, дефисҳ�
 msgid "Light"
 msgstr "Равшан"
 
-#: ../../../lib/web/src/components/options-menu.tsx
 #: src/features/user/networks.tsx
+msgctxt "verb"
 msgid "Link"
-msgstr "Пайванд"
+msgstr "Пайваст кардан"
 
 #: src/features/user/login.tsx
 msgid "Link account"
@@ -2774,6 +2853,8 @@ msgid "Linked accounts"
 msgstr "Ҳисобҳои пайвастшуда"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Пайвандҳо"
@@ -2943,6 +3024,7 @@ msgid "Members"
 msgstr "Аъзоҳо"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "Меню"
 
@@ -3013,6 +3095,11 @@ msgstr "Душанбе"
 msgid "Month"
 msgstr "Моҳ"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "Амалҳои бештар"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Имконоти бештар"
@@ -3027,6 +3114,17 @@ msgstr "Ҳисоби Bluesky-ро ба ин ҷо интиқол диҳед"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
+msgid "Move here"
+msgstr "Ба ин ҷо интиқол диҳед"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "Интиқол ба"
+
+#: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Move to another account"
 msgstr "Кӯчонидан ба ҳисоби дигар"
 
@@ -3038,6 +3136,10 @@ msgstr "Кӯчонида шуд"
 #: src/features/user/networks.tsx
 msgid "Moved to {0}"
 msgstr "Ба {0} кӯчонида шуд"
+
+#: src/features/user/networks.tsx
+msgid "Moving here"
+msgstr "Ба ин ҷо кӯчида истодааст"
 
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
@@ -3059,6 +3161,7 @@ msgstr "Калиди дастрасии ман"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 #: src/features/system/handles.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3067,6 +3170,7 @@ msgstr "Калиди дастрасии ман"
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/notifications.tsx
+#: src/features/user/sessions.tsx
 msgid "Name"
 msgstr "Ном"
 
@@ -3124,6 +3228,8 @@ msgstr "Шабакаҳо"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
@@ -3310,10 +3416,6 @@ msgstr "Ягон гузориш ҳал нашудааст."
 msgid "No results found"
 msgstr "Натиҷае ёфт нашуд"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "Ягон натиҷа ёфт нашуд."
-
 #: src/features/domains/index.tsx
 msgid "No routes configured"
 msgstr "Ягон масир танзим нашудааст"
@@ -3356,6 +3458,7 @@ msgstr "Ягон намоиш нест"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3404,6 +3507,10 @@ msgstr "Пайваст нашуда"
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Not found"
 msgstr "Ёфт нашуд"
+
+#: src/features/user/networks.tsx
+msgid "Not moved here yet"
+msgstr "Ҳанӯз ба ин ҷо интиқол дода нашудааст"
 
 #: ../../../lib/web/src/components/ui/editable-field-row.tsx
 msgid "Not set"
@@ -3465,10 +3572,6 @@ msgstr "Формати рақам"
 msgid "Oldest queued message"
 msgstr "Кӯҳнатарин паёми дар навбат"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "Фаъол"
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
 msgstr "Эҳ! Саҳифа ёфт нашуд!"
@@ -3487,7 +3590,6 @@ msgid "Open menu"
 msgstr "Кушодани меню"
 
 #: ../../../lib/web/src/components/layout/top-bar.tsx
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "Кушодани навигатсия"
 
@@ -3498,6 +3600,10 @@ msgstr "Кушодани амалҳои вариант"
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Open selected card"
 msgstr "Кушодани корти интихобшуда"
+
+#: src/features/domains/index.tsx
+msgid "Open to everyone"
+msgstr "Барои ҳама кушодан"
 
 #: src/features/system/users.tsx
 msgid "Open user actions"
@@ -3537,6 +3643,11 @@ msgstr "Номи вариант"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Options"
 msgstr "Вариантҳо"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "Норинҷӣ"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
@@ -3686,6 +3797,11 @@ msgctxt "block kind"
 msgid "Person"
 msgstr "Шахс"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "Гулобӣ"
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -3724,6 +3840,10 @@ msgstr "Афзалиятҳо"
 #: src/features/user/preferences.tsx
 msgid "Preferences reset to defaults"
 msgstr "Афзалиятҳо ба нобаёнӣ барқарор шуданд"
+
+#: src/features/user/data.tsx
+msgid "Preparing your data"
+msgstr "Маълумоти шумо омода карда мешавад"
 
 #: src/features/system/handles.tsx
 #: src/features/system/users.tsx
@@ -3771,6 +3891,10 @@ msgstr "Коркард шуда истодааст…"
 #: src/features/user/networks.tsx
 msgid "Profile"
 msgstr "Профил"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "Дархост ба нобаёнӣ барқарор шуд"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
@@ -3863,10 +3987,24 @@ msgstr "Сабт садо надорад"
 msgid "Recovery codes"
 msgstr "Рамзҳои барқарорсозӣ"
 
+#: src/features/user/login.tsx
+msgid "Recovery codes are turned off by the server administrator."
+msgstr "Рамзҳои барқарорсозӣ аз ҷониби маъмури сервер хомӯш карда шудаанд."
+
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Recovery key"
 msgstr "Калиди барқарорсозӣ"
+
+#: src/features/user/networks.tsx
+msgid "Recovery key (unconfirmed)"
+msgstr "Калиди барқарорсозӣ (тасдиқнашуда)"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "Сурх"
 
 #: src/features/domains/index.tsx
 msgid "Redirect"
@@ -3982,6 +4120,7 @@ msgstr "Ёдоварӣ"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3996,12 +4135,6 @@ msgstr "Хориҷ кардан"
 msgid "Remove (re-create on next notification)"
 msgstr "Хориҷ кардан (дар огоҳиномаи навбатӣ аз нав эҷод кардан)"
 
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "Хориҷ кардани филтри {0}"
-
 #: src/features/user/networks.tsx
 msgid "Remove {alias}"
 msgstr "Хориҷ кардани {alias}"
@@ -4011,7 +4144,6 @@ msgid "Remove {labeler}"
 msgstr "Хориҷ кардани {labeler}"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -4050,6 +4182,10 @@ msgstr "Хориҷ кардани ашё"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Истинодро тоза кунед"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "Хориҷ кардани аъзо"
 
 #: src/features/system/users.tsx
 msgid "Remove suspension"
@@ -4103,10 +4239,11 @@ msgstr "Калиди сервери Matrix барои {replacing} иваз ка�
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "Ҷавоб"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "Ҷавоб ба {0}"
@@ -4145,9 +4282,11 @@ msgstr "Мактубро дубора фиристед"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Reserve"
 msgstr "Захира кардан"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Reserve this handle?"
 msgstr "Ин тахаллус захира карда шавад?"
@@ -4221,6 +4360,8 @@ msgstr "Бозгардонидан ба нобаёнӣ"
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Revoke"
 msgstr "Бозхонд кардан"
 
@@ -4266,6 +4407,10 @@ msgstr "Ин рамзро бозхонд кунед?"
 msgid "Revoke this sign-in?"
 msgstr "Ин воридшавиро бозхонд кунед?"
 
+#: src/features/user/sessions.tsx
+msgid "Revoke this token?"
+msgstr "Ин токенро бозхонд кунед?"
+
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 msgid "Role"
@@ -4275,6 +4420,10 @@ msgstr "Нақш"
 msgctxt "chat"
 msgid "Room"
 msgstr "Ҳуҷра"
+
+#: src/features/user/networks.tsx
+msgid "Rotation key"
+msgstr "Калиди ротатсия"
 
 #: src/features/domains/index.tsx
 msgid "Route created"
@@ -4306,12 +4455,9 @@ msgid "RSS access revoked"
 msgstr "Дастрасии RSS бозхонд карда шуд"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "Фиди RSS"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "URL-и RSS ба буфер нусха карда шуд"
 
 #. placeholder {0}: feed.name
 #: src/features/user/notifications.tsx
@@ -4359,12 +4505,10 @@ msgstr "Захираи ин рамзҳо"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/combo-select.tsx
 msgid "Search"
 msgstr "Ҷустуҷӯ"
@@ -4562,6 +4706,7 @@ msgstr "Танзимот"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Share"
 msgstr "Мубодила"
 
@@ -4619,6 +4764,14 @@ msgstr "Воридшавӣ"
 msgid "Sign-in revoked"
 msgstr "Воридшавӣ бозхонд шуд"
 
+#: src/features/user/networks.tsx
+msgid "Signing key"
+msgstr "Калиди имзо"
+
+#: src/features/user/networks.tsx
+msgid "Signing key (unconfirmed)"
+msgstr "Калиди имзо (тасдиқнашуда)"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Signing out..."
 msgstr "Аз ҳисоб баромадан..."
@@ -4627,6 +4780,11 @@ msgstr "Аз ҳисоб баромадан..."
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Single line of text only"
 msgstr "Танҳо як сатри матн"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "Хокистарии шиферӣ"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
@@ -4803,6 +4961,11 @@ msgstr "Боздошташуда"
 msgid "Target"
 msgstr "Ҳадаф"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "Кабуди сабзтоб"
+
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
 msgid "Tentative"
@@ -4866,6 +5029,10 @@ msgstr "Ин ном аллакай гирифта шудааст"
 msgid "That was too large to upload. Remove or shrink files and try again."
 msgstr "Барои боркунӣ хеле калон буд. Файлҳоро тоза кунед ё хурд кунед ва аз нав кӯшиш кунед."
 
+#: src/features/user/login.tsx
+msgid "The authenticator app is turned off by the server administrator."
+msgstr "Барномаи аутентификатор аз ҷониби маъмури сервер хомӯш карда шудааст."
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The camera is already in use"
 msgstr "Камера аллакай истифода мешавад"
@@ -4889,6 +5056,10 @@ msgstr "Фиди асосӣ нест карда шудааст"
 #: src/features/user/networks.tsx
 msgid "The home feed is private"
 msgstr "Фиди асосӣ хусусӣ аст"
+
+#: src/features/user/networks.tsx
+msgid "The identity directory did not confirm this key, but may be using it. Keep it, and make another later if the account still shows no recovery key."
+msgstr "Феҳристи шахсиятҳо ин калидро тасдиқ накард, аммо шояд онро истифода барад. Онро нигоҳ доред ва агар ҳисоб ҳоло ҳам ягон калиди барқарорсозӣ нишон надиҳад, баъдтар дигареро эҷод кунед."
 
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The microphone request was not answered"
@@ -5050,13 +5221,6 @@ msgstr "Ба куҷо"
 msgid "Toggle section"
 msgstr "Гузориши қисмат"
 
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "Панели канориро иваз кардан"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
 msgstr "Тағйир додани имконоти намоиш"
@@ -5064,6 +5228,14 @@ msgstr "Тағйир додани имконоти намоиш"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 msgid "Toggle watched filter"
 msgstr "Тағйир додани филтри назоратшаванда"
+
+#: src/features/user/sessions.tsx
+msgid "Token revoked"
+msgstr "Токен бозхонд шуд"
+
+#: src/features/user/sessions.tsx
+msgid "Tokens"
+msgstr "Токенҳо"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Too many requests"
@@ -5123,10 +5295,6 @@ msgstr "Сабти TXT ёфт нашуд"
 #: src/features/user/connected-accounts.tsx
 msgid "Type"
 msgstr "Намуд"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "Фармонеро чоп кунед ё ҷустуҷӯ кунед"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5194,9 +5362,10 @@ msgstr "Воҳидҳо"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5406,6 +5575,11 @@ msgstr "Тафсилоти ҷузъро дидан ва таҳрир карда�
 msgid "View controls"
 msgstr "Назоратҳои намоиш"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "Бунафш"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Сабти овоз дар ин браузер дастгирӣ намешавад"
@@ -5422,7 +5596,6 @@ msgid "Watch"
 msgstr "Назорат"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "Назорат шуда"
 
@@ -5447,6 +5620,11 @@ msgstr "Чоршанбе"
 #: src/features/user/preferences.tsx
 msgid "Week starts on"
 msgstr "Ҳафта оғоз мешавад дар"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "Сафед"
 
 #: src/features/system/status.tsx
 #: src/features/system/status.tsx
@@ -5498,6 +5676,10 @@ msgstr "Шумо ба ҳадди тахаллусҳои худ расидед"
 msgid "You won't be able to sign in with {0} anymore. Make sure you still have another way to log in."
 msgstr "Шумо дигар наметавонед бо {0} ворид шавед. Боварӣ ҳосил кунед, ки шумо ҳанӯз ягон роҳи дигари вуруд доред."
 
+#: src/features/user/login.tsx
+msgid "You won't be able to sign in with {account} anymore. The account stays linked. Make sure you still have another way to log in."
+msgstr "Шумо дигар наметавонед бо {account} ворид шавед. Ҳисоб пайваст боқӣ мемонад. Боварӣ ҳосил кунед, ки шумо ҳанӯз ягон роҳи дигари вуруд доред."
+
 #: ../../../lib/web/src/components/restore-banner.tsx
 msgid "Your account was moved here from {source}. Until you delete it there, messages and notifications may reach both servers, some of your content keeps being served from the old server, and followers may take a few minutes to find you here."
 msgstr "Ҳисоби шумо аз {source} ба ин ҷо интиқол дода шуд. То он гоҳ, ки онро дар он ҷо нест накунед, паёмҳо ва огоҳиҳо метавонанд ба ҳарду сервер расанд, қисмати муайяни мазмуни шумо аз сервери кӯҳна хизмат медиҳад ва пайравон метавонанд чанд дақиқа вақт барои ёфтани шумо дар ин ҷо сарф кунанд."
@@ -5521,6 +5703,10 @@ msgstr "Маълумоти шумо"
 #: src/features/user/data.tsx
 msgid "Your data is downloading"
 msgstr "Маълумоти шумо боргирӣ мешавад"
+
+#: src/features/user/data.tsx
+msgid "Your data is ready to download"
+msgstr "Маълумоти шумо барои боргирӣ омода аст"
 
 #: src/features/user/data.tsx
 msgid "Your private keys are included, encrypted with this passphrase. Store it safely. You'll need it to restore."

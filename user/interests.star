@@ -4,6 +4,22 @@
 # This file is part of Mochi, licensed under the GNU AGPL v3 with the
 # Mochi Application Interface Exception - see license.txt and license-exception.md.
 
+# development(name, default) -> value: what a test sets for name on a
+# development server (mochi.development.value); default everywhere else, and
+# on a core from before it.
+def development(name, default):
+    return mochi.development.value(name, default) if hasattr(mochi, "development") else default
+
+# qid_search(label, language) -> list or None: mochi.qid.search, or None, as
+# Wikidata not answering, for a label a test names in "fail/wikidata" on a
+# development server: "*" for every label, else those starting with one of
+# its space-separated words, in any case.
+def qid_search(label, language):
+    failing = development("fail/wikidata", "")
+    if failing and (failing == "*" or any([label.lower().startswith(word.lower()) for word in failing.split()])):
+        return None
+    return mochi.qid.search(label, language)
+
 # Language for QID labels, matching the language core writes the summary in.
 # "auto" and unset mean detect-from-browser, which this API cannot do, so
 # English. A private-use part ("en-x-pseudo") is dropped: the label lookup
@@ -83,7 +99,11 @@ def action_interests_search(a):
         a.error.label(400, "errors.query_too_short")
         return
 
-    results = mochi.qid.search(query, interests_language(a))
+    results = qid_search(query, interests_language(a))
+    if results == None:
+        # Wikidata did not answer: the term may still have matches.
+        a.error.label(503, "errors.search_unavailable")
+        return
     a.json({"results": results})
 
 # Force regenerate interest summary

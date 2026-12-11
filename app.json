@@ -5,7 +5,7 @@
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
 
 {
-	"version": "4.2",
+	"version": "4.5",
 	"label": "app.name",
 	"paths": ["settings"],
 
@@ -27,7 +27,7 @@
 		"networks.star",
 		"notifications.star"
 	],
-	"require": {"version": {"minimum": "2.0.16"}},
+	"require": {"version": {"minimum": "2.0.26"}},
 
 	"icons": [
 		{"action": "", "label": "app.name", "file": "images/icon.svg"}
@@ -43,7 +43,8 @@
 		"-/user/account/close": {"function": "action_user_account_close"},
 		"-/user/account/code": {"function": "action_user_account_code"},
 		"-/user/account/code/verify": {"function": "action_user_account_code_verify"},
-		"-/user/account/export/download": {"function": "action_user_account_export_download", "public": true, "read": true},
+		"-/user/account/export/download": {"function": "action_user_account_export_download", "public": true, "read": true}, // asset-ok: a download the top window navigates to with its session
+		"-/user/account/export/status": {"function": "action_user_account_export_status", "read": true},
 		"-/user/account/identity": {"function": "action_user_account_identity", "read": true},
 		"-/user/account/identity/update": {"function": "action_user_account_identity_update"},
 		"-/user/account/sessions": {"function": "action_user_account_sessions", "read": true},
@@ -113,6 +114,7 @@
 		"-/system/networks": {"function": "action_system_networks", "read": true},
 		"-/system/handles/list": {"function": "action_system_handles_list", "read": true},
 		"-/system/handles/release": {"function": "action_system_handles_release"},
+		"-/system/handles/give": {"function": "action_system_handles_give"},
 		"-/system/networks/key/replace": {"function": "action_system_networks_key_replace"},
 		"-/system/accounts/takedown": {"function": "action_system_account_takedown"},
 		"-/system/reports/list": {"function": "action_system_reports_list", "read": true},
@@ -129,9 +131,9 @@
 		"-/system/document/set": {"function": "action_system_document_set"},
 
 		"-/document/get": {"function": "action_document_get", "public": true},
-		"document/rules": {"file": "web/dist/index.html"},
-		"document/terms": {"file": "web/dist/index.html"},
-		"document/privacy": {"file": "web/dist/index.html"},
+		"document/rules": {"file": "web/dist/index.html", "public": true},
+		"document/terms": {"file": "web/dist/index.html", "public": true},
+		"document/privacy": {"file": "web/dist/index.html", "public": true},
 
 		"-/system/update": {"function": "action_system_update", "read": true},
 		"-/system/update/install": {"function": "action_system_update_install"},
@@ -163,13 +165,11 @@
 
 		"-/accounts/providers": {"function": "action_accounts_providers", "read": true},
 		"-/accounts/list": {"function": "action_accounts_list", "read": true},
-		"-/accounts/get": {"function": "action_accounts_get", "read": true},
 		"-/accounts/add": {"function": "action_accounts_add"},
 		"-/accounts/update": {"function": "action_accounts_update"},
 		"-/accounts/remove": {"function": "action_accounts_remove"},
 		"-/accounts/verify": {"function": "action_accounts_verify"},
 		"-/accounts/test": {"function": "action_accounts_test"},
-		"-/accounts/vapid": {"function": "action_accounts_vapid"},
 		"-/accounts/default": {"function": "action_accounts_default"},
 
 		"-/notifications/categories": {"function": "action_notifications_categories", "read": true},

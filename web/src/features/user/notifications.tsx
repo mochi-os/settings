@@ -711,12 +711,20 @@ function CategoryDeleteDialog({
   onDeleted: () => void | Promise<void>
 }) {
   const { t } = useLingui()
-  const others = sortCategories(categories.filter((c) => c.id !== category.id))
+  // The default's notifications go to a category that can take the default
+  // from it: never "No notifications", which the server refuses.
+  const others = sortCategories(
+    categories.filter(
+      (c) => c.id !== category.id && (category.default !== 1 || c.id !== '0')
+    )
+  )
   const preferred =
     others.find((c) => c.default === 1) ??
     others.find((c) => c.id !== '0') ??
     others[0]
-  const [target, setTarget] = useState<string>(String(preferred?.id ?? '0'))
+  const [target, setTarget] = useState<string>(
+    preferred ? String(preferred.id) : ''
+  )
   const [deleting, setDeleting] = useState(false)
 
   const run = async () => {
@@ -752,6 +760,7 @@ function CategoryDeleteDialog({
       confirmText={t`Delete`}
       icon={<Trash2 className='size-4' />}
       destructive
+      disabled={!target}
       isLoading={deleting}
       handleConfirm={run}
     >

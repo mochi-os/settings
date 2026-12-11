@@ -19,19 +19,22 @@ def action_system_networks_key_replace(a):
     servers fetch the new one, and what the old one signed stays verifiable."""
     if not require_admin(a):
         return
-    if not mochi.user.session.reauthenticate(a.input("token", "")):
-        a.error.label(400, "errors.reauthentication_required")
-        return
     domain = a.input("domain", "")
     matrix = (mochi.server.networks().get("networks") or {}).get("matrix") or {}
     if not domain or domain not in [k.get("domain") for k in matrix.get("keys") or []]:
         a.error.label(404, "errors.domain_not_found")
         return
+    # After the check, since the proof is spent either way.
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        a.error.label(400, "errors.reauthentication_required")
+        return
     a.json({"key": mochi.server.key.replace(domain)})
 
 def action_system_handles_list(a):
     """A page of the handles on the server a search matches, with their
-    holders, how many it matches and the server's domains."""
+    holders, how many it matches, the server's domains and whether the core
+    can give one to another user (mochi.handle.give is newer than the
+    minimum core)."""
     if not require_admin(a):
         return
     limit = parse_int(a.input("limit"), 25)
@@ -46,18 +49,58 @@ def action_system_handles_list(a):
         "handles": mochi.handle.registry(search=search, limit=limit, offset=offset),
         "count": mochi.handle.count(search=search),
         "domains": mochi.handle.domains(),
+        "give": hasattr(mochi.handle, "give"),
     })
 
 def action_system_handles_release(a):
-    """Release any handle: its accounts and the names under it go with it."""
+    """Release any handle: its accounts and the names under it go with it.
+    Step-up gated, as the administrator's other destructive actions are."""
     if not require_admin(a):
         return
     name = a.input("name", "")
     if not name:
         a.error.label(400, "errors.handle_is_required")
         return
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        a.error.label(400, "errors.reauthentication_required")
+        return
     mochi.handle.release(name, domain=a.input("domain", ""))
     a.json({"released": True})
+
+# The label each reason core gives for refusing a gift answers with.
+HANDLE_GIVE_REFUSALS = {
+    "unknown": "errors.user_not_found",
+    "suspended": "errors.user_suspended",
+    "inactive": "errors.user_inactive",
+    "domain": "errors.domain_not_found",
+    "invalid": "errors.handle_invalid",
+    "blocked": "errors.handle_blocked",
+    "protected": "errors.handle_protected",
+    "taken": "errors.handle_taken",
+    "parent": "errors.handle_parent",
+}
+
+def action_system_handles_give(a):
+    """Give a handle on one of the server's domains to another user, named by
+    username: they hold it as if they had reserved it."""
+    if not require_admin(a):
+        return
+    if not hasattr(mochi.handle, "give"):
+        return a.error.label(501, "errors.giving_unavailable")
+    username = a.input("username", "").strip()
+    name = a.input("name", "").strip()
+    domain = a.input("domain", "").strip()
+    if not username:
+        return a.error.label(400, "errors.missing_username")
+    if not name:
+        return a.error.label(400, "errors.handle_is_required")
+    if not domain:
+        return a.error.label(400, "errors.missing_domain")
+    given = mochi.handle.give(name, domain, username)
+    if not given.get("given"):
+        reason = given.get("reason", "")
+        return a.error.label(404 if reason == "unknown" else 400, HANDLE_GIVE_REFUSALS.get(reason, "errors.handle_unavailable"))
+    a.json(given)
 
 def action_system_account_takedown(a):
     """Take a hosted Bluesky account down, or restore it: taken down, its

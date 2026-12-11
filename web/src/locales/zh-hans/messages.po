@@ -57,6 +57,7 @@ msgid "\"{0}\" will be unlinked. What was published through it stays on {1}."
 msgstr "“{0}”将被解除关联。通过它发布的内容仍保留在 {1} 上。"
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "\"{address}\" will be yours on every network this server offers. A handle cannot be renamed; releasing it later removes its accounts and their followers."
 msgstr "“{address}”将在此服务器提供的每个网络上归你所有。用户识别符无法重命名；以后释放它会移除其账户及这些账户的关注者。"
 
@@ -66,15 +67,15 @@ msgstr "（当前）"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "(edited)"
-msgstr "(已编辑)"
+msgstr "（已编辑）"
 
 #: src/features/system/settings.tsx
 msgid "(empty)"
-msgstr "(空)"
+msgstr "（空）"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "(expand)"
-msgstr "(展开)"
+msgstr "（展开）"
 
 #. placeholder {0}: file.oldPath
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -88,8 +89,9 @@ msgstr "（无标题）"
 
 #: ../../../lib/web/src/components/member-list.tsx
 msgid "(you)"
-msgstr "(你)"
+msgstr "（你）"
 
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
@@ -126,7 +128,7 @@ msgstr "{0, plural, one {# 个文件已更改} other {# 个文件已更改}}"
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# 个结果} other {# 个结果}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -166,10 +168,10 @@ msgstr "{0} · 推送"
 #: src/features/system/settings.tsx
 #: src/features/user/display.tsx
 msgid "{0} (development)"
-msgstr "{0} (开发中)"
+msgstr "{0}（开发中）"
 
-#. placeholder {0}: formatNumber(network.relay.accounts ?? 0)
-#. placeholder {1}: formatNumber(network.relay.limit)
+#. placeholder {0}: formatNumber(relay.accounts ?? 0)
+#. placeholder {1}: formatNumber(relay.limit)
 #: src/features/system/status.tsx
 msgid "{0} / {1} accounts"
 msgstr "{0} / {1} 个账户"
@@ -202,10 +204,6 @@ msgstr "{count, plural, other {显示 {total} 个用户识别符中的 {first}�
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day} {from} 至 {to}"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "{entityLabel}名称"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -337,7 +335,7 @@ msgstr "举报对象"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Absolute (date and time)"
-msgstr "绝对(日期和时间)"
+msgstr "绝对（日期和时间）"
 
 #: src/features/system/reports.tsx
 msgctxt "report category"
@@ -386,6 +384,7 @@ msgstr "其他位置的账户"
 msgid "Account linked"
 msgstr "账户已关联"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Account moved"
 msgstr "账户已迁移"
@@ -605,10 +604,6 @@ msgstr "全部评论"
 msgid "All day"
 msgstr "全天"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "允许任何人搜索{entityLabel}"
-
 #: src/features/system/settings.tsx
 msgid "Allow new signups"
 msgstr "允许新用户注册"
@@ -629,6 +624,11 @@ msgstr "允许用户安装应用"
 msgid "Allowed"
 msgstr "已允许"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "琥珀色"
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "发生错误"
@@ -639,6 +639,7 @@ msgid "An unexpected error occurred"
 msgstr "发生意外错误"
 
 #: src/features/user/connected-accounts.tsx
+#: src/hooks/use-account.ts
 msgid "Android client"
 msgstr "Android 客户端"
 
@@ -663,7 +664,12 @@ msgstr "任何已登录的人"
 msgid "Anything subscribed to this feed will stop receiving it. You can copy a new URL afterwards."
 msgstr "订阅此源的一切都将停止接收。之后你可以复制新的网址。"
 
+#: src/features/user/sessions.tsx
+msgid "Anything using it will no longer act as you."
+msgstr "任何使用它的程序都将无法再代表你操作。"
+
 #: src/features/domains/index.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "App"
 msgstr "应用"
@@ -688,31 +694,31 @@ msgstr "使用此密码登录 {0} 的应用将被退出登录。"
 #. placeholder {0}: deleteTarget?.name
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 msgid "Are you sure you want to delete \"{0}\"?"
-msgstr "确定要删除 \"{0}\" 吗?"
+msgstr "确定要删除 \"{0}\" 吗？"
 
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Are you sure you want to delete \"{title}\"? This action cannot be undone."
-msgstr "确定要删除 \"{title}\" 吗?此操作无法撤销。"
+msgstr "确定要删除 \"{title}\" 吗？此操作无法撤销。"
 
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 msgid "Are you sure you want to delete the \"{name}\" column? This cannot be undone."
-msgstr "确定要删除列 \"{name}\" 吗?此操作无法撤销。"
+msgstr "确定要删除列 \"{name}\" 吗？此操作无法撤销。"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Are you sure you want to delete this comment? This will also delete all replies."
-msgstr "确定要删除此评论吗?这将同时删除所有回复。"
+msgstr "确定要删除此评论吗？这将同时删除所有回复。"
 
 #: ../../../lib/web/src/components/sign-out-dialog.tsx
 msgid "Are you sure you want to log out? You will need to log in again to access your account."
-msgstr "确定要退出登录吗?你需要重新登录才能访问账户。"
+msgstr "确定要退出登录吗？你需要重新登录才能访问账户。"
 
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "Are you sure you want to resign?"
-msgstr "确定要认输吗?"
+msgstr "确定要认输吗？"
 
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "Are you sure you want to resign? {opponentName} will win the game."
-msgstr "确定要认输吗?{opponentName} 将赢得比赛。"
+msgstr "确定要认输吗？{opponentName} 将赢得比赛。"
 
 #: ../../../lib/web/src/components/ui/sort-direction-button.tsx
 msgid "Ascending"
@@ -765,6 +771,7 @@ msgid "Automatic certificates"
 msgstr "自动获取证书"
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Available"
 msgstr "可用"
 
@@ -811,6 +818,11 @@ msgstr "已更新横幅"
 msgid "Binary file not shown"
 msgstr "未显示二进制文件"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "黑色"
+
 #: src/features/system/blocks.tsx
 #: src/features/system/reports.tsx
 #: src/features/user/networks.tsx
@@ -828,9 +840,12 @@ msgid "Block {0}?"
 msgstr "屏蔽 {0}？"
 
 #: ../../../lib/web/src/components/member-list.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "屏蔽{name}"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "屏蔽成员"
 
 #: src/features/system/reports.tsx
 msgid "Block server {host}"
@@ -872,9 +887,18 @@ msgstr "已阻止跳转到不可信链接"
 msgid "Blocks"
 msgstr "阻止"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "蓝色"
+
 #: src/features/system/settings.tsx
 msgid "Bluesky labellers"
 msgstr "Bluesky 标记者"
+
+#: src/features/system/status.tsx
+msgid "Bluesky relay"
+msgstr "Bluesky 中继"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
@@ -932,10 +956,12 @@ msgstr "相机不可用"
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/login.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
@@ -1051,9 +1077,15 @@ msgstr "选择文件"
 msgid "Choose language"
 msgstr "选择语言"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "类"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1063,10 +1095,6 @@ msgstr "选择语言"
 #: src/features/system/settings.tsx
 msgid "Clear"
 msgstr "清除"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "全部清除"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -1094,13 +1122,9 @@ msgstr "关闭账户"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "关闭导航"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "关闭面板"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1166,7 +1190,7 @@ msgstr "评论"
 #. placeholder {0}: data.comments.count || 0
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Comments ({0})"
-msgstr "评论 ({0})"
+msgstr "评论（{0}）"
 
 #: src/features/user/networks.tsx
 msgid "Communities"
@@ -1235,10 +1259,6 @@ msgstr "未找到内容。"
 msgid "Content not modified"
 msgstr "内容未修改"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "上下文信息和详情。"
-
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 #: src/features/user/networks.tsx
 msgid "Continue"
@@ -1263,6 +1283,7 @@ msgid "Copied"
 msgstr "已复制"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "已复制到剪贴板"
@@ -1304,6 +1325,10 @@ msgstr "无法更改屏蔽"
 msgid "Could not change the profile"
 msgstr "无法更改个人资料"
 
+#: src/features/user/networks.tsx
+msgid "Could not check the name"
+msgstr "无法检查名称"
+
 #: src/features/user/close-account.tsx
 msgid "Could not close your account"
 msgstr "无法关闭你的账户"
@@ -1322,6 +1347,10 @@ msgstr "无法复制代码。请手动选择并复制。"
 msgid "Could not create the account"
 msgstr "无法创建账户"
 
+#: src/features/system/handles.tsx
+msgid "Could not give the handle"
+msgstr "无法分配用户识别符"
+
 #: src/hooks/use-oauth-result.ts
 msgid "Could not link account"
 msgstr "无法关联账户"
@@ -1333,7 +1362,7 @@ msgstr "无法关联账户"
 
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
-msgstr "无法加载此文档,请稍后重试。"
+msgstr "无法加载此文档，请稍后重试。"
 
 #: src/features/user/networks.tsx
 msgid "Could not make the password"
@@ -1343,6 +1372,7 @@ msgstr "无法生成密码"
 msgid "Could not make the recovery key"
 msgstr "无法创建恢复密钥"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Could not move the account"
 msgstr "无法迁移账户"
@@ -1368,6 +1398,7 @@ msgstr "无法预留用户识别符"
 msgid "Could not resolve the report"
 msgstr "无法处理该举报"
 
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "Could not revoke"
 msgstr "无法撤销"
@@ -1416,10 +1447,6 @@ msgstr "无法使用该账户进行验证。请重试。"
 msgid "Create"
 msgstr "创建"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "创建{entityLabel}"
-
 #: src/features/domains/index.tsx
 msgid "Create a TXT record for <0>{record}</0>"
 msgstr "为 <0>{record}</0> 创建 TXT 记录"
@@ -1442,6 +1469,7 @@ msgstr "创建用户"
 #: src/features/user/networks.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Created"
 msgstr "已创建"
 
@@ -1449,14 +1477,15 @@ msgstr "已创建"
 msgid "Created {field}"
 msgstr "已创建{field}"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "当前位置"
-
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "自定义"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "青色"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -1549,7 +1578,7 @@ msgstr "删除"
 #. placeholder {0}: category.display ?? category.label
 #: src/features/user/notifications.tsx
 msgid "Delete \"{0}\"?"
-msgstr "删除 \"{0}\" 吗?"
+msgstr "删除 \"{0}\" 吗？"
 
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 msgid "Delete attachment"
@@ -1570,7 +1599,7 @@ msgstr "删除委派"
 
 #: src/features/domains/index.tsx
 msgid "Delete delegation?"
-msgstr "删除委派吗?"
+msgstr "删除委派吗？"
 
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
@@ -1579,7 +1608,7 @@ msgstr "删除域名"
 
 #: src/features/domains/index.tsx
 msgid "Delete domain?"
-msgstr "删除域名吗?"
+msgstr "删除域名吗？"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
@@ -1611,7 +1640,7 @@ msgstr "删除通行密钥"
 
 #: src/features/user/login.tsx
 msgid "Delete passkey?"
-msgstr "删除通行密钥吗?"
+msgstr "删除通行密钥吗？"
 
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
@@ -1620,7 +1649,7 @@ msgstr "删除路由"
 
 #: src/features/domains/index.tsx
 msgid "Delete route?"
-msgstr "删除路由吗?"
+msgstr "删除路由吗？"
 
 #: src/features/system/users.tsx
 msgid "Delete user"
@@ -1628,7 +1657,7 @@ msgstr "删除用户"
 
 #: src/features/system/users.tsx
 msgid "Delete user?"
-msgstr "删除用户吗?"
+msgstr "删除用户吗？"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Delete view"
@@ -1661,10 +1690,6 @@ msgstr "描述"
 #: src/features/user/notifications.tsx
 msgid "Destinations"
 msgstr "目的地"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "详情面板"
 
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1708,7 +1733,7 @@ msgstr "禁用"
 
 #: src/features/user/login.tsx
 msgid "Disable authenticator?"
-msgstr "禁用身份验证器?"
+msgstr "禁用身份验证器？"
 
 #: src/features/domains/index.tsx
 #: src/features/system/settings.tsx
@@ -1728,7 +1753,7 @@ msgstr "放弃更改？"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
 msgid "Discard draft?"
-msgstr "放弃草稿?"
+msgstr "放弃草稿？"
 
 #: ../../../lib/web/src/lib/chat-ui.ts
 #: ../../../lib/web/src/lib/chat-ui.ts
@@ -1781,6 +1806,8 @@ msgid "Does not match the required pattern"
 msgstr "与所需的模式不匹配"
 
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Domain"
 msgstr "域名"
@@ -1801,6 +1828,7 @@ msgstr "要屏蔽的域名或个人"
 msgid "Domain to block"
 msgstr "要屏蔽的域名"
 
+#: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 msgid "Domain updated"
@@ -1827,6 +1855,7 @@ msgstr "完成"
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: src/features/user/data.tsx
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Download"
 msgstr "下载"
 
@@ -1851,6 +1880,10 @@ msgstr "下载 Mochi {latest} 并重启服务器"
 #: src/features/user/data.tsx
 msgid "Download your data"
 msgstr "下载您的数据"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "被以下重复"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1921,6 +1954,7 @@ msgid "Edit view"
 msgstr "编辑视图"
 
 #: ../../../lib/web/src/features/accounts/types.ts
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
@@ -1946,7 +1980,7 @@ msgstr "结束早于开始"
 
 #: ../../../lib/web/src/components/banner-section.tsx
 msgid "Enter banner text (markdown supported)"
-msgstr "请输入横幅文本(支持 markdown)"
+msgstr "请输入横幅文本（支持 markdown）"
 
 #: src/features/user/data.tsx
 msgid "Enter or generate a passphrase"
@@ -1988,6 +2022,7 @@ msgid "Expand sidebar"
 msgstr "展开侧边栏"
 
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Export failed"
 msgstr "导出失败"
 
@@ -2017,6 +2052,7 @@ msgid "Failed to add interest"
 msgstr "添加兴趣失败"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -2030,8 +2066,13 @@ msgstr "创建委托失败"
 msgid "Failed to create domain"
 msgstr "创建域名失败"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "创建条目失败"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "创建链接失败"
 
@@ -2255,6 +2296,7 @@ msgstr "更新默认值失败"
 
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/domains/index.tsx
 msgid "Failed to update domain"
 msgstr "更新域名失败"
 
@@ -2426,7 +2468,7 @@ msgstr "生成密码短语"
 
 #: src/features/user/login.tsx
 msgid "Generate?"
-msgstr "生成?"
+msgstr "生成？"
 
 #: src/features/system/settings.tsx
 msgid "GitHub client ID"
@@ -2435,6 +2477,15 @@ msgstr "GitHub 客户端 ID"
 #: src/features/system/settings.tsx
 msgid "GitHub client secret"
 msgstr "GitHub 客户端密钥"
+
+#: src/features/system/handles.tsx
+msgid "Give"
+msgstr "分配"
+
+#: src/features/system/handles.tsx
+#: src/features/system/handles.tsx
+msgid "Give a handle"
+msgstr "分配用户识别符"
 
 #: ../../../lib/web/src/features/errors/access-denied-error.tsx
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
@@ -2453,6 +2504,11 @@ msgstr "Google 客户端 ID"
 msgid "Google client secret"
 msgstr "Google 客户端密钥"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "绿色"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
 msgstr "群组"
@@ -2466,6 +2522,8 @@ msgstr "分组方式"
 msgid "Group: {0}"
 msgstr "群组：{0}"
 
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Handle"
 msgstr "用户识别符"
@@ -2474,6 +2532,10 @@ msgstr "用户识别符"
 #: src/features/user/networks.tsx
 msgid "Handle actions"
 msgstr "用户识别符操作"
+
+#: src/features/system/handles.tsx
+msgid "Handle given"
+msgstr "用户识别符已分配"
 
 #: src/features/user/networks.tsx
 msgid "Handle on {domain}"
@@ -2489,6 +2551,7 @@ msgid "Handle reserved"
 msgstr "用户识别符已预留"
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/domains/index.tsx
 #: src/features/system/handles.tsx
 #: src/features/system/handles.tsx
 msgid "Handles"
@@ -2497,6 +2560,10 @@ msgstr "用户识别符"
 #: src/features/system/settings.tsx
 msgid "Handles each user may reserve"
 msgstr "每位用户可预留的用户识别符数量"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "十六进制代码"
 
 #: src/features/user/networks.tsx
 msgid "Hide from profile"
@@ -2557,6 +2624,8 @@ msgid "Hot"
 msgstr "热门"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "ID"
 
@@ -2643,6 +2712,11 @@ msgstr "条目详情"
 msgid "Just now"
 msgstr "刚刚"
 
+#: src/features/user/networks.tsx
+msgctxt "cryptographic"
+msgid "Key"
+msgstr "密钥"
+
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "键盘快捷键"
@@ -2727,6 +2801,7 @@ msgstr "上次成功"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Last used"
 msgstr "最后使用"
 
@@ -2743,6 +2818,10 @@ msgstr "法律"
 msgid "Letters and digits only, starting with a letter, 3 to 20 characters"
 msgstr "仅限字母和数字，以字母开头，3 到 20 个字符"
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "仅限字母、数字、连字符和下划线"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "仅限字母、数字、空格、连字符和斜杠"
@@ -2751,10 +2830,10 @@ msgstr "仅限字母、数字、空格、连字符和斜杠"
 msgid "Light"
 msgstr "浅色"
 
-#: ../../../lib/web/src/components/options-menu.tsx
 #: src/features/user/networks.tsx
+msgctxt "verb"
 msgid "Link"
-msgstr "链接"
+msgstr "关联"
 
 #: src/features/user/login.tsx
 msgid "Link account"
@@ -2774,6 +2853,8 @@ msgid "Linked accounts"
 msgstr "已关联的账户"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "链接"
@@ -2820,7 +2901,7 @@ msgstr "退出登录"
 
 #: ../../../lib/web/src/hooks/use-logout.ts
 msgid "Logged out (with errors)"
-msgstr "已退出登录(存在错误)"
+msgstr "已退出登录（存在错误）"
 
 #: ../../../lib/web/src/hooks/use-logout.ts
 msgid "Logged out successfully"
@@ -2943,6 +3024,7 @@ msgid "Members"
 msgstr "成员"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "菜单"
 
@@ -3013,6 +3095,11 @@ msgstr "星期一"
 msgid "Month"
 msgstr "月"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "更多操作"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "更多选项"
@@ -3027,6 +3114,17 @@ msgstr "将 Bluesky 账号迁移到这里"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
+msgid "Move here"
+msgstr "迁移到这里"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "移动到"
+
+#: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Move to another account"
 msgstr "迁移到其他账户"
 
@@ -3038,6 +3136,10 @@ msgstr "已移动"
 #: src/features/user/networks.tsx
 msgid "Moved to {0}"
 msgstr "已迁移至 {0}"
+
+#: src/features/user/networks.tsx
+msgid "Moving here"
+msgstr "正在迁移到这里"
 
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
@@ -3059,6 +3161,7 @@ msgstr "我的通行密钥"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 #: src/features/system/handles.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3067,6 +3170,7 @@ msgstr "我的通行密钥"
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/notifications.tsx
+#: src/features/user/sessions.tsx
 msgid "Name"
 msgstr "名称"
 
@@ -3124,6 +3228,8 @@ msgstr "网络"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
@@ -3310,10 +3416,6 @@ msgstr "没有已处理的举报。"
 msgid "No results found"
 msgstr "未找到结果"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "未找到结果。"
-
 #: src/features/domains/index.tsx
 msgid "No routes configured"
 msgstr "未配置路由"
@@ -3328,7 +3430,7 @@ msgstr "未找到时区。"
 
 #: ../../../lib/web/src/components/notification-category-button.tsx
 msgid "No topic record yet — try again after the next notification."
-msgstr "暂无主题记录,请在下次通知后重试。"
+msgstr "暂无主题记录，请在下次通知后重试。"
 
 #: src/features/user/notifications.tsx
 msgid "No topics yet"
@@ -3356,6 +3458,7 @@ msgstr "无浏览量"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3404,6 +3507,10 @@ msgstr "未连接"
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Not found"
 msgstr "未找到"
+
+#: src/features/user/networks.tsx
+msgid "Not moved here yet"
+msgstr "尚未迁移到这里"
 
 #: ../../../lib/web/src/components/ui/editable-field-row.tsx
 msgid "Not set"
@@ -3465,13 +3572,9 @@ msgstr "数字格式"
 msgid "Oldest queued message"
 msgstr "队列中最早的消息"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "开启"
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
-msgstr "抱歉!页面未找到!"
+msgstr "抱歉！页面未找到！"
 
 #: src/features/system/reports.tsx
 msgctxt "reports"
@@ -3487,7 +3590,6 @@ msgid "Open menu"
 msgstr "打开菜单"
 
 #: ../../../lib/web/src/components/layout/top-bar.tsx
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "打开导航"
 
@@ -3498,6 +3600,10 @@ msgstr "打开选项操作"
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Open selected card"
 msgstr "打开选中的卡片"
+
+#: src/features/domains/index.tsx
+msgid "Open to everyone"
+msgstr "向所有人开放"
 
 #: src/features/system/users.tsx
 msgid "Open user actions"
@@ -3537,6 +3643,11 @@ msgstr "选项名称"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Options"
 msgstr "选项"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "橙色"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
@@ -3655,7 +3766,7 @@ msgstr "路径不被允许。您只能在以下路径下添加路由：{0}"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Pattern (regex)"
-msgstr "模式(正则表达式)"
+msgstr "模式（正则表达式）"
 
 #: src/features/system/status.tsx
 msgid "Peer"
@@ -3685,6 +3796,11 @@ msgstr "人员"
 msgctxt "block kind"
 msgid "Person"
 msgstr "个人"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "粉色"
 
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
@@ -3724,6 +3840,10 @@ msgstr "偏好设置"
 #: src/features/user/preferences.tsx
 msgid "Preferences reset to defaults"
 msgstr "偏好已重置为默认值"
+
+#: src/features/user/data.tsx
+msgid "Preparing your data"
+msgstr "正在准备您的数据"
 
 #: src/features/system/handles.tsx
 #: src/features/system/users.tsx
@@ -3771,6 +3891,10 @@ msgstr "处理中…"
 #: src/features/user/networks.tsx
 msgid "Profile"
 msgstr "个人资料"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "提示词已重置为默认"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
@@ -3847,7 +3971,7 @@ msgstr "推荐"
 
 #: ../../../lib/web/src/lib/chat-ui.ts
 msgid "Reconnecting ({retries})..."
-msgstr "正在重新连接 ({retries})..."
+msgstr "正在重新连接（{retries}）..."
 
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Recording failed. Please try again."
@@ -3863,10 +3987,24 @@ msgstr "录音没有声音"
 msgid "Recovery codes"
 msgstr "恢复码"
 
+#: src/features/user/login.tsx
+msgid "Recovery codes are turned off by the server administrator."
+msgstr "恢复码已被服务器管理员关闭。"
+
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Recovery key"
 msgstr "恢复密钥"
+
+#: src/features/user/networks.tsx
+msgid "Recovery key (unconfirmed)"
+msgstr "恢复密钥（未确认）"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "红色"
 
 #: src/features/domains/index.tsx
 msgid "Redirect"
@@ -3892,7 +4030,7 @@ msgstr "重新生成摘要"
 
 #: src/features/user/login.tsx
 msgid "Regenerate?"
-msgstr "重新生成?"
+msgstr "重新生成？"
 
 #: src/features/user/login.tsx
 msgid "Register"
@@ -3909,11 +4047,11 @@ msgstr "关联"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Relative (5m, 3h, 2d)"
-msgstr "相对时间(5分钟、3小时、2天)"
+msgstr "相对时间（5分钟、3小时、2天）"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Relative within 24 hours, else absolute"
-msgstr "24 小时内显示相对时间,否则显示绝对时间"
+msgstr "24 小时内显示相对时间，否则显示绝对时间"
 
 #. placeholder {0}: formatNumber(budget.hour.used)
 #. placeholder {1}: formatNumber(budget.hour.limit)
@@ -3982,6 +4120,7 @@ msgstr "提醒"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3994,13 +4133,7 @@ msgstr "移除"
 #: src/features/user/notifications.tsx
 #: src/features/user/notifications.tsx
 msgid "Remove (re-create on next notification)"
-msgstr "移除(下次通知时重新创建)"
-
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "移除 {0} 筛选"
+msgstr "移除（下次通知时重新创建）"
 
 #: src/features/user/networks.tsx
 msgid "Remove {alias}"
@@ -4011,7 +4144,6 @@ msgid "Remove {labeler}"
 msgstr "移除 {labeler}"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -4031,11 +4163,11 @@ msgstr "移除「{0}」的访问规则？"
 
 #: ../../../lib/web/src/features/access/access-list.tsx
 msgid "Remove access?"
-msgstr "移除访问权限?"
+msgstr "移除访问权限？"
 
 #: src/features/user/connected-accounts.tsx
 msgid "Remove account?"
-msgstr "移除账户?"
+msgstr "移除账户？"
 
 #: ../../../lib/web/src/components/post-tags.tsx
 #: ../../../lib/web/src/components/post-tags.tsx
@@ -4050,6 +4182,10 @@ msgstr "移除条目"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "移除链接"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "移除成员"
 
 #: src/features/system/users.tsx
 msgid "Remove suspension"
@@ -4099,14 +4235,15 @@ msgstr "替换密钥？"
 
 #: src/features/system/status.tsx
 msgid "Replace the Matrix server key for {replacing}?"
-msgstr "要替换 {replacing} 的 Matrix 服务器密钥吗?"
+msgstr "要替换 {replacing} 的 Matrix 服务器密钥吗？"
 
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "回复"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "回复 {0}"
@@ -4145,9 +4282,11 @@ msgstr "重新发送邮件"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Reserve"
 msgstr "预留"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Reserve this handle?"
 msgstr "预留此用户识别符？"
@@ -4160,11 +4299,11 @@ msgstr "重置"
 
 #: src/features/user/display.tsx
 msgid "Reset display?"
-msgstr "重置显示?"
+msgstr "重置显示？"
 
 #: src/features/user/preferences.tsx
 msgid "Reset preferences?"
-msgstr "重置偏好设置?"
+msgstr "重置偏好设置？"
 
 #: src/features/system/settings.tsx
 #: src/features/system/settings.tsx
@@ -4179,7 +4318,7 @@ msgstr "重置为默认"
 
 #: src/features/system/settings.tsx
 msgid "Reset to default?"
-msgstr "重置为默认?"
+msgstr "重置为默认？"
 
 #: src/features/user/display.tsx
 #: src/features/user/preferences.tsx
@@ -4192,7 +4331,7 @@ msgstr "认输"
 
 #: ../../../lib/web/src/components/game/game-end-dialogs.tsx
 msgid "Resign game?"
-msgstr "认输?"
+msgstr "认输？"
 
 #: ../../../lib/web/src/components/ui/sidebar.tsx
 msgid "Resize sidebar"
@@ -4221,6 +4360,8 @@ msgstr "恢复为默认"
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Revoke"
 msgstr "撤销"
 
@@ -4232,7 +4373,7 @@ msgstr "撤销访问权限"
 
 #: src/features/user/connected-accounts.tsx
 msgid "Revoke access?"
-msgstr "撤销访问权限?"
+msgstr "撤销访问权限？"
 
 #: src/features/system/users.tsx
 msgid "Revoke all"
@@ -4244,7 +4385,7 @@ msgstr "撤销所有会话"
 
 #: src/features/system/users.tsx
 msgid "Revoke all sessions?"
-msgstr "撤销所有会话吗?"
+msgstr "撤销所有会话吗？"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Revoke RSS access?"
@@ -4256,7 +4397,7 @@ msgstr "撤销会话"
 
 #: src/features/user/sessions.tsx
 msgid "Revoke session?"
-msgstr "撤销会话?"
+msgstr "撤销会话？"
 
 #: src/features/user/sessions.tsx
 msgid "Revoke this password?"
@@ -4265,6 +4406,10 @@ msgstr "撤销此密码？"
 #: src/features/user/sessions.tsx
 msgid "Revoke this sign-in?"
 msgstr "撤销此登录？"
+
+#: src/features/user/sessions.tsx
+msgid "Revoke this token?"
+msgstr "撤销此令牌？"
 
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
@@ -4275,6 +4420,10 @@ msgstr "角色"
 msgctxt "chat"
 msgid "Room"
 msgstr "房间"
+
+#: src/features/user/networks.tsx
+msgid "Rotation key"
+msgstr "轮换密钥"
 
 #: src/features/domains/index.tsx
 msgid "Route created"
@@ -4306,12 +4455,9 @@ msgid "RSS access revoked"
 msgstr "已撤销 RSS 访问权限"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS 订阅源"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS URL 已复制到剪贴板"
 
 #. placeholder {0}: feed.name
 #: src/features/user/notifications.tsx
@@ -4359,12 +4505,10 @@ msgstr "保存这些代码"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/combo-select.tsx
 msgid "Search"
 msgstr "搜索"
@@ -4468,7 +4612,7 @@ msgstr "选择上一张卡片"
 #. placeholder {0}: getSelectedName()
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Selected: <0>{0}</0>"
-msgstr "已选择: <0>{0}</0>"
+msgstr "已选择：<0>{0}</0>"
 
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
 msgid "Send again"
@@ -4562,6 +4706,7 @@ msgstr "设置"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Share"
 msgstr "分享"
 
@@ -4619,6 +4764,14 @@ msgstr "登录"
 msgid "Sign-in revoked"
 msgstr "登录已撤销"
 
+#: src/features/user/networks.tsx
+msgid "Signing key"
+msgstr "签名密钥"
+
+#: src/features/user/networks.tsx
+msgid "Signing key (unconfirmed)"
+msgstr "签名密钥（未确认）"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Signing out..."
 msgstr "正在退出..."
@@ -4627,6 +4780,11 @@ msgstr "正在退出..."
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Single line of text only"
 msgstr "仅限单行文本"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "石板灰"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
@@ -4721,7 +4879,7 @@ msgstr "暂停用户"
 #: src/features/system/reports.tsx
 #: src/features/system/users.tsx
 msgid "Suspend user?"
-msgstr "暂停用户吗?"
+msgstr "暂停用户吗？"
 
 #: src/features/system/reports.tsx
 #: src/features/system/users.tsx
@@ -4803,6 +4961,11 @@ msgstr "已下架"
 msgid "Target"
 msgstr "目标"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "蓝绿色"
+
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
 msgid "Tentative"
@@ -4866,6 +5029,10 @@ msgstr "该名称已被占用"
 msgid "That was too large to upload. Remove or shrink files and try again."
 msgstr "文件太大，无法上传。请移除或缩小文件后重试。"
 
+#: src/features/user/login.tsx
+msgid "The authenticator app is turned off by the server administrator."
+msgstr "身份验证器应用已被服务器管理员关闭。"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The camera is already in use"
 msgstr "相机已在使用中"
@@ -4889,6 +5056,10 @@ msgstr "主信息流已被删除"
 #: src/features/user/networks.tsx
 msgid "The home feed is private"
 msgstr "主信息流为私密"
+
+#: src/features/user/networks.tsx
+msgid "The identity directory did not confirm this key, but may be using it. Keep it, and make another later if the account still shows no recovery key."
+msgstr "身份目录未确认此密钥，但可能正在使用它。请保留此密钥；如果账户之后仍显示无恢复密钥，请再创建一个。"
 
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The microphone request was not answered"
@@ -4999,11 +5170,11 @@ msgstr "这将删除路径\"{0}\"的路由。"
 
 #: src/features/system/settings.tsx
 msgid "This will reset \"{settingNameLabel}\" to its default (empty)."
-msgstr "这将把“{settingNameLabel}”重置为默认值(空)。"
+msgstr "这将把“{settingNameLabel}”重置为默认值（空）。"
 
 #: src/features/system/settings.tsx
 msgid "This will reset \"{settingNameLabel}\" to its default value ({defaultLabel})."
-msgstr "这将把“{settingNameLabel}”重置为默认值({defaultLabel})。"
+msgstr "这将把“{settingNameLabel}”重置为默认值（{defaultLabel}）。"
 
 #: src/features/user/display.tsx
 msgid "This will reset display settings to their default values."
@@ -5050,13 +5221,6 @@ msgstr "到"
 msgid "Toggle section"
 msgstr "展开/折叠区块"
 
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "切换侧边栏"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
 msgstr "切换视图选项"
@@ -5064,6 +5228,14 @@ msgstr "切换视图选项"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 msgid "Toggle watched filter"
 msgstr "切换已关注筛选"
+
+#: src/features/user/sessions.tsx
+msgid "Token revoked"
+msgstr "令牌已撤销"
+
+#: src/features/user/sessions.tsx
+msgid "Tokens"
+msgstr "令牌"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Too many requests"
@@ -5123,10 +5295,6 @@ msgstr "未找到 TXT 记录"
 #: src/features/user/connected-accounts.tsx
 msgid "Type"
 msgstr "类型"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "输入命令或搜索"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5194,9 +5362,10 @@ msgstr "单位"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5226,7 +5395,7 @@ msgstr "解除提供商关联"
 
 #: src/features/user/login.tsx
 msgid "Unlink provider?"
-msgstr "解除提供方关联?"
+msgstr "解除提供方关联？"
 
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/networks.tsx
@@ -5342,7 +5511,7 @@ msgstr "使用内置默认"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Variables: {variables}"
-msgstr "变量:{variables}"
+msgstr "变量：{variables}"
 
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
 msgid "Verification code"
@@ -5406,6 +5575,11 @@ msgstr "查看并编辑条目详情"
 msgid "View controls"
 msgstr "视图控制"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "紫罗兰色"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "此浏览器不支持语音录制"
@@ -5422,7 +5596,6 @@ msgid "Watch"
 msgstr "关注"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "已关注"
 
@@ -5447,6 +5620,11 @@ msgstr "星期三"
 #: src/features/user/preferences.tsx
 msgid "Week starts on"
 msgstr "每周起始日"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "白色"
 
 #: src/features/system/status.tsx
 #: src/features/system/status.tsx
@@ -5498,6 +5676,10 @@ msgstr "你的用户识别符数量已达上限"
 msgid "You won't be able to sign in with {0} anymore. Make sure you still have another way to log in."
 msgstr "您将无法再使用 {0} 登录。确保您仍有其他登录方式。"
 
+#: src/features/user/login.tsx
+msgid "You won't be able to sign in with {account} anymore. The account stays linked. Make sure you still have another way to log in."
+msgstr "您将无法再使用 {account} 登录。该账户仍保持关联。确保您仍有其他登录方式。"
+
 #: ../../../lib/web/src/components/restore-banner.tsx
 msgid "Your account was moved here from {source}. Until you delete it there, messages and notifications may reach both servers, some of your content keeps being served from the old server, and followers may take a few minutes to find you here."
 msgstr "您的账户已从 {source} 迁移至此。在您于那里删除之前，消息和通知可能会同时到达两个服务器，您的部分内容仍会从旧服务器提供，关注者可能需要几分钟才能在此找到您。"
@@ -5521,6 +5703,10 @@ msgstr "您的数据"
 #: src/features/user/data.tsx
 msgid "Your data is downloading"
 msgstr "您的数据正在下载"
+
+#: src/features/user/data.tsx
+msgid "Your data is ready to download"
+msgstr "您的数据已可下载"
 
 #: src/features/user/data.tsx
 msgid "Your private keys are included, encrypted with this passphrase. Store it safely. You'll need it to restore."

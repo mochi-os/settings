@@ -59,6 +59,7 @@ import {
   Users,
   X,
 } from 'lucide-react'
+import { useStepUp } from '@/lib/use-step-up'
 import {
   useDomainsData,
   useCreateDomain,
@@ -393,18 +394,32 @@ function EditRouteDialog({
     )
   }, [method, target, priority, enabled, route])
 
+  // The route's own target stays a choice where the list lacks it - a
+  // delegate's entity, an app since removed - so the select shows it and,
+  // being required, does not refuse to submit for want of a selection.
+  const choices = method === 'app' ? apps : entities
+  const current =
+    method === route.method &&
+    route.target !== '' &&
+    !choices?.some((choice) => choice.id === route.target)
+      ? { id: route.target, name: route.target_name || route.target }
+      : null
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!routeDirty) {
       setOpen(false)
       return
     }
+    // The method and target go only when changed, so a target left alone is
+    // never part of the save.
+    const moved = method !== route.method || target !== route.target
     updateRoute.mutate(
       {
         domain: route.domain,
         path: route.path,
-        method,
-        target,
+        ...(method !== route.method ? { method } : {}),
+        ...(moved ? { target } : {}),
         priority: parseInt(priority, 10),
         enabled,
       },
@@ -489,6 +504,9 @@ function EditRouteDialog({
                   <option value='' disabled className='text-muted-foreground'>
                     <Trans>Select an app</Trans>
                   </option>
+                  {current && (
+                    <option value={current.id}>{current.name}</option>
+                  )}
                   {apps?.map((app) => (
                     <option key={app.id} value={app.id}>
                       {app.name}
@@ -506,6 +524,9 @@ function EditRouteDialog({
                   <option value='' disabled className='text-muted-foreground'>
                     <Trans>Select an entity</Trans>
                   </option>
+                  {current && (
+                    <option value={current.id}>{current.name}</option>
+                  )}
                   {entities?.map((entity) => (
                     <option key={entity.id} value={entity.id}>
                       {entity.name}
@@ -591,27 +612,33 @@ function AddDelegationDialog({
   } | null>(null)
   const [showResults, setShowResults] = useState(false)
   const createDelegation = useCreateDelegation()
+  const stepUp = useStepUp()
   const { data: searchResults, isLoading: isSearching } =
     useUserSearch(searchQuery)
 
+  // A delegation hands a path of the hostname to another account, so it
+  // takes a step-up, whose proof the request spends.
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!selectedUser) return
-    createDelegation.mutate(
-      { domain, path, owner: selectedUser.uid },
-      {
-        onSuccess: () => {
-          toast.success(t`Delegation created`)
-          setOpen(false)
-          setPath('')
-          setSearchQuery('')
-          setSelectedUser(null)
-          onSuccess()
-        },
-        onError: (error: unknown) => {
-          toast.error(getErrorMessage(error, t`Failed to create delegation`))
-        },
-      }
+    const owner = selectedUser.uid
+    stepUp.request((token) =>
+      createDelegation.mutate(
+        { domain, path, owner, token },
+        {
+          onSuccess: () => {
+            toast.success(t`Delegation created`)
+            setOpen(false)
+            setPath('')
+            setSearchQuery('')
+            setSelectedUser(null)
+            onSuccess()
+          },
+          onError: (error: unknown) => {
+            toast.error(getErrorMessage(error, t`Failed to create delegation`))
+          },
+        }
+      )
     )
   }
 
@@ -719,6 +746,7 @@ function AddDelegationDialog({
             </Button>
           </ResponsiveDialogFooter>
         </form>
+        {stepUp.dialog}
       </ResponsiveDialogContent>
     </ResponsiveDialog>
   )
@@ -751,37 +779,39 @@ function RouteRow({
         {route.enabled ? <Trans>Enabled</Trans> : <Trans>Disabled</Trans>}
       </TableCell>
       <TableCell className='text-end'>
-        <div className='flex justify-end gap-1'>
-          <EditRouteDialog route={route} onSuccess={onUpdate} />
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant='ghost'
-                size='icon'
-                className='h-8 w-8'
-                loading={isDeleting}
-                icon={<Trash2 className='h-4 w-4' />}
-                aria-label={t`Delete route`}
-                onClick={() => setShowDeleteDialog(true)}
-              ></Button>
-            </TooltipTrigger>
-            <TooltipContent>{t`Delete route`}</TooltipContent>
-          </Tooltip>
-          <ConfirmDialog
-            open={showDeleteDialog}
-            onOpenChange={setShowDeleteDialog}
-            title={t`Delete route?`}
-            desc={t`This will remove the route for path "${route.path || '/'}".`}
-            confirmText={t`Delete`}
-            icon={<Trash2 className='size-4' />}
-            destructive
-            handleConfirm={() => {
-              onDelete()
-              setShowDeleteDialog(false)
-            }}
-            isLoading={isDeleting}
-          />
-        </div>
+        {route.manageable && (
+          <div className='flex justify-end gap-1'>
+            <EditRouteDialog route={route} onSuccess={onUpdate} />
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  variant='ghost'
+                  size='icon'
+                  className='h-8 w-8'
+                  loading={isDeleting}
+                  icon={<Trash2 className='h-4 w-4' />}
+                  aria-label={t`Delete route`}
+                  onClick={() => setShowDeleteDialog(true)}
+                ></Button>
+              </TooltipTrigger>
+              <TooltipContent>{t`Delete route`}</TooltipContent>
+            </Tooltip>
+            <ConfirmDialog
+              open={showDeleteDialog}
+              onOpenChange={setShowDeleteDialog}
+              title={t`Delete route?`}
+              desc={t`This will remove the route for path "${route.path || '/'}".`}
+              confirmText={t`Delete`}
+              icon={<Trash2 className='size-4' />}
+              destructive
+              handleConfirm={() => {
+                onDelete()
+                setShowDeleteDialog(false)
+              }}
+              isLoading={isDeleting}
+            />
+          </div>
+        )}
       </TableCell>
     </TableRow>
   )
@@ -898,6 +928,25 @@ function DomainDetails({
       return
     }
     setTls(checked)
+  }
+
+  // A domain the server set up because someone connected through it offers
+  // no handles until a route at / gives it an owner or an administrator opens
+  // it to everyone.
+  const openable =
+    !!domain.automatic &&
+    !!data &&
+    !data.routes.some((route) => route.path === '/' || route.path === '')
+
+  const handleOpen = () => {
+    updateDomain.mutate(
+      { domain: domain.domain, automatic: false },
+      {
+        onSuccess: () => toast.success(t`Domain updated`),
+        onError: (error) =>
+          toast.error(getErrorMessage(error, t`Failed to update domain`)),
+      }
+    )
   }
 
   const handleDeleteRoute = (path: string) => {
@@ -1047,6 +1096,19 @@ function DomainDetails({
                   loading={updateDomain.isPending}
                 />
               </FieldRow>
+              {openable && (
+                <FieldRow label={t`Handles`}>
+                  <Button
+                    size='sm'
+                    variant='outline'
+                    loading={updateDomain.isPending}
+                    icon={<Users className='me-2 h-4 w-4' />}
+                    onClick={handleOpen}
+                  >
+                    <Trans>Open to everyone</Trans>
+                  </Button>
+                </FieldRow>
+              )}
             </div>
           )}
 
@@ -1225,23 +1287,31 @@ export function Domains() {
   const { t } = useLingui()
   usePageTitle(t`Domains`)
   const { data, isLoading, error, refetch } = useDomainsData()
+  const { formatNumber } = useFormat()
   const deleteDomain = useDeleteDomain()
+  const stepUp = useStepUp()
   const [deletingDomain, setDeletingDomain] = useState<string | null>(null)
 
-  const handleDelete = (domain: string) => {
-    setDeletingDomain(domain)
-    deleteDomain.mutate(domain, {
-      onSuccess: () => {
-        toast.success(t`Domain deleted`)
-        setDeletingDomain(null)
-        refetch()
-      },
-      onError: (error: unknown) => {
-        toast.error(getErrorMessage(error, t`Failed to delete domain`))
-        setDeletingDomain(null)
-      },
+  // The hostname stops serving every route on it, so deleting it takes a
+  // step-up, whose proof the request spends.
+  const handleDelete = (domain: string) =>
+    stepUp.request((token) => {
+      setDeletingDomain(domain)
+      deleteDomain.mutate(
+        { domain, token },
+        {
+          onSuccess: () => {
+            toast.success(t`Domain deleted`)
+            setDeletingDomain(null)
+            refetch()
+          },
+          onError: (error: unknown) => {
+            toast.error(getErrorMessage(error, t`Failed to delete domain`))
+            setDeletingDomain(null)
+          },
+        }
+      )
     })
-  }
 
   const isAdmin = data?.admin ?? false
 
@@ -1254,7 +1324,7 @@ export function Domains() {
             <Trans>Domains</Trans>
             {data?.count !== undefined && (
               <span className='text-muted-foreground font-normal'>
-                ({data.count})
+                ({formatNumber(data.count)})
               </span>
             )}
           </div>
@@ -1291,6 +1361,7 @@ export function Domains() {
           />
         )}
       </Main>
+      {stepUp.dialog}
     </>
   )
 }

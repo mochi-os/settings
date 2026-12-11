@@ -76,12 +76,31 @@ def action_networks_handle_reserve(a):
         return a.error.label(400, "errors.handle_unavailable", reason=check.get("reason", ""))
     a.json(mochi.handle.reserve(name, domain=domain))
 
+def handle_held(name, domain):
+    """Whether the user holds the handle, or the name under one, that a
+    release names: core aborts on one it does not know. Compared as core
+    stores names; no domain is the server's own, which the list names."""
+    name = name.strip().lower().replace("-", "_")
+    domain = domain.strip().lower()
+    for handle in (mochi.handle.list() or {}).get("handles") or []:
+        if handle.get("name") == name and (not domain or handle.get("domain") == domain):
+            return True
+    return False
+
 def action_networks_handle_release(a):
-    """Release a handle with the names under it and the accounts on each"""
+    """Release a handle with the names under it and the accounts on each.
+    Step-up gated: the accounts go with everything they published and their
+    followers, which signing in again does not bring back."""
     name = a.input("name")
     if not name:
         return a.error.label(400, "errors.handle_is_required")
-    a.json({"released": mochi.handle.release(name, domain=a.input("domain", ""))})
+    domain = a.input("domain", "")
+    # Checked before the step-up, which spends the proof.
+    if not handle_held(name, domain):
+        return a.error.label(404, "errors.not_found")
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        return a.error.label(400, "errors.reauthentication_required")
+    a.json({"released": mochi.handle.release(name, domain=domain)})
 
 def action_networks_account_create(a):
     """Switch a network on for a handle: create the hosted account"""
@@ -131,20 +150,22 @@ def action_networks_account_link(a):
             fields[name] = value
         elif field.get("required"):
             return a.error.label(400, "errors.field_required", field=field.get("label") or name)
-    # A Mastodon or Bluesky link becomes a way to sign in, so core asks for the
-    # step-up proof the client obtained first.
-    token = a.input("token")
-    if token:
-        fields["token"] = token
     if provider["link"].get("flow") == "oauth":
-        fields["target"] = a.input("target", "/settings/user/networks")
+        # The consent returns the browser to the page that began it, which
+        # names itself: the app's path is a binding, not a constant.
+        target = a.input("target", "")
         # A native app's consent returns to the app by its scheme, and the
-        # link is landed at the exchange against its PKCE challenge.
+        # link is landed at the exchange against its PKCE challenge, so its
+        # target, which core still asks for, is never visited.
         scheme = a.input("scheme")
         challenge = a.input("challenge")
         if scheme or challenge:
             fields["scheme"] = scheme or ""
             fields["challenge"] = challenge or ""
+            target = target or "/"
+        if not target:
+            return a.error.label(400, "errors.field_required", field="target")
+        fields["target"] = target
     a.json(mochi.account.link(type, **fields))
 
 def networks_account(a):
@@ -161,16 +182,20 @@ def networks_account(a):
 
 def action_networks_account_remove(a):
     """Remove an account: a hosted one with everything it published, a linked
-    one leaving what it published on its server"""
+    one leaving what it published on its server. Removing a hosted account is
+    step-up gated: what it published and its followers do not come back."""
     account = networks_account(a)
     if not account:
         return
-    a.json({"removed": mochi.account.remove(account["id"])})
+    if account.get("hosted") and not mochi.user.session.reauthenticate(a.input("token", "")):
+        return a.error.label(400, "errors.reauthentication_required")
+    a.json({"removed": account_remove(account["id"])})
 
 def action_networks_account_update(a):
     """Rename an account - the name its profile shows - switch whether it is
-    shown on the user's profile page, or mark a hosted account as automated:
-    fed by sources rather than the person, which the fediverse shows as such"""
+    shown on the user's profile page, mark a hosted account as automated:
+    fed by sources rather than the person, which the fediverse shows as such,
+    or move a restored Bluesky or fediverse account here onto a handle"""
     account = networks_account(a)
     if not account:
         return
@@ -178,9 +203,29 @@ def action_networks_account_update(a):
     profile = a.input("profile")
     automated = a.input("automated")
     labelers = a.input("labelers")
-    if label == None and profile == None and automated == None and labelers == None:
+    handle = a.input("handle")
+    if label == None and profile == None and automated == None and labelers == None and handle == None:
         return a.error.label(400, "errors.nothing_to_update")
     fields = {}
+    if handle != None:
+        # Core takes a handle only for a restored Bluesky or fediverse
+        # account not yet moved here: it moves the account onto that handle,
+        # one of the user's own or a free one it reserves, and refuses it
+        # otherwise.
+        handle = handle.strip()
+        if not handle:
+            return a.error.label(400, "errors.handle_is_required")
+        if len(handle) > 100:
+            return a.error.label(400, "errors.value_too_long", maximum=100)
+        # The domain the user was shown the move onto, or the one they chose
+        # where core names none: core refuses the move if the account would
+        # now go elsewhere.
+        domain = (a.input("domain") or "").strip()
+        if len(domain) > 253:
+            return a.error.label(400, "errors.value_too_long", maximum=253)
+        if domain:
+            fields["domain"] = domain
+        fields["handle"] = handle
     if label != None:
         label = label.strip()
         if len(label) > 100:
@@ -244,6 +289,9 @@ def action_networks_account_move(a):
         return a.error.label(400, "errors.alias_not_resolved", address=address)
     if account.get("url") not in (found.get("aliases") or []):
         return a.error.label(400, "errors.move_not_named", address=found.get("address") or address)
+    # Step-up gated, after the checks: the followers are moved for good.
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        return a.error.label(400, "errors.reauthentication_required")
     mochi.account.move(account["id"], found["id"])
     a.json(mochi.account.get(account["id"]))
 
@@ -262,16 +310,30 @@ def action_networks_account_keys(a):
     a.json(mochi.account.key.list(account["id"]))
 
 def action_networks_account_keys_replace(a):
-    """Replace a hosted account's signing key"""
+    """Replace a hosted account's signing key. Step-up gated, as making a
+    recovery key is: it changes what the account is known by elsewhere."""
     account = networks_account(a)
     if not account:
         return
+    # Only a hosted account has keys here; refused before the proof is spent.
+    if not account.get("hosted"):
+        return a.error.label(400, "errors.account_not_hosted")
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        return a.error.label(400, "errors.reauthentication_required")
     a.json({"replaced": mochi.account.key.replace(account["id"])})
 
 def action_networks_account_keys_recovery(a):
-    """Make a Bluesky account's recovery key, shown once"""
+    """Make a Bluesky account's recovery key, shown once. Step-up gated: the
+    key can move the account away from this server."""
     account = networks_account(a)
     if not account:
+        return
+    # Only a Bluesky account has one; refused before the proof is spent.
+    if account.get("type") != "bluesky":
+        a.error.label(400, "errors.invalid_type")
+        return
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        a.error.label(400, "errors.reauthentication_required")
         return
     a.json(mochi.account.key.recovery(account["id"]))
 
@@ -286,6 +348,13 @@ def action_networks_account_home(a):
         return a.error.label(400, "errors.account_not_hosted")
     feed = a.input("feed", "")
     if a.input("create", "") == "true":
+        # A new feed replaces previous, the home the client last saw ("" when
+        # it does not say). A home other than that, still one of the user's
+        # feeds, has been set since - most likely by an earlier attempt whose
+        # answer was lost - so it is kept rather than a second feed made.
+        home = account.get("home") or ""
+        if home and home != a.input("previous", "") and home in [f["id"] for f in networks_feeds()]:
+            return a.json(account)
         made = mochi.service.call("feeds", "create", account.get("label") or account.get("name") or account.get("identifier"), "public", account["id"])
         if not made:
             return a.error.label(500, "errors.feed_not_created")
@@ -297,7 +366,8 @@ def action_networks_account_home(a):
 
 def action_networks_account_password(a):
     """Mint a password for signing in to a hosted account from another app,
-    named for the device it is typed on. Shown once; kept hashed."""
+    named for the device it is typed on. Shown once; kept hashed. Step-up
+    gated: the password signs in as the account and does not expire."""
     account = networks_account(a)
     if not account:
         return
@@ -311,6 +381,9 @@ def action_networks_account_password(a):
     if len(name) > 100:
         a.error.label(400, "errors.value_too_long", field="name", maximum=100)
         return
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        a.error.label(400, "errors.reauthentication_required")
+        return
     a.json({"password": mochi.account.password(account["id"], name)})
 
 # === Moderation (the federation plan, phase 16) ===
@@ -321,14 +394,19 @@ def action_networks_account_password(a):
 
 def moderation_people(rows):
     """Blocks or mutes as the page lists them: a person's name and address
-    beside their id, from the lookup core caches, so the page never shows the
-    id alone. A domain block is left as it is."""
+    beside their id, from what core's lookup cache already holds, so the page
+    seldom shows the id alone and never waits on a person's server - most
+    likely a dead one, for someone blocked. A person the cache does not hold
+    is looked up in the background, for the next load. A core without the
+    cache read looks each person up as before. A domain block is left as it
+    is."""
+    known = mochi.account.known if hasattr(mochi.account, "known") else mochi.account.resolve
     out = []
     for row in rows:
         row = dict(row)
         actor = row.get("actor", "") or ""
         if actor:
-            found = mochi.account.resolve(actor) or {}
+            found = known(actor) or {}
             row["name"] = str(found.get("name", "") or "")[:200]
             row["address"] = str(found.get("address", "") or "")[:300]
         out.append(row)

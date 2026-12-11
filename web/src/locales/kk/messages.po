@@ -57,6 +57,7 @@ msgid "\"{0}\" will be unlinked. What was published through it stays on {1}."
 msgstr "\"{0}\" байланысы үзіледі. Ол арқылы жарияланғандар {1} серверінде қалады."
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "\"{address}\" will be yours on every network this server offers. A handle cannot be renamed; releasing it later removes its accounts and their followers."
 msgstr "\"{address}\" осы сервер ұсынатын әрбір желіде сіздікі болады. Пайдаланушы атын өзгертуге болмайды; оны кейін босату оның тіркелгілері мен олардың жазылушыларын жояды."
 
@@ -93,6 +94,7 @@ msgstr "(сіз)"
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-tree-view.tsx
 msgid "[not set]"
 msgstr "[орнатылмаған]"
@@ -126,7 +128,7 @@ msgstr "{0, plural, one {# файл өзгертілді} other {# файл өз
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# нәтиже} other {# нәтиже}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -168,8 +170,8 @@ msgstr "{0} · Push хабарландырулары"
 msgid "{0} (development)"
 msgstr "{0} (әзірлеу)"
 
-#. placeholder {0}: formatNumber(network.relay.accounts ?? 0)
-#. placeholder {1}: formatNumber(network.relay.limit)
+#. placeholder {0}: formatNumber(relay.accounts ?? 0)
+#. placeholder {1}: formatNumber(relay.limit)
 #: src/features/system/status.tsx
 msgid "{0} / {1} accounts"
 msgstr "{0} / {1} тіркелгі"
@@ -202,10 +204,6 @@ msgstr "{count, plural, one {{total} пайдаланушы атының {first}
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day}, {from} – {to}"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "{entityLabel} атауы"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -386,6 +384,7 @@ msgstr "Басқа жердегі тіркелгі"
 msgid "Account linked"
 msgstr "Тіркелгі байланыстырылды"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Account moved"
 msgstr "Тіркелгі көшірілді"
@@ -605,10 +604,6 @@ msgstr "Барлық пікірлер"
 msgid "All day"
 msgstr "Күні бойы"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "Кез келген адам {entityLabel} іздей алсын"
-
 #: src/features/system/settings.tsx
 msgid "Allow new signups"
 msgstr "Жаңа тіркеулерге рұқсат ету"
@@ -629,6 +624,11 @@ msgstr "Пайдаланушыларға қолданбаларды орнату
 msgid "Allowed"
 msgstr "Рұқсат етілген"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "Янтарь"
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "Қате орын алды"
@@ -639,6 +639,7 @@ msgid "An unexpected error occurred"
 msgstr "Күтпеген қате орын алды"
 
 #: src/features/user/connected-accounts.tsx
+#: src/hooks/use-account.ts
 msgid "Android client"
 msgstr "Android клиенті"
 
@@ -663,7 +664,12 @@ msgstr "Кірген кез келген адам"
 msgid "Anything subscribed to this feed will stop receiving it. You can copy a new URL afterwards."
 msgstr "Осы арнаға жазылған барлық нәрсе оны алуды тоқтатады. Содан кейін жаңа URL мекенжайын көшіре аласыз."
 
+#: src/features/user/sessions.tsx
+msgid "Anything using it will no longer act as you."
+msgstr "Оны пайдаланатын ешнәрсе енді сіздің атыңыздан әрекет ете алмайды."
+
 #: src/features/domains/index.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "App"
 msgstr "Қолданба"
@@ -765,6 +771,7 @@ msgid "Automatic certificates"
 msgstr "Автоматты сертификаттар"
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Available"
 msgstr "Қолжетімді"
 
@@ -811,6 +818,11 @@ msgstr "Баннер жаңартылды"
 msgid "Binary file not shown"
 msgstr "Екілік файл көрсетілмейді"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "Қара"
+
 #: src/features/system/blocks.tsx
 #: src/features/system/reports.tsx
 #: src/features/user/networks.tsx
@@ -828,9 +840,12 @@ msgid "Block {0}?"
 msgstr "{0} бұғаттау?"
 
 #: ../../../lib/web/src/components/member-list.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "{name} бұғаттау"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "Мүшені бұғаттау"
 
 #: src/features/system/reports.tsx
 msgid "Block server {host}"
@@ -872,9 +887,18 @@ msgstr "Сенімсіз сілтемеге өту бөгелді"
 msgid "Blocks"
 msgstr "Бөгейді"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "Көк"
+
 #: src/features/system/settings.tsx
 msgid "Bluesky labellers"
 msgstr "Bluesky белгілеушілері"
+
+#: src/features/system/status.tsx
+msgid "Bluesky relay"
+msgstr "Bluesky релесі"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
@@ -932,10 +956,12 @@ msgstr "Камера қолжетімсіз"
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/login.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
@@ -1051,9 +1077,15 @@ msgstr "Файлды таңдау"
 msgid "Choose language"
 msgstr "Тілді таңдау"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "Сынып"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1063,10 +1095,6 @@ msgstr "Тілді таңдау"
 #: src/features/system/settings.tsx
 msgid "Clear"
 msgstr "Тазалау"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "Барлығын тазалау"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -1094,13 +1122,9 @@ msgstr "Тіркелгіні жабу"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "Шарлауды жабу"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "Тақтаны жабу"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1235,10 +1259,6 @@ msgstr "Мазмұн табылмады."
 msgid "Content not modified"
 msgstr "Мазмұн өзгертілмеген"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "Мәтінмәндік ақпарат пен мәліметтер."
-
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 #: src/features/user/networks.tsx
 msgid "Continue"
@@ -1263,6 +1283,7 @@ msgid "Copied"
 msgstr "Көшірілді"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Алмасу буферіне көшірілді"
@@ -1304,6 +1325,10 @@ msgstr "Бұғаттауды өзгерту мүмкін болмады"
 msgid "Could not change the profile"
 msgstr "Профильді өзгерту мүмкін болмады"
 
+#: src/features/user/networks.tsx
+msgid "Could not check the name"
+msgstr "Атты тексеру мүмкін болмады"
+
 #: src/features/user/close-account.tsx
 msgid "Could not close your account"
 msgstr "Тіркелгіңізді жабу мүмкін болмады"
@@ -1321,6 +1346,10 @@ msgstr "Кодтарды көшіру мүмкін болмады. Оларды 
 #: src/features/user/networks.tsx
 msgid "Could not create the account"
 msgstr "Тіркелгіні құру мүмкін болмады"
+
+#: src/features/system/handles.tsx
+msgid "Could not give the handle"
+msgstr "Пайдаланушы атын беру мүмкін болмады"
 
 #: src/hooks/use-oauth-result.ts
 msgid "Could not link account"
@@ -1343,6 +1372,7 @@ msgstr "Құпия сөзді жасау мүмкін болмады"
 msgid "Could not make the recovery key"
 msgstr "Қалпына келтіру кілтін жасау мүмкін болмады"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Could not move the account"
 msgstr "Тіркелгіні көшіру мүмкін болмады"
@@ -1368,6 +1398,7 @@ msgstr "Пайдаланушы атын брондау мүмкін болмад
 msgid "Could not resolve the report"
 msgstr "Шағымды шешу мүмкін болмады"
 
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "Could not revoke"
 msgstr "Қайтарып алу мүмкін болмады"
@@ -1416,10 +1447,6 @@ msgstr "Бұл тіркелгі арқылы тексеру мүмкін бол�
 msgid "Create"
 msgstr "Құру"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "{entityLabel} жасау"
-
 #: src/features/domains/index.tsx
 msgid "Create a TXT record for <0>{record}</0>"
 msgstr "<0>{record}</0> үшін TXT жазбасын жасаңыз"
@@ -1442,6 +1469,7 @@ msgstr "Пайдаланушы құру"
 #: src/features/user/networks.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Created"
 msgstr "Құрылды"
 
@@ -1449,14 +1477,15 @@ msgstr "Құрылды"
 msgid "Created {field}"
 msgstr "{field} жасалды"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "Ағымдағы орын"
-
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "Реттелетін"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "Көгілдір"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -1662,10 +1691,6 @@ msgstr "Сипаттама"
 msgid "Destinations"
 msgstr "Бағыттар"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "Мәліметтер тақтасы"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1781,6 +1806,8 @@ msgid "Does not match the required pattern"
 msgstr "Қажетті үлгіге сәйкес келмейді"
 
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Domain"
 msgstr "Домен"
@@ -1801,6 +1828,7 @@ msgstr "Бұғатталатын домен немесе адам"
 msgid "Domain to block"
 msgstr "Бұғатталатын домен"
 
+#: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 msgid "Domain updated"
@@ -1827,6 +1855,7 @@ msgstr "Дайын"
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: src/features/user/data.tsx
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Download"
 msgstr "Жүктеп алу"
 
@@ -1851,6 +1880,10 @@ msgstr "Mochi {latest} жүктеп алып, серверді қайта іск
 #: src/features/user/data.tsx
 msgid "Download your data"
 msgstr "Деректерді жүктеп алу"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "Қайталанды"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1921,6 +1954,7 @@ msgid "Edit view"
 msgstr "Көріністі өңдеу"
 
 #: ../../../lib/web/src/features/accounts/types.ts
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
@@ -1988,6 +2022,7 @@ msgid "Expand sidebar"
 msgstr "Бүйір тақтаны кеңейту"
 
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Export failed"
 msgstr "Экспорт сәтсіз аяқталды"
 
@@ -2017,6 +2052,7 @@ msgid "Failed to add interest"
 msgstr "Қызығушылықты қосу сәтсіз аяқталды"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -2030,8 +2066,13 @@ msgstr "Делегацияны жасау сәтсіз аяқталды"
 msgid "Failed to create domain"
 msgstr "Доменді жасау сәтсіз аяқталды"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "Элемент жасау сәтсіз аяқталды"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Сілтеме жасау сәтсіз аяқталды"
 
@@ -2255,6 +2296,7 @@ msgstr "Әдепкіні жаңарту сәтсіз аяқталды"
 
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/domains/index.tsx
 msgid "Failed to update domain"
 msgstr "Доменді жаңарту сәтсіз аяқталды"
 
@@ -2436,6 +2478,15 @@ msgstr "GitHub клиент идентификаторы"
 msgid "GitHub client secret"
 msgstr "GitHub клиент құпия сөзі"
 
+#: src/features/system/handles.tsx
+msgid "Give"
+msgstr "Беру"
+
+#: src/features/system/handles.tsx
+#: src/features/system/handles.tsx
+msgid "Give a handle"
+msgstr "Пайдаланушы атын беру"
+
 #: ../../../lib/web/src/features/errors/access-denied-error.tsx
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
@@ -2453,6 +2504,11 @@ msgstr "Google клиент идентификаторы"
 msgid "Google client secret"
 msgstr "Google клиент құпия сөзі"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "Жасыл"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
 msgstr "Топ"
@@ -2466,6 +2522,8 @@ msgstr "Бойынша топтау"
 msgid "Group: {0}"
 msgstr "Топ: {0}"
 
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Handle"
 msgstr "Пайдаланушы аты"
@@ -2474,6 +2532,10 @@ msgstr "Пайдаланушы аты"
 #: src/features/user/networks.tsx
 msgid "Handle actions"
 msgstr "Пайдаланушы аты әрекеттері"
+
+#: src/features/system/handles.tsx
+msgid "Handle given"
+msgstr "Пайдаланушы аты берілді"
 
 #: src/features/user/networks.tsx
 msgid "Handle on {domain}"
@@ -2489,6 +2551,7 @@ msgid "Handle reserved"
 msgstr "Пайдаланушы аты брондалды"
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/domains/index.tsx
 #: src/features/system/handles.tsx
 #: src/features/system/handles.tsx
 msgid "Handles"
@@ -2497,6 +2560,10 @@ msgstr "Пайдаланушы аттары"
 #: src/features/system/settings.tsx
 msgid "Handles each user may reserve"
 msgstr "Әр пайдаланушы брондай алатын пайдаланушы аттарының саны"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "Он алтылық код"
 
 #: src/features/user/networks.tsx
 msgid "Hide from profile"
@@ -2557,6 +2624,8 @@ msgid "Hot"
 msgstr "Танымал"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "Идентификатор"
 
@@ -2643,6 +2712,11 @@ msgstr "Элемент мәліметтері"
 msgid "Just now"
 msgstr "Дәл қазір"
 
+#: src/features/user/networks.tsx
+msgctxt "cryptographic"
+msgid "Key"
+msgstr "Кілт"
+
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Пернелер тіркесімдері"
@@ -2727,6 +2801,7 @@ msgstr "Соңғы сәттілік"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Last used"
 msgstr "Соңғы пайдаланылды"
 
@@ -2743,6 +2818,10 @@ msgstr "Құқықтық"
 msgid "Letters and digits only, starting with a letter, 3 to 20 characters"
 msgstr "Тек латын әріптері мен сандар, әріптен басталады, 3–20 таңба"
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "Тек әріптер, сандар, дефистер және астын сызу белгілері"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "Тек әріптер, сандар, бос орындар, дефистер және қиғаш сызықтар"
@@ -2751,10 +2830,10 @@ msgstr "Тек әріптер, сандар, бос орындар, дефист
 msgid "Light"
 msgstr "Ашық"
 
-#: ../../../lib/web/src/components/options-menu.tsx
 #: src/features/user/networks.tsx
+msgctxt "verb"
 msgid "Link"
-msgstr "Сілтеме"
+msgstr "Байланыстыру"
 
 #: src/features/user/login.tsx
 msgid "Link account"
@@ -2774,6 +2853,8 @@ msgid "Linked accounts"
 msgstr "Байланыстырылған тіркелгілер"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Сілтемелер"
@@ -2943,6 +3024,7 @@ msgid "Members"
 msgstr "Мүшелер"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "Мәзір"
 
@@ -3013,6 +3095,11 @@ msgstr "Дүйсенбі"
 msgid "Month"
 msgstr "Ай"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "Көбірек әрекеттер"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Қосымша опциялар"
@@ -3027,6 +3114,17 @@ msgstr "Bluesky тіркелгісін осында көшіру"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
+msgid "Move here"
+msgstr "Осында көшіру"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "Жылжыту"
+
+#: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Move to another account"
 msgstr "Басқа тіркелгіге көшу"
 
@@ -3038,6 +3136,10 @@ msgstr "Жылжытылды"
 #: src/features/user/networks.tsx
 msgid "Moved to {0}"
 msgstr "{0} тіркелгісіне көшті"
+
+#: src/features/user/networks.tsx
+msgid "Moving here"
+msgstr "Осында көшуде"
 
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
@@ -3059,6 +3161,7 @@ msgstr "Менің кіру кілтім"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 #: src/features/system/handles.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3067,6 +3170,7 @@ msgstr "Менің кіру кілтім"
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/notifications.tsx
+#: src/features/user/sessions.tsx
 msgid "Name"
 msgstr "Атау"
 
@@ -3124,6 +3228,8 @@ msgstr "Желілер"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
@@ -3310,10 +3416,6 @@ msgstr "Шешілген шағымдар жоқ."
 msgid "No results found"
 msgstr "Нәтиже табылмады"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "Нәтижелер табылмады."
-
 #: src/features/domains/index.tsx
 msgid "No routes configured"
 msgstr "Маршруттар реттелмеген"
@@ -3356,6 +3458,7 @@ msgstr "Көріністер жоқ"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3404,6 +3507,10 @@ msgstr "Қосылмаған"
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Not found"
 msgstr "Табылмады"
+
+#: src/features/user/networks.tsx
+msgid "Not moved here yet"
+msgstr "Әлі осында көшірілмеген"
 
 #: ../../../lib/web/src/components/ui/editable-field-row.tsx
 msgid "Not set"
@@ -3465,10 +3572,6 @@ msgstr "Сан пішімі"
 msgid "Oldest queued message"
 msgstr "Кезектегі ең ескі хабарлама"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "Қосулы"
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
 msgstr "Ой! Бет табылмады!"
@@ -3487,7 +3590,6 @@ msgid "Open menu"
 msgstr "Мәзірді ашу"
 
 #: ../../../lib/web/src/components/layout/top-bar.tsx
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "Навигацияны ашу"
 
@@ -3498,6 +3600,10 @@ msgstr "Опция әрекеттерін ашу"
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Open selected card"
 msgstr "Таңдалған картаны ашу"
+
+#: src/features/domains/index.tsx
+msgid "Open to everyone"
+msgstr "Барлығына ашу"
 
 #: src/features/system/users.tsx
 msgid "Open user actions"
@@ -3537,6 +3643,11 @@ msgstr "Опция аты"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Options"
 msgstr "Опциялар"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "Қызғылт сары"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
@@ -3686,6 +3797,11 @@ msgctxt "block kind"
 msgid "Person"
 msgstr "Адам"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "Қызғылт"
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -3724,6 +3840,10 @@ msgstr "Параметрлер"
 #: src/features/user/preferences.tsx
 msgid "Preferences reset to defaults"
 msgstr "Параметрлер әдепкі мәндерге қайтарылды"
+
+#: src/features/user/data.tsx
+msgid "Preparing your data"
+msgstr "Деректеріңіз дайындалуда"
 
 #: src/features/system/handles.tsx
 #: src/features/system/users.tsx
@@ -3771,6 +3891,10 @@ msgstr "Өңделуде…"
 #: src/features/user/networks.tsx
 msgid "Profile"
 msgstr "Профиль"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "Сұрау әдепкіге қайтарылды"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
@@ -3863,10 +3987,24 @@ msgstr "Жазбада дыбыс жоқ"
 msgid "Recovery codes"
 msgstr "Қалпына келтіру кодтары"
 
+#: src/features/user/login.tsx
+msgid "Recovery codes are turned off by the server administrator."
+msgstr "Қалпына келтіру кодтарын сервер әкімшісі өшірген."
+
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Recovery key"
 msgstr "Қалпына келтіру кілті"
+
+#: src/features/user/networks.tsx
+msgid "Recovery key (unconfirmed)"
+msgstr "Қалпына келтіру кілті (расталмаған)"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "Қызыл"
 
 #: src/features/domains/index.tsx
 msgid "Redirect"
@@ -3982,6 +4120,7 @@ msgstr "Еске салғыш"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3996,12 +4135,6 @@ msgstr "Жою"
 msgid "Remove (re-create on next notification)"
 msgstr "Жою (келесі хабарландыруда қайта жасау)"
 
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "{0} сүзгісін жою"
-
 #: src/features/user/networks.tsx
 msgid "Remove {alias}"
 msgstr "{alias} жою"
@@ -4011,7 +4144,6 @@ msgid "Remove {labeler}"
 msgstr "{labeler} жою"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -4050,6 +4182,10 @@ msgstr "Элементті жою"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Сілтемені жою"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "Мүшені жою"
 
 #: src/features/system/users.tsx
 msgid "Remove suspension"
@@ -4103,10 +4239,11 @@ msgstr "{replacing} үшін Matrix сервер кілтін ауыстыру �
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "Жауап беру"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "{0} жауап беру"
@@ -4145,9 +4282,11 @@ msgstr "Хатты қайта жіберу"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Reserve"
 msgstr "Брондау"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Reserve this handle?"
 msgstr "Бұл пайдаланушы атын брондау керек пе?"
@@ -4221,6 +4360,8 @@ msgstr "Әдепкі күйге қайтару"
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Revoke"
 msgstr "Қайтарып алу"
 
@@ -4266,6 +4407,10 @@ msgstr "Бұл құпия сөзді қайтарып алу керек пе?"
 msgid "Revoke this sign-in?"
 msgstr "Бұл кіруді қайтарып алу керек пе?"
 
+#: src/features/user/sessions.tsx
+msgid "Revoke this token?"
+msgstr "Бұл токенді қайтарып алу керек пе?"
+
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 msgid "Role"
@@ -4275,6 +4420,10 @@ msgstr "Рөл"
 msgctxt "chat"
 msgid "Room"
 msgstr "Бөлме"
+
+#: src/features/user/networks.tsx
+msgid "Rotation key"
+msgstr "Ротация кілті"
 
 #: src/features/domains/index.tsx
 msgid "Route created"
@@ -4306,12 +4455,9 @@ msgid "RSS access revoked"
 msgstr "RSS кіру құқығы қайтарылды"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS арнасы"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS URL алмасу буферіне көшірілді"
 
 #. placeholder {0}: feed.name
 #: src/features/user/notifications.tsx
@@ -4359,12 +4505,10 @@ msgstr "Осы кодтарды сақтаңыз"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/combo-select.tsx
 msgid "Search"
 msgstr "Іздеу"
@@ -4562,6 +4706,7 @@ msgstr "Параметрлер"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Share"
 msgstr "Бөлісу"
 
@@ -4619,6 +4764,14 @@ msgstr "Кіру"
 msgid "Sign-in revoked"
 msgstr "Кіру қайтарып алынды"
 
+#: src/features/user/networks.tsx
+msgid "Signing key"
+msgstr "Қолтаңба кілті"
+
+#: src/features/user/networks.tsx
+msgid "Signing key (unconfirmed)"
+msgstr "Қолтаңба кілті (расталмаған)"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Signing out..."
 msgstr "Шығу..."
@@ -4627,6 +4780,11 @@ msgstr "Шығу..."
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Single line of text only"
 msgstr "Тек бір жолдық мәтін"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "Тақтатас сұр"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
@@ -4803,6 +4961,11 @@ msgstr "Жариялаудан алынған"
 msgid "Target"
 msgstr "Мақсат"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "Көкшіл жасыл"
+
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
 msgid "Tentative"
@@ -4866,6 +5029,10 @@ msgstr "Бұл атау бос емес"
 msgid "That was too large to upload. Remove or shrink files and try again."
 msgstr "Жүктеу үшін тым үлкен болды. Файлдарды алып тастаңыз немесе кішірейтіп, қайталап көріңіз."
 
+#: src/features/user/login.tsx
+msgid "The authenticator app is turned off by the server administrator."
+msgstr "Аутентификатор қолданбасын сервер әкімшісі өшірген."
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The camera is already in use"
 msgstr "Камера қазірдің өзінде пайдаланылуда"
@@ -4889,6 +5056,10 @@ msgstr "Басты арна жойылған"
 #: src/features/user/networks.tsx
 msgid "The home feed is private"
 msgstr "Басты арна жеке"
+
+#: src/features/user/networks.tsx
+msgid "The identity directory did not confirm this key, but may be using it. Keep it, and make another later if the account still shows no recovery key."
+msgstr "Сәйкестендіру каталогы бұл кілтті растамады, бірақ оны пайдаланып жатуы мүмкін. Оны сақтап қойыңыз, ал егер тіркелгіде әлі де қалпына келтіру кілті көрсетілмесе, кейінірек басқасын жасаңыз."
 
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The microphone request was not answered"
@@ -5050,13 +5221,6 @@ msgstr "Қайда"
 msgid "Toggle section"
 msgstr "Бөлімді ауыстыру"
 
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "Бүйірлік панельді ауыстыру"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
 msgstr "Көру опцияларын ауыстыру"
@@ -5064,6 +5228,14 @@ msgstr "Көру опцияларын ауыстыру"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 msgid "Toggle watched filter"
 msgstr "Бақыланатын сүзгіні ауыстыру"
+
+#: src/features/user/sessions.tsx
+msgid "Token revoked"
+msgstr "Токен қайтарып алынды"
+
+#: src/features/user/sessions.tsx
+msgid "Tokens"
+msgstr "Токендер"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Too many requests"
@@ -5123,10 +5295,6 @@ msgstr "TXT жазбасы табылмады"
 #: src/features/user/connected-accounts.tsx
 msgid "Type"
 msgstr "Түрі"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "Команданы теріңіз немесе іздеңіз"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5194,9 +5362,10 @@ msgstr "Бірліктер"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5406,6 +5575,11 @@ msgstr "Элемент мәліметтерін көру және өңдеу"
 msgid "View controls"
 msgstr "Көру басқару элементтері"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "Күлгін"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Дауыс жазу бұл браузерде қолдау таппайды"
@@ -5422,7 +5596,6 @@ msgid "Watch"
 msgstr "Бақылау"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "Бақыланды"
 
@@ -5447,6 +5620,11 @@ msgstr "Сәрсенбі"
 #: src/features/user/preferences.tsx
 msgid "Week starts on"
 msgstr "Аптаны бастайтын күн"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "Ақ"
 
 #: src/features/system/status.tsx
 #: src/features/system/status.tsx
@@ -5498,6 +5676,10 @@ msgstr "Пайдаланушы аттарының шегіне жеттіңіз"
 msgid "You won't be able to sign in with {0} anymore. Make sure you still have another way to log in."
 msgstr "Енді {0}-мен кіре алмайсыз. Кіруге басқа жолыңыз бар екеніне көз жеткізіңіз."
 
+#: src/features/user/login.tsx
+msgid "You won't be able to sign in with {account} anymore. The account stays linked. Make sure you still have another way to log in."
+msgstr "Енді {account}-мен кіре алмайсыз. Тіркелгі байланыстырылған күйде қалады. Кіруге басқа жолыңыз бар екеніне көз жеткізіңіз."
+
 #: ../../../lib/web/src/components/restore-banner.tsx
 msgid "Your account was moved here from {source}. Until you delete it there, messages and notifications may reach both servers, some of your content keeps being served from the old server, and followers may take a few minutes to find you here."
 msgstr "Тіркелгіңіз {source} жерінен осында ауыстырылды. Сіз оны сол жерден жоймайынша, хабарлар мен хабарландырулар екі серверге де жетуі мүмкін, кейбір мазмұныңыз ескі серверден берілуін жалғастырады, ал жазылушылар сізді осында табу үшін бірнеше минут кетуі мүмкін."
@@ -5521,6 +5703,10 @@ msgstr "Сіздің деректеріңіз"
 #: src/features/user/data.tsx
 msgid "Your data is downloading"
 msgstr "Деректеріңіз жүктелуде"
+
+#: src/features/user/data.tsx
+msgid "Your data is ready to download"
+msgstr "Деректеріңіз жүктеп алуға дайын"
 
 #: src/features/user/data.tsx
 msgid "Your private keys are included, encrypted with this passphrase. Store it safely. You'll need it to restore."

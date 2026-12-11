@@ -47,6 +47,7 @@ const endpoints = {
     interestsSummary: '-/user/interests/summary',
     // Export
     accountExport: '-/user/account/export',
+    accountExportStatus: '-/user/account/export/status',
     // Self-service account closure (soft delete)
     accountClose: '-/user/account/close',
     // Step-up re-authentication: send/verify the email code, and the
@@ -87,6 +88,7 @@ const endpoints = {
     networksKeyReplace: '-/system/networks/key/replace',
     handlesList: '-/system/handles/list',
     handlesRelease: '-/system/handles/release',
+    handlesGive: '-/system/handles/give',
     accountTakedown: '-/system/accounts/takedown',
     reportsList: '-/system/reports/list',
     reportsResolve: '-/system/reports/resolve',

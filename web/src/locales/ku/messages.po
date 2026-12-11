@@ -57,6 +57,7 @@ msgid "\"{0}\" will be unlinked. What was published through it stays on {1}."
 msgstr "Girêdana \"{0}\" dê bê qutkirin. Tiştên ku bi rêya wê hatine weşandin li ser {1} dimînin."
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "\"{address}\" will be yours on every network this server offers. A handle cannot be renamed; releasing it later removes its accounts and their followers."
 msgstr "\"{address}\" dê li ser her torê ku ev server pêşkêş dike ya te be. Navê bikarhêner nayê guherandin; azadkirina wê ya paşê hesabên wê û şopînerên wan radike."
 
@@ -93,6 +94,7 @@ msgstr "(tu)"
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-tree-view.tsx
 msgid "[not set]"
 msgstr "[neyî sazkirin]"
@@ -126,7 +128,7 @@ msgstr "{0, plural, one {# pel hat guhertin} other {# pel hatin guhertin}}"
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# encam} other {# encam}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -168,8 +170,8 @@ msgstr "{0} · agahdariya push"
 msgid "{0} (development)"
 msgstr "{0} (geşepêdan)"
 
-#. placeholder {0}: formatNumber(network.relay.accounts ?? 0)
-#. placeholder {1}: formatNumber(network.relay.limit)
+#. placeholder {0}: formatNumber(relay.accounts ?? 0)
+#. placeholder {1}: formatNumber(relay.limit)
 #: src/features/system/status.tsx
 msgid "{0} / {1} accounts"
 msgstr "{0} / {1} hesab"
@@ -202,10 +204,6 @@ msgstr "{count, plural, one {Nîşandana {first}–{last} ji {total} navê bikar
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day}, ji {from} heta {to}"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "Navê {entityLabel}"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -386,6 +384,7 @@ msgstr "Hesabê li cihekî din"
 msgid "Account linked"
 msgstr "Hesab hate girêdan"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Account moved"
 msgstr "Hesab hate guhastin"
@@ -605,10 +604,6 @@ msgstr "Hemû şîrove"
 msgid "All day"
 msgstr "Tevahiya rojê"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "Destûrê bide her kesî ku li {entityLabel} bigere"
-
 #: src/features/system/settings.tsx
 msgid "Allow new signups"
 msgstr "Destûrê bide tomarkirinên nû"
@@ -629,6 +624,11 @@ msgstr "Destûrê bide bikarhêneran ku sepanan saz bikin"
 msgid "Allowed"
 msgstr "Destûrdar"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "Kehrebayî"
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "Çewtiyek çêbû"
@@ -639,6 +639,7 @@ msgid "An unexpected error occurred"
 msgstr "Çewtiyeke neçaverêkirî çêbû"
 
 #: src/features/user/connected-accounts.tsx
+#: src/hooks/use-account.ts
 msgid "Android client"
 msgstr "Sepana Android"
 
@@ -663,7 +664,12 @@ msgstr "Her kesê ku têketiye"
 msgid "Anything subscribed to this feed will stop receiving it. You can copy a new URL afterwards."
 msgstr "Her tiştê ku li vê feedê abone ye dê wergirtinê rawestîne. Piştre tu dikarî URLyeke nû jiber bigirî."
 
+#: src/features/user/sessions.tsx
+msgid "Anything using it will no longer act as you."
+msgstr "Tiştê ku wê bi kar tîne êdî nikare li şûna te tevbigere."
+
 #: src/features/domains/index.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "App"
 msgstr "Sepan"
@@ -765,6 +771,7 @@ msgid "Automatic certificates"
 msgstr "Sertîfîkayên otomatîk"
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Available"
 msgstr "Berdest e"
 
@@ -811,6 +818,11 @@ msgstr "Banner hat nûkirin"
 msgid "Binary file not shown"
 msgstr "Pelê binar nayê nîşandan"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "Reş"
+
 #: src/features/system/blocks.tsx
 #: src/features/system/reports.tsx
 #: src/features/user/networks.tsx
@@ -828,9 +840,12 @@ msgid "Block {0}?"
 msgstr "{0} asteng bike?"
 
 #: ../../../lib/web/src/components/member-list.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "{name} asteng bike"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "Endamê asteng bike"
 
 #: src/features/system/reports.tsx
 msgid "Block server {host}"
@@ -872,9 +887,18 @@ msgstr "Gihîştin bo girêdaneke nebawer hat astengkirin"
 msgid "Blocks"
 msgstr "Blok"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "Şîn"
+
 #: src/features/system/settings.tsx
 msgid "Bluesky labellers"
 msgstr "Etîketkerên Bluesky"
+
+#: src/features/system/status.tsx
+msgid "Bluesky relay"
+msgstr "Relêya Bluesky"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
@@ -932,10 +956,12 @@ msgstr "Kamera tune ye"
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/login.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
@@ -1051,9 +1077,15 @@ msgstr "Pelê hilbijêre"
 msgid "Choose language"
 msgstr "Ziman hilbijêre"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "Pol"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1063,10 +1095,6 @@ msgstr "Ziman hilbijêre"
 #: src/features/system/settings.tsx
 msgid "Clear"
 msgstr "Paqij bike"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "Hemûyan paqij bike"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -1094,13 +1122,9 @@ msgstr "Girtina hesabê"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "Gerînê bigire"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "Panelê bigire"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1235,10 +1259,6 @@ msgstr "Naverok nehat dîtin."
 msgid "Content not modified"
 msgstr "Naverok nehat guhertin"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "Agahî û hûragahiyên kontekstê."
-
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 #: src/features/user/networks.tsx
 msgid "Continue"
@@ -1263,6 +1283,7 @@ msgid "Copied"
 msgstr "Hat kopîkirin"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Hat kopîkirin li clipboard"
@@ -1304,6 +1325,10 @@ msgstr "Astengî nehat guhertin"
 msgid "Could not change the profile"
 msgstr "Profîl nehat guhertin"
 
+#: src/features/user/networks.tsx
+msgid "Could not check the name"
+msgstr "Nav nehat kontrolkirin"
+
 #: src/features/user/close-account.tsx
 msgid "Could not close your account"
 msgstr "Nehat girtin hesabê we"
@@ -1321,6 +1346,10 @@ msgstr "Kod nehatin jibergirtin. Wan hilbijêre û bi destan jiber bigire."
 #: src/features/user/networks.tsx
 msgid "Could not create the account"
 msgstr "Hesab nehat çêkirin"
+
+#: src/features/system/handles.tsx
+msgid "Could not give the handle"
+msgstr "Navê bikarhêner nehat dayîn"
 
 #: src/hooks/use-oauth-result.ts
 msgid "Could not link account"
@@ -1343,6 +1372,7 @@ msgstr "Şîfre nehat çêkirin"
 msgid "Could not make the recovery key"
 msgstr "Mifteya vegerê nehat çêkirin"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Could not move the account"
 msgstr "Hesab nehat guhastin"
@@ -1368,6 +1398,7 @@ msgstr "Navê bikarhêner nehat rezervekirin"
 msgid "Could not resolve the report"
 msgstr "Rapor nehat çareserkirin"
 
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "Could not revoke"
 msgstr "Nehat vekişandin"
@@ -1416,10 +1447,6 @@ msgstr "Bi wê hesabê re piştrastkirin pêk nehat. Ji kerema xwe dîsa bicerib
 msgid "Create"
 msgstr "Çêbike"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "{entityLabel} çêbike"
-
 #: src/features/domains/index.tsx
 msgid "Create a TXT record for <0>{record}</0>"
 msgstr "Ji bo <0>{record}</0> tomarekê TXT çêbike"
@@ -1442,6 +1469,7 @@ msgstr "Bikarhêner çêbike"
 #: src/features/user/networks.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Created"
 msgstr "Hat çêkirin"
 
@@ -1449,14 +1477,15 @@ msgstr "Hat çêkirin"
 msgid "Created {field}"
 msgstr "{field} hate afirandin"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "Cihê niha"
-
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "Taybet"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "Siyan"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -1662,10 +1691,6 @@ msgstr "Şirove"
 msgid "Destinations"
 msgstr "Mebest"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "Panela hûragahiyan"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1781,6 +1806,8 @@ msgid "Does not match the required pattern"
 msgstr "Bi şablona pêwîst re li hev nake"
 
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Domain"
 msgstr "Domên"
@@ -1801,6 +1828,7 @@ msgstr "Domên an kesê ku were astengkirin"
 msgid "Domain to block"
 msgstr "Domaina ku were astengkirin"
 
+#: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 msgid "Domain updated"
@@ -1827,6 +1855,7 @@ msgstr "Qediya"
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: src/features/user/data.tsx
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Download"
 msgstr "Daxe"
 
@@ -1851,6 +1880,10 @@ msgstr "Mochi {latest} daxe û pêşkêşkerê ji nû ve bide destpêkirin"
 #: src/features/user/data.tsx
 msgid "Download your data"
 msgstr "Daneyên xwe dakêşin"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "Hat dubarekirin ji aliyê"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1921,6 +1954,7 @@ msgid "Edit view"
 msgstr "Dîmenê sererast bike"
 
 #: ../../../lib/web/src/features/accounts/types.ts
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
@@ -1988,6 +2022,7 @@ msgid "Expand sidebar"
 msgstr "Bargeyê fireh bike"
 
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Export failed"
 msgstr "Hinardekirin têk çû"
 
@@ -2017,6 +2052,7 @@ msgid "Failed to add interest"
 msgstr "Zêdekirina balkêşiyê neserkeftî bû"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -2030,8 +2066,13 @@ msgstr "Çêkirina wekîlatiyê neserkeftî bû"
 msgid "Failed to create domain"
 msgstr "Çêkirina domanê neserkeftî bû"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "Çêkirina xalê neserkeftî bû"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Çêkirina lînkê neserkeftî bû"
 
@@ -2255,6 +2296,7 @@ msgstr "Rojanekirina pêşfaravabûn neserkeftî bû"
 
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/domains/index.tsx
 msgid "Failed to update domain"
 msgstr "Rojanekirina domanê neserkeftî bû"
 
@@ -2436,6 +2478,15 @@ msgstr "Nasnameya muxatebê GitHub"
 msgid "GitHub client secret"
 msgstr "Veşartiya muxatebê GitHub"
 
+#: src/features/system/handles.tsx
+msgid "Give"
+msgstr "Bide"
+
+#: src/features/system/handles.tsx
+#: src/features/system/handles.tsx
+msgid "Give a handle"
+msgstr "Navê bikarhêner bide"
+
 #: ../../../lib/web/src/features/errors/access-denied-error.tsx
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
@@ -2453,6 +2504,11 @@ msgstr "Nasnameya muxatebê Google"
 msgid "Google client secret"
 msgstr "Veşartiya muxatebê Google"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "Kesk"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
 msgstr "Kom"
@@ -2466,6 +2522,8 @@ msgstr "Li gorî kom bike"
 msgid "Group: {0}"
 msgstr "Kom: {0}"
 
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Handle"
 msgstr "Navê bikarhêner"
@@ -2474,6 +2532,10 @@ msgstr "Navê bikarhêner"
 #: src/features/user/networks.tsx
 msgid "Handle actions"
 msgstr "Çalakiyên navê bikarhêner"
+
+#: src/features/system/handles.tsx
+msgid "Handle given"
+msgstr "Navê bikarhêner hat dayîn"
 
 #: src/features/user/networks.tsx
 msgid "Handle on {domain}"
@@ -2489,6 +2551,7 @@ msgid "Handle reserved"
 msgstr "Navê bikarhêner hat rezervekirin"
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/domains/index.tsx
 #: src/features/system/handles.tsx
 #: src/features/system/handles.tsx
 msgid "Handles"
@@ -2497,6 +2560,10 @@ msgstr "Navên bikarhêner"
 #: src/features/system/settings.tsx
 msgid "Handles each user may reserve"
 msgstr "Hejmara navên bikarhêner ku her bikarhêner dikare rezerve bike"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "Koda hex"
 
 #: src/features/user/networks.tsx
 msgid "Hide from profile"
@@ -2557,6 +2624,8 @@ msgid "Hot"
 msgstr "Germ"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "Nasname"
 
@@ -2643,6 +2712,11 @@ msgstr "Hûrgiliyên xalê"
 msgid "Just now"
 msgstr "Nuha"
 
+#: src/features/user/networks.tsx
+msgctxt "cryptographic"
+msgid "Key"
+msgstr "Mifte"
+
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Kurtek klavyeyê"
@@ -2727,6 +2801,7 @@ msgstr "Serkeftina dawî"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Last used"
 msgstr "Bikaranîna dawîn"
 
@@ -2743,6 +2818,10 @@ msgstr "Hiqûqî"
 msgid "Letters and digits only, starting with a letter, 3 to 20 characters"
 msgstr "Tenê tîp û hejmar, bi tîpekê dest pê dike, 3 heta 20 karakter"
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "Tenê tîp, hejmar, xêzik û binxêz"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "Tenê tîp, hejmar, valahî, kêşan û xêzikên paldayî"
@@ -2751,10 +2830,10 @@ msgstr "Tenê tîp, hejmar, valahî, kêşan û xêzikên paldayî"
 msgid "Light"
 msgstr "Ronî"
 
-#: ../../../lib/web/src/components/options-menu.tsx
 #: src/features/user/networks.tsx
+msgctxt "verb"
 msgid "Link"
-msgstr "Girêdan"
+msgstr "Girê bide"
 
 #: src/features/user/login.tsx
 msgid "Link account"
@@ -2774,6 +2853,8 @@ msgid "Linked accounts"
 msgstr "Hesabên girêdayî"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Lînka"
@@ -2943,6 +3024,7 @@ msgid "Members"
 msgstr "Endam"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "Menû"
 
@@ -3013,6 +3095,11 @@ msgstr "Duşem"
 msgid "Month"
 msgstr "Meh"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "Tevgerên zêdetir"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Vebijarkên zêdetir"
@@ -3027,6 +3114,17 @@ msgstr "Hesabeke Bluesky veguhezîne vir"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
+msgid "Move here"
+msgstr "Veguhezîne vir"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "Bar bike bo"
+
+#: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Move to another account"
 msgstr "Bo hesabekî din biguhêze"
 
@@ -3038,6 +3136,10 @@ msgstr "Hate guhastin"
 #: src/features/user/networks.tsx
 msgid "Moved to {0}"
 msgstr "Hate guhastin bo {0}"
+
+#: src/features/user/networks.tsx
+msgid "Moving here"
+msgstr "Tê vir"
 
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
@@ -3059,6 +3161,7 @@ msgstr "Passkeya min"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 #: src/features/system/handles.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3067,6 +3170,7 @@ msgstr "Passkeya min"
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/notifications.tsx
+#: src/features/user/sessions.tsx
 msgid "Name"
 msgstr "Nav"
 
@@ -3124,6 +3228,8 @@ msgstr "Tor"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
@@ -3310,10 +3416,6 @@ msgstr "Ti rapor nehatine çareserkirin."
 msgid "No results found"
 msgstr "Encam nehat dîtin"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "Tu encam nehatin dîtin."
-
 #: src/features/domains/index.tsx
 msgid "No routes configured"
 msgstr "Tu rê nehatine mîhengkirin"
@@ -3356,6 +3458,7 @@ msgstr "Tu dîtin tune"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3404,6 +3507,10 @@ msgstr "Ne girêdayî"
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Not found"
 msgstr "Nehat dîtin"
+
+#: src/features/user/networks.tsx
+msgid "Not moved here yet"
+msgstr "Hêj nehatiye vir veguhestin"
 
 #: ../../../lib/web/src/components/ui/editable-field-row.tsx
 msgid "Not set"
@@ -3465,10 +3572,6 @@ msgstr "Formata hejmaran"
 msgid "Oldest queued message"
 msgstr "Peyama herî kevn a di dorê de"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "Vekirî"
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
 msgstr "Wey! Rûpel nehat dîtin!"
@@ -3487,7 +3590,6 @@ msgid "Open menu"
 msgstr "Menûyê veke"
 
 #: ../../../lib/web/src/components/layout/top-bar.tsx
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "Navîgasyonê veke"
 
@@ -3498,6 +3600,10 @@ msgstr "Çalakiyên vebijêrkê veke"
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Open selected card"
 msgstr "Karta hilbijartî veke"
+
+#: src/features/domains/index.tsx
+msgid "Open to everyone"
+msgstr "Ji bo hemû kesan veke"
 
 #: src/features/system/users.tsx
 msgid "Open user actions"
@@ -3537,6 +3643,11 @@ msgstr "Navê vebijêrkê"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Options"
 msgstr "Vebijêrk"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "Porteqalî"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
@@ -3686,6 +3797,11 @@ msgctxt "block kind"
 msgid "Person"
 msgstr "Kes"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "Pembe"
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -3724,6 +3840,10 @@ msgstr "Tercîh"
 #: src/features/user/preferences.tsx
 msgid "Preferences reset to defaults"
 msgstr "Tercih ji bo standardan hate vegerandin"
+
+#: src/features/user/data.tsx
+msgid "Preparing your data"
+msgstr "Daneyên we têne amadekirin"
 
 #: src/features/system/handles.tsx
 #: src/features/system/users.tsx
@@ -3771,6 +3891,10 @@ msgstr "Tê pêvajokirin…"
 #: src/features/user/networks.tsx
 msgid "Profile"
 msgstr "Profîl"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "Daxwaz ber bi standard ve hate vegerandin"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
@@ -3863,10 +3987,24 @@ msgstr "Di tomarê de deng tune"
 msgid "Recovery codes"
 msgstr "Kodên vegerê"
 
+#: src/features/user/login.tsx
+msgid "Recovery codes are turned off by the server administrator."
+msgstr "Kodên vegerê ji aliyê rêveberê pêşkêşkerê ve hatine girtin."
+
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Recovery key"
 msgstr "Mifteya vegerê"
+
+#: src/features/user/networks.tsx
+msgid "Recovery key (unconfirmed)"
+msgstr "Mifteya vegerê (nepiştrastkirî)"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "Sor"
 
 #: src/features/domains/index.tsx
 msgid "Redirect"
@@ -3982,6 +4120,7 @@ msgstr "Bîranîn"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3996,12 +4135,6 @@ msgstr "Rake"
 msgid "Remove (re-create on next notification)"
 msgstr "Rake (di agahdariya pêştir de ji nû ve biafirîne)"
 
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "Fîltera {0} rake"
-
 #: src/features/user/networks.tsx
 msgid "Remove {alias}"
 msgstr "{alias} rake"
@@ -4011,7 +4144,6 @@ msgid "Remove {labeler}"
 msgstr "{labeler} rake"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -4050,6 +4182,10 @@ msgstr "Babetê rake"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "Girêdanê rake"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "Endamê rake"
 
 #: src/features/system/users.tsx
 msgid "Remove suspension"
@@ -4103,10 +4239,11 @@ msgstr "Kilîta servera Matrix ji bo {replacing} were guhertin?"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "Bersiv"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "Bersiv ji {0} re"
@@ -4145,9 +4282,11 @@ msgstr "Dîsa e-nameyê bişîne"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Reserve"
 msgstr "Rezerve bike"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Reserve this handle?"
 msgstr "Vî navê bikarhêner rezerve bike?"
@@ -4221,6 +4360,8 @@ msgstr "Vegere standardê"
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Revoke"
 msgstr "Vekişîne"
 
@@ -4266,6 +4407,10 @@ msgstr "Vê şîfreyê vekişîne?"
 msgid "Revoke this sign-in?"
 msgstr "Vê têketinê vekişîne?"
 
+#: src/features/user/sessions.tsx
+msgid "Revoke this token?"
+msgstr "Vê tokenê vekişîne?"
+
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 msgid "Role"
@@ -4275,6 +4420,10 @@ msgstr "Rol"
 msgctxt "chat"
 msgid "Room"
 msgstr "Ode"
+
+#: src/features/user/networks.tsx
+msgid "Rotation key"
+msgstr "Mifteya zivirandinê"
 
 #: src/features/domains/index.tsx
 msgid "Route created"
@@ -4306,12 +4455,9 @@ msgid "RSS access revoked"
 msgstr "Gihîştina RSS hate vekişandin"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "Feeda RSS"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "URL ya RSS hate kopîkirin"
 
 #. placeholder {0}: feed.name
 #: src/features/user/notifications.tsx
@@ -4359,12 +4505,10 @@ msgstr "Van kodan tomar bike"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/combo-select.tsx
 msgid "Search"
 msgstr "Lêger"
@@ -4562,6 +4706,7 @@ msgstr "Mîheng"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Share"
 msgstr "Parve bike"
 
@@ -4619,6 +4764,14 @@ msgstr "Têketin"
 msgid "Sign-in revoked"
 msgstr "Têketin hate vekişandin"
 
+#: src/features/user/networks.tsx
+msgid "Signing key"
+msgstr "Mifteya îmzekirinê"
+
+#: src/features/user/networks.tsx
+msgid "Signing key (unconfirmed)"
+msgstr "Mifteya îmzekirinê (nepiştrastkirî)"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Signing out..."
 msgstr "Derketin tê kirin..."
@@ -4627,6 +4780,11 @@ msgstr "Derketin tê kirin..."
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Single line of text only"
 msgstr "Tenê rêza yek a nivîsê"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "Bozê şîfer"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
@@ -4803,6 +4961,11 @@ msgstr "Ji weşanê hat derxistin"
 msgid "Target"
 msgstr "Armanc"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "Kesk-şîn"
+
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
 msgid "Tentative"
@@ -4866,6 +5029,10 @@ msgstr "Ew nav hatiye girtin"
 msgid "That was too large to upload. Remove or shrink files and try again."
 msgstr "Ji bo barkirinê pir mezin bû. Pelan rake an biçûk bike û dîsa biceribîne."
 
+#: src/features/user/login.tsx
+msgid "The authenticator app is turned off by the server administrator."
+msgstr "Sepana rastandinê ji aliyê rêveberê pêşkêşkerê ve hatiye girtin."
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The camera is already in use"
 msgstr "Kamera jixwe tê bikaranîn"
@@ -4889,6 +5056,10 @@ msgstr "Feeda sereke hatiye jêbirin"
 #: src/features/user/networks.tsx
 msgid "The home feed is private"
 msgstr "Feeda sereke taybet e"
+
+#: src/features/user/networks.tsx
+msgid "The identity directory did not confirm this key, but may be using it. Keep it, and make another later if the account still shows no recovery key."
+msgstr "Rêbera nasnameyan ev mifte piştrast nekir, lê dibe ku wê bi kar tîne. Wê biparêze, û heke hesab hîn jî tu mifteya vegerê nîşan nade, paşê yeke din çêke."
 
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The microphone request was not answered"
@@ -5050,13 +5221,6 @@ msgstr "Bo"
 msgid "Toggle section"
 msgstr "Beşê biguhêre"
 
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "Darikê alî biguhêre"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
 msgstr "Vebijarkên dîtinê biguherîne"
@@ -5064,6 +5228,14 @@ msgstr "Vebijarkên dîtinê biguherîne"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 msgid "Toggle watched filter"
 msgstr "Parzûna temaşekirî biguherîne"
+
+#: src/features/user/sessions.tsx
+msgid "Token revoked"
+msgstr "Token hate vekişandin"
+
+#: src/features/user/sessions.tsx
+msgid "Tokens"
+msgstr "Token"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Too many requests"
@@ -5123,10 +5295,6 @@ msgstr "Tomara TXT nehate dîtin"
 #: src/features/user/connected-accounts.tsx
 msgid "Type"
 msgstr "Cure"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "Fermanek an lêgerînê binivîse"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5194,9 +5362,10 @@ msgstr "Yekîne"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5406,6 +5575,11 @@ msgstr "Hûragahên tiştî bibîne û sererast bike"
 msgid "View controls"
 msgstr "Kontrolên dîtinê"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "Binefşî"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Tomarkirina dengî di vê gerokê de nayê destekkirin"
@@ -5422,7 +5596,6 @@ msgid "Watch"
 msgstr "Temaşe bike"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "Temaşekirî"
 
@@ -5447,6 +5620,11 @@ msgstr "Çarşem"
 #: src/features/user/preferences.tsx
 msgid "Week starts on"
 msgstr "Hefte dest pê dike li"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "Spî"
 
 #: src/features/system/status.tsx
 #: src/features/system/status.tsx
@@ -5498,6 +5676,10 @@ msgstr "Tu gihîştî sînorê navên xwe yên bikarhêner"
 msgid "You won't be able to sign in with {0} anymore. Make sure you still have another way to log in."
 msgstr "Tu êdî nikarî bi {0} tevlî bibî. Pê bawer be ku rêyeke din ji bo têketinê heye."
 
+#: src/features/user/login.tsx
+msgid "You won't be able to sign in with {account} anymore. The account stays linked. Make sure you still have another way to log in."
+msgstr "Tu êdî nikarî bi {account} tevlî bibî. Hesab girêdayî dimîne. Pê bawer be ku rêyeke din ji bo têketinê heye."
+
 #: ../../../lib/web/src/components/restore-banner.tsx
 msgid "Your account was moved here from {source}. Until you delete it there, messages and notifications may reach both servers, some of your content keeps being served from the old server, and followers may take a few minutes to find you here."
 msgstr "Hesabê we ji {source} hat vir veguheztin. Heya ku hûn wê li wir jênebin, peyam û agahdarî dikarin gihîjin her du servaran, hin naveroka we ji serverê kevn tê dayîn û şopîner dibe ku çend hûrdeman hewce bikin ku we li vir bibînin."
@@ -5521,6 +5703,10 @@ msgstr "Daneyên we"
 #: src/features/user/data.tsx
 msgid "Your data is downloading"
 msgstr "Daneyên te tên dakêşan"
+
+#: src/features/user/data.tsx
+msgid "Your data is ready to download"
+msgstr "Daneyên we ji bo dakêşanê amade ne"
 
 #: src/features/user/data.tsx
 msgid "Your private keys are included, encrypted with this passphrase. Store it safely. You'll need it to restore."

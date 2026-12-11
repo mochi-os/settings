@@ -57,6 +57,7 @@ msgid "\"{0}\" will be unlinked. What was published through it stays on {1}."
 msgstr "\"{0}\" จะถูกเลิกเชื่อมโยง สิ่งที่เผยแพร่ผ่านบัญชีนี้จะยังคงอยู่บน {1}"
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "\"{address}\" will be yours on every network this server offers. A handle cannot be renamed; releasing it later removes its accounts and their followers."
 msgstr "\"{address}\" จะเป็นของคุณในทุกเครือข่ายที่เซิร์ฟเวอร์นี้มีให้ ชื่อแฝงเปลี่ยนชื่อไม่ได้ หากปล่อยในภายหลังจะลบบัญชีของชื่อแฝงนั้นและผู้ติดตามของบัญชีเหล่านั้น"
 
@@ -93,6 +94,7 @@ msgstr "(คุณ)"
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-tree-view.tsx
 msgid "[not set]"
 msgstr "[ไม่ได้ตั้ง]"
@@ -126,7 +128,7 @@ msgstr "{0, plural, one {เปลี่ยนแปลง # ไฟล์} other
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# ผลลัพธ์} other {# ผลลัพธ์}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -168,8 +170,8 @@ msgstr "{0} · พุช"
 msgid "{0} (development)"
 msgstr "{0} (กำลังพัฒนา)"
 
-#. placeholder {0}: formatNumber(network.relay.accounts ?? 0)
-#. placeholder {1}: formatNumber(network.relay.limit)
+#. placeholder {0}: formatNumber(relay.accounts ?? 0)
+#. placeholder {1}: formatNumber(relay.limit)
 #: src/features/system/status.tsx
 msgid "{0} / {1} accounts"
 msgstr "{0} / {1} บัญชี"
@@ -202,10 +204,6 @@ msgstr "{count, plural, other {แสดง {first}–{last} จาก {total} �
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day} {from} ถึง {to}"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "ชื่อ {entityLabel}"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -386,6 +384,7 @@ msgstr "บัญชีที่อื่น"
 msgid "Account linked"
 msgstr "เชื่อมบัญชีแล้ว"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Account moved"
 msgstr "ย้ายบัญชีแล้ว"
@@ -605,10 +604,6 @@ msgstr "ความคิดเห็นทั้งหมด"
 msgid "All day"
 msgstr "ตลอดวัน"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "อนุญาตให้ทุกคนค้นหา{entityLabel}"
-
 #: src/features/system/settings.tsx
 msgid "Allow new signups"
 msgstr "อนุญาตการสมัครใหม่"
@@ -629,6 +624,11 @@ msgstr "อนุญาตให้ผู้ใช้ติดตั้งแอ
 msgid "Allowed"
 msgstr "อนุญาต"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "อำพัน"
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "เกิดข้อผิดพลาด"
@@ -639,6 +639,7 @@ msgid "An unexpected error occurred"
 msgstr "เกิดข้อผิดพลาดที่ไม่คาดคิด"
 
 #: src/features/user/connected-accounts.tsx
+#: src/hooks/use-account.ts
 msgid "Android client"
 msgstr "ไคลเอนต์ Android"
 
@@ -663,7 +664,12 @@ msgstr "ใครก็ตามที่เข้าสู่ระบบ"
 msgid "Anything subscribed to this feed will stop receiving it. You can copy a new URL afterwards."
 msgstr "ทุกอย่างที่สมัครรับฟีดนี้จะหยุดรับ คุณสามารถคัดลอก URL ใหม่ได้ภายหลัง"
 
+#: src/features/user/sessions.tsx
+msgid "Anything using it will no longer act as you."
+msgstr "สิ่งที่ใช้โทเคนนี้จะไม่สามารถดำเนินการในนามของคุณได้อีก"
+
 #: src/features/domains/index.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "App"
 msgstr "แอป"
@@ -765,6 +771,7 @@ msgid "Automatic certificates"
 msgstr "ใบรับรองอัตโนมัติ"
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Available"
 msgstr "ใช้ได้"
 
@@ -811,6 +818,11 @@ msgstr "อัปเดตแบนเนอร์แล้ว"
 msgid "Binary file not shown"
 msgstr "ไม่แสดงไฟล์ไบนารี"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "ดำ"
+
 #: src/features/system/blocks.tsx
 #: src/features/system/reports.tsx
 #: src/features/user/networks.tsx
@@ -828,9 +840,12 @@ msgid "Block {0}?"
 msgstr "บล็อก {0} หรือไม่?"
 
 #: ../../../lib/web/src/components/member-list.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "บล็อก {name}"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "บล็อกสมาชิก"
 
 #: src/features/system/reports.tsx
 msgid "Block server {host}"
@@ -872,9 +887,18 @@ msgstr "บล็อกการนำทางไปยังลิงก์ท
 msgid "Blocks"
 msgstr "บล็อก"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "น้ำเงิน"
+
 #: src/features/system/settings.tsx
 msgid "Bluesky labellers"
 msgstr "ผู้ติดป้ายกำกับ Bluesky"
+
+#: src/features/system/status.tsx
+msgid "Bluesky relay"
+msgstr "รีเลย์ Bluesky"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
@@ -932,10 +956,12 @@ msgstr "กล้องไม่พร้อมใช้งาน"
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/login.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
@@ -1051,9 +1077,15 @@ msgstr "เลือกไฟล์"
 msgid "Choose language"
 msgstr "เลือกภาษา"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "คลาส"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1063,10 +1095,6 @@ msgstr "เลือกภาษา"
 #: src/features/system/settings.tsx
 msgid "Clear"
 msgstr "ล้าง"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "ล้างทั้งหมด"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -1094,13 +1122,9 @@ msgstr "ปิดบัญชี"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "ปิดการนำทาง"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "ปิดแผง"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1235,10 +1259,6 @@ msgstr "ไม่พบเนื้อหา"
 msgid "Content not modified"
 msgstr "ไม่มีการแก้ไขเนื้อหา"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "ข้อมูลบริบทและรายละเอียด"
-
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 #: src/features/user/networks.tsx
 msgid "Continue"
@@ -1263,6 +1283,7 @@ msgid "Copied"
 msgstr "คัดลอกแล้ว"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "คัดลอกไปยังคลิปบอร์ดแล้ว"
@@ -1304,6 +1325,10 @@ msgstr "ไม่สามารถเปลี่ยนการบล็อก
 msgid "Could not change the profile"
 msgstr "ไม่สามารถเปลี่ยนโปรไฟล์ได้"
 
+#: src/features/user/networks.tsx
+msgid "Could not check the name"
+msgstr "ตรวจสอบชื่อไม่ได้"
+
 #: src/features/user/close-account.tsx
 msgid "Could not close your account"
 msgstr "ไม่สามารถปิดบัญชีของคุณได้"
@@ -1321,6 +1346,10 @@ msgstr "คัดลอกรหัสไม่สำเร็จ เลือ�
 #: src/features/user/networks.tsx
 msgid "Could not create the account"
 msgstr "สร้างบัญชีไม่ได้"
+
+#: src/features/system/handles.tsx
+msgid "Could not give the handle"
+msgstr "มอบชื่อแฝงไม่ได้"
 
 #: src/hooks/use-oauth-result.ts
 msgid "Could not link account"
@@ -1343,6 +1372,7 @@ msgstr "ไม่สามารถสร้างรหัสผ่านได
 msgid "Could not make the recovery key"
 msgstr "สร้างคีย์กู้คืนไม่ได้"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Could not move the account"
 msgstr "ไม่สามารถย้ายบัญชีได้"
@@ -1368,6 +1398,7 @@ msgstr "จองชื่อแฝงไม่ได้"
 msgid "Could not resolve the report"
 msgstr "ไม่สามารถจัดการรายงานได้"
 
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "Could not revoke"
 msgstr "ไม่สามารถเพิกถอนได้"
@@ -1416,10 +1447,6 @@ msgstr "ไม่สามารถยืนยันด้วยบัญชี
 msgid "Create"
 msgstr "สร้าง"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "สร้าง{entityLabel}"
-
 #: src/features/domains/index.tsx
 msgid "Create a TXT record for <0>{record}</0>"
 msgstr "สร้างเรกคอร์ด TXT สำหรับ <0>{record}</0>"
@@ -1442,6 +1469,7 @@ msgstr "สร้างผู้ใช้"
 #: src/features/user/networks.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Created"
 msgstr "สร้างแล้ว"
 
@@ -1449,14 +1477,15 @@ msgstr "สร้างแล้ว"
 msgid "Created {field}"
 msgstr "สร้าง {field}"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "ตำแหน่งปัจจุบัน"
-
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "กำหนดเอง"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "ไซแอน"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -1662,10 +1691,6 @@ msgstr "คำอธิบาย"
 msgid "Destinations"
 msgstr "ปลายทาง"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "แผงรายละเอียด"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1781,6 +1806,8 @@ msgid "Does not match the required pattern"
 msgstr "ไม่ตรงกับรูปแบบที่กำหนด"
 
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Domain"
 msgstr "โดเมน"
@@ -1801,6 +1828,7 @@ msgstr "โดเมนหรือบุคคลที่จะบล็อก
 msgid "Domain to block"
 msgstr "โดเมนที่จะบล็อก"
 
+#: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 msgid "Domain updated"
@@ -1827,6 +1855,7 @@ msgstr "เสร็จสิ้น"
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: src/features/user/data.tsx
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Download"
 msgstr "ดาวน์โหลด"
 
@@ -1851,6 +1880,10 @@ msgstr "ดาวน์โหลด Mochi {latest} และรีสตาร�
 #: src/features/user/data.tsx
 msgid "Download your data"
 msgstr "ดาวน์โหลดข้อมูลของคุณ"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "ถูกทำซ้ำโดย"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1921,6 +1954,7 @@ msgid "Edit view"
 msgstr "แก้ไขมุมมอง"
 
 #: ../../../lib/web/src/features/accounts/types.ts
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
@@ -1988,6 +2022,7 @@ msgid "Expand sidebar"
 msgstr "ขยายแถบด้านข้าง"
 
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Export failed"
 msgstr "การส่งออกล้มเหลว"
 
@@ -2017,6 +2052,7 @@ msgid "Failed to add interest"
 msgstr "ไม่สามารถเพิ่มความสนใจได้"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -2030,8 +2066,13 @@ msgstr "ไม่สามารถสร้างการมอบหมาย
 msgid "Failed to create domain"
 msgstr "ไม่สามารถสร้างโดเมนได้"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "ไม่สามารถสร้างรายการได้"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "ไม่สามารถสร้างลิงก์ได้"
 
@@ -2255,6 +2296,7 @@ msgstr "ไม่สามารถอัปเดตค่าเริ่มต
 
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/domains/index.tsx
 msgid "Failed to update domain"
 msgstr "ไม่สามารถอัปเดตโดเมนได้"
 
@@ -2436,6 +2478,15 @@ msgstr "ID ไคลเอ็นต์ GitHub"
 msgid "GitHub client secret"
 msgstr "ความลับไคลเอ็นต์ GitHub"
 
+#: src/features/system/handles.tsx
+msgid "Give"
+msgstr "มอบ"
+
+#: src/features/system/handles.tsx
+#: src/features/system/handles.tsx
+msgid "Give a handle"
+msgstr "มอบชื่อแฝง"
+
 #: ../../../lib/web/src/features/errors/access-denied-error.tsx
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
@@ -2453,6 +2504,11 @@ msgstr "ID ไคลเอ็นต์ Google"
 msgid "Google client secret"
 msgstr "ความลับไคลเอ็นต์ Google"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "เขียว"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
 msgstr "กลุ่ม"
@@ -2466,6 +2522,8 @@ msgstr "จัดกลุ่มตาม"
 msgid "Group: {0}"
 msgstr "กลุ่ม: {0}"
 
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Handle"
 msgstr "ชื่อแฝง"
@@ -2474,6 +2532,10 @@ msgstr "ชื่อแฝง"
 #: src/features/user/networks.tsx
 msgid "Handle actions"
 msgstr "การดำเนินการของชื่อแฝง"
+
+#: src/features/system/handles.tsx
+msgid "Handle given"
+msgstr "มอบชื่อแฝงแล้ว"
 
 #: src/features/user/networks.tsx
 msgid "Handle on {domain}"
@@ -2489,6 +2551,7 @@ msgid "Handle reserved"
 msgstr "จองชื่อแฝงแล้ว"
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/domains/index.tsx
 #: src/features/system/handles.tsx
 #: src/features/system/handles.tsx
 msgid "Handles"
@@ -2497,6 +2560,10 @@ msgstr "ชื่อแฝง"
 #: src/features/system/settings.tsx
 msgid "Handles each user may reserve"
 msgstr "จำนวนชื่อแฝงที่ผู้ใช้แต่ละคนจองได้"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "รหัสฐานสิบหก"
 
 #: src/features/user/networks.tsx
 msgid "Hide from profile"
@@ -2557,6 +2624,8 @@ msgid "Hot"
 msgstr "ยอดนิยม"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "รหัส"
 
@@ -2643,6 +2712,11 @@ msgstr "รายละเอียดรายการ"
 msgid "Just now"
 msgstr "เมื่อสักครู่"
 
+#: src/features/user/networks.tsx
+msgctxt "cryptographic"
+msgid "Key"
+msgstr "คีย์"
+
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "ทางลัดแป้นพิมพ์"
@@ -2727,6 +2801,7 @@ msgstr "สำเร็จล่าสุด"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Last used"
 msgstr "ใช้งานล่าสุด"
 
@@ -2743,6 +2818,10 @@ msgstr "กฎหมาย"
 msgid "Letters and digits only, starting with a letter, 3 to 20 characters"
 msgstr "ตัวอักษรและตัวเลขเท่านั้น ขึ้นต้นด้วยตัวอักษร ยาว 3 ถึง 20 อักขระ"
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "ตัวอักษร ตัวเลข ขีดกลาง และขีดล่างเท่านั้น"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "ใช้ได้เฉพาะตัวอักษร ตัวเลข ช่องว่าง ยัติภังค์ และเครื่องหมายทับ"
@@ -2751,10 +2830,10 @@ msgstr "ใช้ได้เฉพาะตัวอักษร ตัวเ�
 msgid "Light"
 msgstr "สว่าง"
 
-#: ../../../lib/web/src/components/options-menu.tsx
 #: src/features/user/networks.tsx
+msgctxt "verb"
 msgid "Link"
-msgstr "ลิงก์"
+msgstr "เชื่อมโยง"
 
 #: src/features/user/login.tsx
 msgid "Link account"
@@ -2774,6 +2853,8 @@ msgid "Linked accounts"
 msgstr "บัญชีที่เชื่อมโยง"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "ลิงก์"
@@ -2943,6 +3024,7 @@ msgid "Members"
 msgstr "สมาชิก"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "เมนู"
 
@@ -3013,6 +3095,11 @@ msgstr "วันจันทร์"
 msgid "Month"
 msgstr "เดือน"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "การกระทำเพิ่มเติม"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "ตัวเลือกเพิ่มเติม"
@@ -3027,6 +3114,17 @@ msgstr "ย้ายบัญชี Bluesky มาที่นี่"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
+msgid "Move here"
+msgstr "ย้ายมาที่นี่"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "ย้ายไปที่"
+
+#: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Move to another account"
 msgstr "ย้ายไปยังบัญชีอื่น"
 
@@ -3038,6 +3136,10 @@ msgstr "ย้ายแล้ว"
 #: src/features/user/networks.tsx
 msgid "Moved to {0}"
 msgstr "ย้ายไปที่ {0} แล้ว"
+
+#: src/features/user/networks.tsx
+msgid "Moving here"
+msgstr "กำลังย้ายมาที่นี่"
 
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
@@ -3059,6 +3161,7 @@ msgstr "พาสคีย์ของฉัน"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 #: src/features/system/handles.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3067,6 +3170,7 @@ msgstr "พาสคีย์ของฉัน"
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/notifications.tsx
+#: src/features/user/sessions.tsx
 msgid "Name"
 msgstr "ชื่อ"
 
@@ -3124,6 +3228,8 @@ msgstr "เครือข่าย"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
@@ -3310,10 +3416,6 @@ msgstr "ยังไม่มีรายงานที่จัดการแ
 msgid "No results found"
 msgstr "ไม่พบผลลัพธ์"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "ไม่พบผลลัพธ์"
-
 #: src/features/domains/index.tsx
 msgid "No routes configured"
 msgstr "ยังไม่ได้ตั้งค่าเส้นทาง"
@@ -3356,6 +3458,7 @@ msgstr "ไม่มีการเข้าชม"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3404,6 +3507,10 @@ msgstr "ไม่ได้เชื่อมต่อ"
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Not found"
 msgstr "ไม่พบ"
+
+#: src/features/user/networks.tsx
+msgid "Not moved here yet"
+msgstr "ยังไม่ได้ย้ายมาที่นี่"
 
 #: ../../../lib/web/src/components/ui/editable-field-row.tsx
 msgid "Not set"
@@ -3465,10 +3572,6 @@ msgstr "รูปแบบตัวเลข"
 msgid "Oldest queued message"
 msgstr "ข้อความเก่าที่สุดในคิว"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "เปิด"
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
 msgstr "ขออภัย! ไม่พบหน้านี้!"
@@ -3487,7 +3590,6 @@ msgid "Open menu"
 msgstr "เปิดเมนู"
 
 #: ../../../lib/web/src/components/layout/top-bar.tsx
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "เปิดการนำทาง"
 
@@ -3498,6 +3600,10 @@ msgstr "เปิดการดำเนินการของตัวเล
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Open selected card"
 msgstr "เปิดการ์ดที่เลือก"
+
+#: src/features/domains/index.tsx
+msgid "Open to everyone"
+msgstr "เปิดให้ทุกคน"
 
 #: src/features/system/users.tsx
 msgid "Open user actions"
@@ -3537,6 +3643,11 @@ msgstr "ชื่อตัวเลือก"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Options"
 msgstr "ตัวเลือก"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "ส้ม"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
@@ -3686,6 +3797,11 @@ msgctxt "block kind"
 msgid "Person"
 msgstr "บุคคล"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "ชมพู"
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -3724,6 +3840,10 @@ msgstr "การตั้งค่า"
 #: src/features/user/preferences.tsx
 msgid "Preferences reset to defaults"
 msgstr "รีเซ็ตการตั้งค่าเป็นค่าเริ่มต้นแล้ว"
+
+#: src/features/user/data.tsx
+msgid "Preparing your data"
+msgstr "กำลังเตรียมข้อมูลของคุณ"
 
 #: src/features/system/handles.tsx
 #: src/features/system/users.tsx
@@ -3771,6 +3891,10 @@ msgstr "กำลังประมวลผล…"
 #: src/features/user/networks.tsx
 msgid "Profile"
 msgstr "โปรไฟล์"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "รีเซ็ตพรอมต์เป็นค่าเริ่มต้นแล้ว"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
@@ -3863,10 +3987,24 @@ msgstr "การบันทึกไม่มีเสียง"
 msgid "Recovery codes"
 msgstr "รหัสกู้คืน"
 
+#: src/features/user/login.tsx
+msgid "Recovery codes are turned off by the server administrator."
+msgstr "รหัสกู้คืนถูกปิดใช้งานโดยผู้ดูแลระบบเซิร์ฟเวอร์"
+
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Recovery key"
 msgstr "คีย์กู้คืน"
+
+#: src/features/user/networks.tsx
+msgid "Recovery key (unconfirmed)"
+msgstr "คีย์กู้คืน (ยังไม่ยืนยัน)"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "แดง"
 
 #: src/features/domains/index.tsx
 msgid "Redirect"
@@ -3982,6 +4120,7 @@ msgstr "การแจ้งเตือน"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3996,12 +4135,6 @@ msgstr "ลบ"
 msgid "Remove (re-create on next notification)"
 msgstr "ลบ (สร้างใหม่ในการแจ้งเตือนครั้งถัดไป)"
 
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "ลบตัวกรอง {0}"
-
 #: src/features/user/networks.tsx
 msgid "Remove {alias}"
 msgstr "ลบ {alias}"
@@ -4011,7 +4144,6 @@ msgid "Remove {labeler}"
 msgstr "ลบ {labeler}"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -4050,6 +4182,10 @@ msgstr "ลบรายการ"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "ลบลิงก์"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "ลบสมาชิก"
 
 #: src/features/system/users.tsx
 msgid "Remove suspension"
@@ -4103,10 +4239,11 @@ msgstr "แทนที่คีย์เซิร์ฟเวอร์ Matrix �
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "ตอบกลับ"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "ตอบกลับ {0}"
@@ -4145,9 +4282,11 @@ msgstr "ส่งอีเมลอีกครั้ง"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Reserve"
 msgstr "จอง"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Reserve this handle?"
 msgstr "จองชื่อแฝงนี้หรือไม่?"
@@ -4221,6 +4360,8 @@ msgstr "คืนค่าเริ่มต้น"
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Revoke"
 msgstr "เพิกถอน"
 
@@ -4266,6 +4407,10 @@ msgstr "เพิกถอนรหัสผ่านนี้หรือไม
 msgid "Revoke this sign-in?"
 msgstr "เพิกถอนการเข้าสู่ระบบนี้หรือไม่?"
 
+#: src/features/user/sessions.tsx
+msgid "Revoke this token?"
+msgstr "เพิกถอนโทเคนนี้หรือไม่?"
+
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 msgid "Role"
@@ -4275,6 +4420,10 @@ msgstr "บทบาท"
 msgctxt "chat"
 msgid "Room"
 msgstr "ห้อง"
+
+#: src/features/user/networks.tsx
+msgid "Rotation key"
+msgstr "คีย์หมุนเวียน"
 
 #: src/features/domains/index.tsx
 msgid "Route created"
@@ -4306,12 +4455,9 @@ msgid "RSS access revoked"
 msgstr "เพิกถอนการเข้าถึง RSS แล้ว"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "ฟีด RSS"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "คัดลอก URL RSS ไปยังคลิปบอร์ดแล้ว"
 
 #. placeholder {0}: feed.name
 #: src/features/user/notifications.tsx
@@ -4359,12 +4505,10 @@ msgstr "บันทึกรหัสเหล่านี้"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/combo-select.tsx
 msgid "Search"
 msgstr "ค้นหา"
@@ -4562,6 +4706,7 @@ msgstr "การตั้งค่า"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Share"
 msgstr "แชร์"
 
@@ -4619,6 +4764,14 @@ msgstr "เข้าสู่ระบบ"
 msgid "Sign-in revoked"
 msgstr "เพิกถอนการเข้าสู่ระบบแล้ว"
 
+#: src/features/user/networks.tsx
+msgid "Signing key"
+msgstr "คีย์ลงนาม"
+
+#: src/features/user/networks.tsx
+msgid "Signing key (unconfirmed)"
+msgstr "คีย์ลงนาม (ยังไม่ยืนยัน)"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Signing out..."
 msgstr "กำลังออกจากระบบ..."
@@ -4627,6 +4780,11 @@ msgstr "กำลังออกจากระบบ..."
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Single line of text only"
 msgstr "ข้อความบรรทัดเดียวเท่านั้น"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "เทาหินชนวน"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
@@ -4803,6 +4961,11 @@ msgstr "ถูกระงับ"
 msgid "Target"
 msgstr "เป้าหมาย"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "เขียวอมฟ้า"
+
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
 msgid "Tentative"
@@ -4866,6 +5029,10 @@ msgstr "ชื่อนั้นมีผู้ใช้แล้ว"
 msgid "That was too large to upload. Remove or shrink files and try again."
 msgstr "ใหญ่เกินกว่าจะอัปโหลดได้ ลบหรือย่อไฟล์แล้วลองอีกครั้ง"
 
+#: src/features/user/login.tsx
+msgid "The authenticator app is turned off by the server administrator."
+msgstr "แอปยืนยันตัวตนถูกปิดใช้งานโดยผู้ดูแลระบบเซิร์ฟเวอร์"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The camera is already in use"
 msgstr "กล้องกำลังถูกใช้งานอยู่แล้ว"
@@ -4889,6 +5056,10 @@ msgstr "ฟีดหลักถูกลบแล้ว"
 #: src/features/user/networks.tsx
 msgid "The home feed is private"
 msgstr "ฟีดหลักเป็นแบบส่วนตัว"
+
+#: src/features/user/networks.tsx
+msgid "The identity directory did not confirm this key, but may be using it. Keep it, and make another later if the account still shows no recovery key."
+msgstr "ไดเรกทอรีข้อมูลประจำตัวไม่ได้ยืนยันคีย์นี้ แต่อาจกำลังใช้งานอยู่ เก็บคีย์นี้ไว้ และสร้างคีย์ใหม่ภายหลังหากบัญชียังคงไม่แสดงคีย์กู้คืน"
 
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The microphone request was not answered"
@@ -5050,13 +5221,6 @@ msgstr "ไปยัง"
 msgid "Toggle section"
 msgstr "สลับส่วน"
 
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "สลับแถบด้านข้าง"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
 msgstr "สลับตัวเลือกมุมมอง"
@@ -5064,6 +5228,14 @@ msgstr "สลับตัวเลือกมุมมอง"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 msgid "Toggle watched filter"
 msgstr "สลับตัวกรองที่ติดตาม"
+
+#: src/features/user/sessions.tsx
+msgid "Token revoked"
+msgstr "เพิกถอนโทเคนแล้ว"
+
+#: src/features/user/sessions.tsx
+msgid "Tokens"
+msgstr "โทเคน"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Too many requests"
@@ -5123,10 +5295,6 @@ msgstr "ไม่พบเรกคอร์ด TXT"
 #: src/features/user/connected-accounts.tsx
 msgid "Type"
 msgstr "ประเภท"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "พิมพ์คำสั่งหรือค้นหา"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5194,9 +5362,10 @@ msgstr "หน่วย"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5406,6 +5575,11 @@ msgstr "ดูและแก้ไขรายละเอียดรายก
 msgid "View controls"
 msgstr "ตัวควบคุมมุมมอง"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "ม่วง"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "เบราว์เซอร์นี้ไม่รองรับการบันทึกเสียง"
@@ -5422,7 +5596,6 @@ msgid "Watch"
 msgstr "ติดตาม"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "ติดตามแล้ว"
 
@@ -5447,6 +5620,11 @@ msgstr "วันพุธ"
 #: src/features/user/preferences.tsx
 msgid "Week starts on"
 msgstr "สัปดาห์เริ่มต้นวัน"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "ขาว"
 
 #: src/features/system/status.tsx
 #: src/features/system/status.tsx
@@ -5498,6 +5676,10 @@ msgstr "คุณมีชื่อแฝงครบตามจำนวนท
 msgid "You won't be able to sign in with {0} anymore. Make sure you still have another way to log in."
 msgstr "คุณจะไม่สามารถลงชื่อเข้าใช้ด้วย {0} ได้อีกต่อไป ตรวจสอบให้แน่ใจว่าคุณยังมีวิธีอื่นในการเข้าสู่ระบบ"
 
+#: src/features/user/login.tsx
+msgid "You won't be able to sign in with {account} anymore. The account stays linked. Make sure you still have another way to log in."
+msgstr "คุณจะไม่สามารถลงชื่อเข้าใช้ด้วย {account} ได้อีกต่อไป บัญชียังคงเชื่อมโยงอยู่ ตรวจสอบให้แน่ใจว่าคุณยังมีวิธีอื่นในการเข้าสู่ระบบ"
+
 #: ../../../lib/web/src/components/restore-banner.tsx
 msgid "Your account was moved here from {source}. Until you delete it there, messages and notifications may reach both servers, some of your content keeps being served from the old server, and followers may take a few minutes to find you here."
 msgstr "บัญชีของคุณถูกย้ายมาที่นี่จาก {source} จนกว่าคุณจะลบออกที่นั่น ข้อความและการแจ้งเตือนอาจไปถึงทั้งสองเซิร์ฟเวอร์ เนื้อหาบางส่วนของคุณยังคงให้บริการจากเซิร์ฟเวอร์เดิม และผู้ติดตามอาจต้องใช้เวลาสักครู่เพื่อพบคุณที่นี่"
@@ -5521,6 +5703,10 @@ msgstr "ข้อมูลของคุณ"
 #: src/features/user/data.tsx
 msgid "Your data is downloading"
 msgstr "ข้อมูลของคุณกำลังดาวน์โหลด"
+
+#: src/features/user/data.tsx
+msgid "Your data is ready to download"
+msgstr "ข้อมูลของคุณพร้อมให้ดาวน์โหลดแล้ว"
 
 #: src/features/user/data.tsx
 msgid "Your private keys are included, encrypted with this passphrase. Store it safely. You'll need it to restore."

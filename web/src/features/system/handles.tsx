@@ -4,8 +4,9 @@
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
 //
 // The owner's table of every handle with its holder, where the owner releases
-// handles and takes names, the protected ones included.
-import { Fragment, useState } from 'react'
+// handles, takes names, the protected ones included, and gives handles to
+// users.
+import { Fragment, type FormEvent, useState } from 'react'
 import { plural } from '@lingui/core/macro'
 import { Trans, useLingui } from '@lingui/react/macro'
 import {
@@ -19,9 +20,16 @@ import {
   EmptyState,
   GeneralError,
   Input,
+  Label,
   ListSkeleton,
   Main,
   PageHeader,
+  ResponsiveDialog,
+  ResponsiveDialogContent,
+  ResponsiveDialogFooter,
+  ResponsiveDialogHeader,
+  ResponsiveDialogTitle,
+  ResponsiveDialogTrigger,
   Select,
   SelectContent,
   SelectItem,
@@ -47,14 +55,17 @@ import {
   ChevronLeft,
   ChevronRight,
   MoreHorizontal,
+  Plus,
   RotateCcw,
   Search,
   Trash2,
 } from 'lucide-react'
 import { HandleChooser } from '@/features/user/networks'
 import { networkLabel } from '@/lib/networks'
+import { useStepUp } from '@/lib/use-step-up'
 import {
   useSystemAccountTakedown,
+  useSystemHandleGive,
   useSystemHandleRelease,
   useSystemHandles,
   systemHandlesOpening,
@@ -86,6 +97,7 @@ export function SystemHandles() {
     debouncedSearch
   )
   const release = useSystemHandleRelease()
+  const stepUp = useStepUp()
   const takedown = useSystemAccountTakedown()
   const [releasing, setReleasing] = useState<RegistryHandle | null>(null)
   const [takingDown, setTakingDown] = useState<RegistryAccount | null>(null)
@@ -111,14 +123,21 @@ export function SystemHandles() {
     }
   }
 
-  const handleRelease = async (handle: RegistryHandle) => {
-    try {
-      await release.mutateAsync({ name: handle.name, domain: handle.domain })
-      toast.success(t`Handle released`)
-    } catch (err) {
-      toast.error(getErrorMessage(err, t`Could not release the handle`))
-    }
-  }
+  // A release removes the holder's accounts on the handle with all they
+  // published, so it takes a step-up, whose proof the release spends.
+  const handleRelease = (handle: RegistryHandle) =>
+    stepUp.request(async (token) => {
+      try {
+        await release.mutateAsync({
+          name: handle.name,
+          domain: handle.domain,
+          token,
+        })
+        toast.success(t`Handle released`)
+      } catch (err) {
+        toast.error(getErrorMessage(err, t`Could not release the handle`))
+      }
+    })
 
   // The server answers the page in the table's order: by domain, a name
   // under a handle after its handle, then by name.
@@ -147,14 +166,19 @@ export function SystemHandles() {
         }
         icon={<AtSign className='size-4 md:size-5' />}
         actions={
-          <div className='relative w-full md:w-auto'>
-            <Search className='text-muted-foreground absolute start-2.5 top-2.5 h-4 w-4' />
-            <Input
-              placeholder={t`Search handles`}
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className='w-full ps-8 md:w-64'
-            />
+          <div className='flex w-full items-center gap-2 md:w-auto md:gap-4'>
+            <div className='relative min-w-0 flex-1 md:flex-none'>
+              <Search className='text-muted-foreground absolute start-2.5 top-2.5 h-4 w-4' />
+              <Input
+                placeholder={t`Search handles`}
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className='w-full ps-8 md:w-64'
+              />
+            </div>
+            {data && data.give && data.domains.length > 0 && (
+              <GiveHandleDialog domains={data.domains} />
+            )}
           </div>
         }
       />
@@ -313,14 +337,127 @@ export function SystemHandles() {
           confirmText={t`Release`}
           icon={<Trash2 className='size-4' />}
           destructive
-          handleConfirm={async () => {
+          handleConfirm={() => {
             const handle = releasing
             setReleasing(null)
-            await handleRelease(handle)
+            handleRelease(handle)
           }}
         />
       )}
+      {stepUp.dialog}
     </>
+  )
+}
+
+// Giving a handle to another user, named by the address they sign in with:
+// it is theirs as if they had reserved it.
+function GiveHandleDialog({ domains }: { domains: string[] }) {
+  const { t } = useLingui()
+  const [open, setOpen] = useState(false)
+  const [username, setUsername] = useState('')
+  const [name, setName] = useState('')
+  const [domain, setDomain] = useState(domains[0] ?? '')
+  const give = useSystemHandleGive()
+  // The domains are the page's, read again after each change.
+  const chosen = domains.includes(domain) ? domain : (domains[0] ?? '')
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault()
+    try {
+      await give.mutateAsync({
+        username: username.trim(),
+        name,
+        domain: chosen,
+      })
+      toast.success(t`Handle given`)
+      setOpen(false)
+      setUsername('')
+      setName('')
+    } catch (error) {
+      toast.error(getErrorMessage(error, t`Could not give the handle`))
+    }
+  }
+
+  return (
+    <ResponsiveDialog open={open} onOpenChange={setOpen}>
+      <ResponsiveDialogTrigger asChild>
+        <Button variant='outline' size='sm'>
+          <Plus className='me-2 h-4 w-4' />
+          <Trans>Give a handle</Trans>
+        </Button>
+      </ResponsiveDialogTrigger>
+      <ResponsiveDialogContent>
+        <form onSubmit={(e) => void handleSubmit(e)}>
+          <ResponsiveDialogHeader>
+            <ResponsiveDialogTitle>
+              <Trans>Give a handle</Trans>
+            </ResponsiveDialogTitle>
+          </ResponsiveDialogHeader>
+          <div className='grid gap-4 py-4'>
+            <div className='grid gap-2'>
+              <Label htmlFor='give-username'>
+                <Trans>Email</Trans>
+              </Label>
+              <Input
+                id='give-username'
+                type='email'
+                value={username}
+                autoComplete='off'
+                onChange={(e) => setUsername(e.target.value)}
+                required
+              />
+            </div>
+            <div className='grid gap-2'>
+              <Label htmlFor='give-name'>
+                <Trans>Handle</Trans>
+              </Label>
+              <Input
+                id='give-name'
+                value={name}
+                autoComplete='off'
+                onChange={(e) => setName(e.target.value.trim().toLowerCase())}
+                required
+              />
+            </div>
+            {domains.length > 1 && (
+              <div className='grid gap-2'>
+                <Label htmlFor='give-domain'>
+                  <Trans>Domain</Trans>
+                </Label>
+                <Select value={chosen} onValueChange={setDomain}>
+                  <SelectTrigger id='give-domain' className='w-full'>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {domains.map((d) => (
+                      <SelectItem key={d} value={d}>
+                        {d}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            )}
+          </div>
+          <ResponsiveDialogFooter>
+            <Button
+              type='button'
+              variant='outline'
+              onClick={() => setOpen(false)}
+            >
+              <Trans>Cancel</Trans>
+            </Button>
+            <Button
+              type='submit'
+              loading={give.isPending}
+              icon={<Plus className='size-4' />}
+            >
+              <Trans>Give</Trans>
+            </Button>
+          </ResponsiveDialogFooter>
+        </form>
+      </ResponsiveDialogContent>
+    </ResponsiveDialog>
   )
 }
 

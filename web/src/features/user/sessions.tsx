@@ -3,7 +3,7 @@
 // This file is part of Mochi, licensed under the GNU AGPL v3 with the
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
 import { useState } from 'react'
-import type { OtherToken, Session } from '@/types/account'
+import type { AppToken, OtherToken, Session } from '@/types/account'
 import { Trans, useLingui } from '@lingui/react/macro'
 import {
   Button,
@@ -22,12 +22,14 @@ import {
   Main,
   usePageTitle,
   getErrorMessage,
+  naturalCompare,
   shellNavigateTop,
   toast,
   useFormat,
 } from '@mochi/web'
 import { LogOut, Monitor } from 'lucide-react'
 import {
+  agentPlatform,
   useAgentName,
   useSessions,
   useRevokeSession,
@@ -66,6 +68,12 @@ function SessionRow({
     })
   }
 
+  // Where the session is from, so two sessions of one browser on different
+  // machines can be told apart: the system it runs on and its address.
+  const origin = [agentPlatform(session.agent), session.address]
+    .filter(Boolean)
+    .join(' · ')
+
   return (
     <TableRow>
       <TableCell>
@@ -78,6 +86,9 @@ function SessionRow({
               </span>
             )}
           </span>
+          {origin && (
+            <span className='text-muted-foreground text-xs'>{origin}</span>
+          )}
         </div>
       </TableCell>
       <TableCell className='text-muted-foreground text-sm'>
@@ -236,6 +247,113 @@ function TokenTable({
   )
 }
 
+// A token an app minted for the user. The app's cell spans the rows of its
+// tokens, so the table reads as one group per app.
+function AppTokenRow({ token, span }: { token: AppToken; span: number }) {
+  const { t } = useLingui()
+  const { formatTimestamp } = useFormat()
+  const revokeToken = useRevokeToken()
+  const [showRevoke, setShowRevoke] = useState(false)
+
+  const handleRevoke = () => {
+    revokeToken.mutate(token.hash, {
+      onSuccess: () => {
+        toast.success(t`Token revoked`)
+        setShowRevoke(false)
+      },
+      onError: (error) => {
+        toast.error(getErrorMessage(error, t`Could not revoke`))
+      },
+    })
+  }
+
+  return (
+    <TableRow>
+      {span > 0 && (
+        <TableCell rowSpan={span} className='align-top font-medium'>
+          {token.app.name}
+        </TableCell>
+      )}
+      <TableCell>{token.name}</TableCell>
+      <TableCell className='text-muted-foreground text-sm'>
+        {formatTimestamp(token.created, t`Never`)}
+      </TableCell>
+      <TableCell className='text-muted-foreground text-sm'>
+        {formatTimestamp(token.used, t`Never`)}
+      </TableCell>
+      <TableCell className='text-end'>
+        <Button
+          variant='ghost'
+          size='sm'
+          loading={revokeToken.isPending}
+          icon={<LogOut className='h-4 w-4' />}
+          onClick={() => setShowRevoke(true)}
+        >
+          <span className='sr-only'>
+            <Trans>Revoke</Trans>
+          </span>
+        </Button>
+        <ConfirmDialog
+          open={showRevoke}
+          onOpenChange={setShowRevoke}
+          title={t`Revoke this token?`}
+          desc={t`Anything using it will no longer act as you.`}
+          confirmText={t`Revoke`}
+          icon={<LogOut className='size-4' />}
+          isLoading={revokeToken.isPending}
+          handleConfirm={handleRevoke}
+        />
+      </TableCell>
+    </TableRow>
+  )
+}
+
+function AppTokenTable({ tokens }: { tokens: AppToken[] }) {
+  // The apps by name, each app's tokens the most recently used first.
+  const groups = new Map<string, AppToken[]>()
+  for (const token of tokens) {
+    groups.set(token.app.id, [...(groups.get(token.app.id) ?? []), token])
+  }
+  const ordered = [...groups.values()]
+    .sort((a, b) => naturalCompare(a[0].app.name, b[0].app.name))
+    .map((group) =>
+      [...group].sort((a, b) => b.used - a.used || b.created - a.created)
+    )
+
+  return (
+    <Table stickyFirstColumn>
+      <TableHeader>
+        <TableRow>
+          <TableHead>
+            <Trans>App</Trans>
+          </TableHead>
+          <TableHead>
+            <Trans>Name</Trans>
+          </TableHead>
+          <TableHead>
+            <Trans>Created</Trans>
+          </TableHead>
+          <TableHead>
+            <Trans>Last used</Trans>
+          </TableHead>
+          <TableHead className='w-12'></TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {ordered.flatMap((group) =>
+          group.map((token, index) => (
+            <AppTokenRow
+              key={token.hash}
+              token={token}
+              span={index === 0 ? group.length : 0}
+            />
+          ))
+        )}
+      </TableBody>
+    </Table>
+  )
+}
+
 export function UserSessions() {
   const { t } = useLingui()
   usePageTitle(t`Sessions`)
@@ -245,6 +363,7 @@ export function UserSessions() {
   const sortedSessions = [...sessions].sort((a, b) => b.accessed - a.accessed)
   const signins = data?.signins ?? []
   const passwords = data?.passwords ?? []
+  const tokens = data?.tokens ?? []
 
   return (
     <>
@@ -301,6 +420,11 @@ export function UserSessions() {
             {passwords.length > 0 && (
               <Section title={t`Passwords`} contentClassName='px-0 py-0'>
                 <TokenTable tokens={passwords} first={<Trans>Device</Trans>} />
+              </Section>
+            )}
+            {tokens.length > 0 && (
+              <Section title={t`Tokens`} contentClassName='px-0 py-0'>
+                <AppTokenTable tokens={tokens} />
               </Section>
             )}
           </>

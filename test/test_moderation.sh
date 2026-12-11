@@ -63,9 +63,8 @@ NOW=$(date +%s)
 sqlite3 "$NETWORKS" "insert into reports (id, network, reporter, person, user, objects, category, comment, names, host, created) values ('$FIRST', 'fediverse', 'https://spam.test/actor', 'https://spam.test/users/bot', '', '[\"https://spam.test/notes/1\"]', 'spam', 'Selling things', '{\"https://spam.test/actor\":\"spam.test\",\"https://spam.test/users/bot\":\"@bot@spam.test\"}', 'spam.test', $NOW)"
 sqlite3 "$NETWORKS" "insert into reports (id, network, reporter, person, user, category, comment, created) values ('$SECOND', 'xmpp', 'xmpp:reporter@chat.test', 'xmpp:local@chat.test', '$PERSON', 'abuse', 'Rude', $((NOW + 1)))"
 sqlite3 "$NETWORKS" "insert into reports (id, network, reporter, person, created) values ('$FOURTH', 'fediverse', 'https://example.test/~local', 'https://spam.test/users/bot', $((NOW + 3)))"
-# A report about a user id no account holds, for the suspension's refusal: a
-# check that let it through would answer that the user is not found, and
-# suspend nobody.
+# A report about a user id no account holds: its suspension is refused as
+# that user not found, before any step-up proof is asked, so none is spent.
 sqlite3 "$NETWORKS" "insert into reports (id, network, reporter, person, user, created) values ('$THIRD', 'xmpp', 'xmpp:reporter@chat.test', 'xmpp:gone@chat.test', 'u-nobody-$$', $((NOW + 2)))"
 
 echo "=============================================="
@@ -151,6 +150,13 @@ else
 fi
 
 RESULT=$(settings_curl POST "/-/system/reports/resolve" -d "id=$THIRD&outcome=suspended")
+if echo "$RESULT" | grep -qi 'user not found'; then
+    pass "A suspension of nobody here is refused before any step-up proof is asked"
+else
+    fail "A suspension of nobody here is refused before any step-up proof is asked" "$RESULT"
+fi
+
+RESULT=$(settings_curl POST "/-/system/reports/resolve" -d "id=$SECOND&outcome=suspended")
 if echo "$RESULT" | grep -qi 're-\?authentication'; then
     pass "A suspension without a step-up proof is refused"
 else

@@ -57,6 +57,7 @@ msgid "\"{0}\" will be unlinked. What was published through it stays on {1}."
 msgstr "\"{0}\" અનલિંક કરવામાં આવશે. તેના દ્વારા જે પ્રકાશિત થયું તે {1} પર રહેશે."
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "\"{address}\" will be yours on every network this server offers. A handle cannot be renamed; releasing it later removes its accounts and their followers."
 msgstr "\"{address}\" આ સર્વર જે દરેક નેટવર્ક ઓફર કરે છે તેના પર તમારું રહેશે. હેન્ડલનું નામ બદલી શકાતું નથી; પછીથી તેને મુક્ત કરવાથી તેના ખાતાં અને તેમના ફોલોઅર્સ દૂર થાય છે."
 
@@ -93,6 +94,7 @@ msgstr "(તમે)"
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-tree-view.tsx
 msgid "[not set]"
 msgstr "[સેટ નથી]"
@@ -126,7 +128,7 @@ msgstr "{0, plural, one {# ફાઇલ બદલાઈ} other {# ફાઇલ�
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# પરિણામ} other {# પરિણામ}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -168,8 +170,8 @@ msgstr "{0} · પુશ"
 msgid "{0} (development)"
 msgstr "{0} (વિકાસ)"
 
-#. placeholder {0}: formatNumber(network.relay.accounts ?? 0)
-#. placeholder {1}: formatNumber(network.relay.limit)
+#. placeholder {0}: formatNumber(relay.accounts ?? 0)
+#. placeholder {1}: formatNumber(relay.limit)
 #: src/features/system/status.tsx
 msgid "{0} / {1} accounts"
 msgstr "{0} / {1} ખાતાં"
@@ -202,10 +204,6 @@ msgstr "{count, plural, one {{total} હેન્ડલમાંથી {first}�
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day}, {from} થી {to}"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "{entityLabel} નામ"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -386,6 +384,7 @@ msgstr "અન્યત્ર ખાતું"
 msgid "Account linked"
 msgstr "એકાઉન્ટ લિંક થયું"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Account moved"
 msgstr "ખાતું ખસેડ્યું"
@@ -605,10 +604,6 @@ msgstr "બધી ટિપ્પણીઓ"
 msgid "All day"
 msgstr "આખો દિવસ"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "કોઈપણને {entityLabel} શોધવાની મંજૂરી આપો"
-
 #: src/features/system/settings.tsx
 msgid "Allow new signups"
 msgstr "નવા સાઇનઅપની મંજૂરી આપો"
@@ -629,6 +624,11 @@ msgstr "વપરાશકર્તાઓને એપ્લિકેશનો �
 msgid "Allowed"
 msgstr "મંજૂરી છે"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "અંબર"
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "ભૂલ આવી"
@@ -639,6 +639,7 @@ msgid "An unexpected error occurred"
 msgstr "અણધારી ભૂલ આવી"
 
 #: src/features/user/connected-accounts.tsx
+#: src/hooks/use-account.ts
 msgid "Android client"
 msgstr "Android ક્લાયન્ટ"
 
@@ -663,7 +664,12 @@ msgstr "લોગ ઇન થયેલ કોઈપણ"
 msgid "Anything subscribed to this feed will stop receiving it. You can copy a new URL afterwards."
 msgstr "આ ફીડ પર સબ્સ્ક્રાઇબ થયેલું બધું તે મળવાનું બંધ કરશે. પછી તમે નવું URL કૉપિ કરી શકો છો."
 
+#: src/features/user/sessions.tsx
+msgid "Anything using it will no longer act as you."
+msgstr "તેનો ઉપયોગ કરતું કંઈપણ હવે તમારા વતી કાર્ય કરી શકશે નહીં."
+
 #: src/features/domains/index.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "App"
 msgstr "એપ્લિકેશન"
@@ -765,6 +771,7 @@ msgid "Automatic certificates"
 msgstr "સ્વયંસંચાલિત પ્રમાણપત્રો"
 
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Available"
 msgstr "ઉપલબ્ધ"
 
@@ -811,6 +818,11 @@ msgstr "બેનર અપડેટ કર્યું"
 msgid "Binary file not shown"
 msgstr "બાઈનરી ફાઇલ બતાવેલ નથી"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "કાળો"
+
 #: src/features/system/blocks.tsx
 #: src/features/system/reports.tsx
 #: src/features/user/networks.tsx
@@ -828,9 +840,12 @@ msgid "Block {0}?"
 msgstr "{0}ને બ્લૉક કરીએ?"
 
 #: ../../../lib/web/src/components/member-list.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "{name}ને બ્લૉક કરો"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "સભ્યને બ્લૉક કરો"
 
 #: src/features/system/reports.tsx
 msgid "Block server {host}"
@@ -872,9 +887,18 @@ msgstr "વિશ્વાસપાત્ર નથી તેવી લિંક
 msgid "Blocks"
 msgstr "અવરોધે છે"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "વાદળી"
+
 #: src/features/system/settings.tsx
 msgid "Bluesky labellers"
 msgstr "Bluesky લેબલર"
+
+#: src/features/system/status.tsx
+msgid "Bluesky relay"
+msgstr "Bluesky રિલે"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
@@ -932,10 +956,12 @@ msgstr "કૅમેરો ઉપલબ્ધ નથી"
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/login.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
@@ -1051,9 +1077,15 @@ msgstr "ફાઇલ પસંદ કરો"
 msgid "Choose language"
 msgstr "ભાષા પસંદ કરો"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "વર્ગ"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1063,10 +1095,6 @@ msgstr "ભાષા પસંદ કરો"
 #: src/features/system/settings.tsx
 msgid "Clear"
 msgstr "સાફ કરો"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "બધું સાફ કરો"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -1094,13 +1122,9 @@ msgstr "ખાતું બંધ કરો"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "નેવિગેશન બંધ કરો"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "પેનલ બંધ કરો"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1235,10 +1259,6 @@ msgstr "સામગ્રી મળી નથી."
 msgid "Content not modified"
 msgstr "સામગ્રી સુધારી નથી"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "સંદર્ભ માહિતી અને વિગતો."
-
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 #: src/features/user/networks.tsx
 msgid "Continue"
@@ -1263,6 +1283,7 @@ msgid "Copied"
 msgstr "કૉપિ થયું"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "ક્લિપબોર્ડ પર કૉપિ કર્યું"
@@ -1304,6 +1325,10 @@ msgstr "બ્લૉક બદલી શકાયો નહીં"
 msgid "Could not change the profile"
 msgstr "પ્રોફાઇલ બદલી શકાઈ નહીં"
 
+#: src/features/user/networks.tsx
+msgid "Could not check the name"
+msgstr "નામ તપાસી શક્યા નહીં"
+
 #: src/features/user/close-account.tsx
 msgid "Could not close your account"
 msgstr "તમારું ખાતું બંધ કરી શકાયું નહીં"
@@ -1321,6 +1346,10 @@ msgstr "કોડ કૉપિ થઈ શક્યા નથી. તેમને
 #: src/features/user/networks.tsx
 msgid "Could not create the account"
 msgstr "ખાતું બનાવી શક્યા નહીં"
+
+#: src/features/system/handles.tsx
+msgid "Could not give the handle"
+msgstr "હેન્ડલ આપી શક્યા નહીં"
 
 #: src/hooks/use-oauth-result.ts
 msgid "Could not link account"
@@ -1343,6 +1372,7 @@ msgstr "પાસવર્ડ બનાવી શક્યા નહીં"
 msgid "Could not make the recovery key"
 msgstr "રિકવરી કી બનાવી શક્યા નહીં"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Could not move the account"
 msgstr "ખાતું ખસેડી શકાયું નહીં"
@@ -1368,6 +1398,7 @@ msgstr "હેન્ડલ આરક્ષિત કરી શક્યા ન�
 msgid "Could not resolve the report"
 msgstr "રિપોર્ટ ઉકેલી શકાયો નહીં"
 
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 msgid "Could not revoke"
 msgstr "પાછું ખેંચી શક્યા નહીં"
@@ -1416,10 +1447,6 @@ msgstr "તે ખાતા વડે ચકાસણી કરી શકાઈ 
 msgid "Create"
 msgstr "બનાવો"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "{entityLabel} બનાવો"
-
 #: src/features/domains/index.tsx
 msgid "Create a TXT record for <0>{record}</0>"
 msgstr "<0>{record}</0> માટે TXT રેકોર્ડ બનાવો"
@@ -1442,6 +1469,7 @@ msgstr "વપરાશકર્તા બનાવો"
 #: src/features/user/networks.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Created"
 msgstr "બનાવ્યું"
 
@@ -1449,14 +1477,15 @@ msgstr "બનાવ્યું"
 msgid "Created {field}"
 msgstr "{field} બનાવ્યું"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "વર્તમાન સ્થાન"
-
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "કસ્ટમ"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "સ્યાન"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -1662,10 +1691,6 @@ msgstr "વર્ણન"
 msgid "Destinations"
 msgstr "ગંતવ્યો"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "વિગતો પૅનલ"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1781,6 +1806,8 @@ msgid "Does not match the required pattern"
 msgstr "જરૂરી પેટર્ન સાથે મેળ ખાતું નથી"
 
 #: src/features/domains/index.tsx
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Domain"
 msgstr "ડોમેન"
@@ -1801,6 +1828,7 @@ msgstr "બ્લૉક કરવાનું ડોમેન અથવા વ�
 msgid "Domain to block"
 msgstr "બ્લૉક કરવાનું ડોમેન"
 
+#: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
 msgid "Domain updated"
@@ -1827,6 +1855,7 @@ msgstr "થઈ ગયું"
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: src/features/user/data.tsx
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Download"
 msgstr "ડાઉનલોડ કરો"
 
@@ -1851,6 +1880,10 @@ msgstr "Mochi {latest} ડાઉનલોડ કરો અને સર્વર
 #: src/features/user/data.tsx
 msgid "Download your data"
 msgstr "તમારો ડેટા ડાઉનલોડ કરો"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "દ્વારા ડુપ્લિકેટ"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1921,6 +1954,7 @@ msgid "Edit view"
 msgstr "વ્યૂ એડિટ કરો"
 
 #: ../../../lib/web/src/features/accounts/types.ts
+#: src/features/system/handles.tsx
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 #: src/features/user/connected-accounts.tsx
@@ -1988,6 +2022,7 @@ msgid "Expand sidebar"
 msgstr "સાઇડબાર વિસ્તૃત કરો"
 
 #: src/features/user/data.tsx
+#: src/features/user/data.tsx
 msgid "Export failed"
 msgstr "નિકાસ નિષ્ફળ"
 
@@ -2017,6 +2052,7 @@ msgid "Failed to add interest"
 msgstr "રુચિ ઉમેરવામાં નિષ્ફળ"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -2030,8 +2066,13 @@ msgstr "ડેલિગેશન બનાવવામાં નિષ્ફળ"
 msgid "Failed to create domain"
 msgstr "ડોમેન બનાવવામાં નિષ્ફળ"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "આઇટમ બનાવવામાં નિષ્ફળ"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "લિંક બનાવવામાં નિષ્ફળ"
 
@@ -2255,6 +2296,7 @@ msgstr "ડિફૉલ્ટ અપડેટ કરવામાં નિષ્
 
 #: src/features/domains/index.tsx
 #: src/features/domains/index.tsx
+#: src/features/domains/index.tsx
 msgid "Failed to update domain"
 msgstr "ડોમેન અપડેટ કરવામાં નિષ્ફળ"
 
@@ -2436,6 +2478,15 @@ msgstr "GitHub ક્લાયન્ટ ID"
 msgid "GitHub client secret"
 msgstr "GitHub ક્લાયન્ટ સિક્રેટ"
 
+#: src/features/system/handles.tsx
+msgid "Give"
+msgstr "આપો"
+
+#: src/features/system/handles.tsx
+#: src/features/system/handles.tsx
+msgid "Give a handle"
+msgstr "હેન્ડલ આપો"
+
 #: ../../../lib/web/src/features/errors/access-denied-error.tsx
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
@@ -2453,6 +2504,11 @@ msgstr "Google ક્લાયન્ટ ID"
 msgid "Google client secret"
 msgstr "Google ક્લાયન્ટ સિક્રેટ"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "લીલો"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
 msgstr "ગ્રુપ"
@@ -2466,6 +2522,8 @@ msgstr "આના આધારે જૂથ કરો"
 msgid "Group: {0}"
 msgstr "જૂથ: {0}"
 
+#: src/features/system/handles.tsx
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Handle"
 msgstr "હેન્ડલ"
@@ -2474,6 +2532,10 @@ msgstr "હેન્ડલ"
 #: src/features/user/networks.tsx
 msgid "Handle actions"
 msgstr "હેન્ડલની ક્રિયાઓ"
+
+#: src/features/system/handles.tsx
+msgid "Handle given"
+msgstr "હેન્ડલ આપ્યું"
 
 #: src/features/user/networks.tsx
 msgid "Handle on {domain}"
@@ -2489,6 +2551,7 @@ msgid "Handle reserved"
 msgstr "હેન્ડલ આરક્ષિત કર્યું"
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/domains/index.tsx
 #: src/features/system/handles.tsx
 #: src/features/system/handles.tsx
 msgid "Handles"
@@ -2497,6 +2560,10 @@ msgstr "હેન્ડલ"
 #: src/features/system/settings.tsx
 msgid "Handles each user may reserve"
 msgstr "દરેક વપરાશકર્તા આરક્ષિત કરી શકે તેટલા હેન્ડલ"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "હેક્સ કોડ"
 
 #: src/features/user/networks.tsx
 msgid "Hide from profile"
@@ -2557,6 +2624,8 @@ msgid "Hot"
 msgstr "હૉટ"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "આઈડી"
 
@@ -2643,6 +2712,11 @@ msgstr "આઇટમ વિગતો"
 msgid "Just now"
 msgstr "હમણાં જ"
 
+#: src/features/user/networks.tsx
+msgctxt "cryptographic"
+msgid "Key"
+msgstr "કી"
+
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "કીબોર્ડ શૉર્ટકટ્સ"
@@ -2727,6 +2801,7 @@ msgstr "છેલ્લી સફળતા"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Last used"
 msgstr "છેલ્લે વાપર્યું"
 
@@ -2743,6 +2818,10 @@ msgstr "કાનૂની"
 msgid "Letters and digits only, starting with a letter, 3 to 20 characters"
 msgstr "ફક્ત અક્ષરો અને અંકો, અક્ષરથી શરૂ થતું, 3 થી 20 અક્ષરો"
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "માત્ર અક્ષરો, અંકો, હાઇફન અને અંડરસ્કોર"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "ફક્ત અક્ષરો, અંકો, જગ્યાઓ, હાઇફન અને સ્લેશ"
@@ -2751,10 +2830,10 @@ msgstr "ફક્ત અક્ષરો, અંકો, જગ્યાઓ, હ�
 msgid "Light"
 msgstr "લાઇટ"
 
-#: ../../../lib/web/src/components/options-menu.tsx
 #: src/features/user/networks.tsx
+msgctxt "verb"
 msgid "Link"
-msgstr "લિંક"
+msgstr "લિંક કરો"
 
 #: src/features/user/login.tsx
 msgid "Link account"
@@ -2774,6 +2853,8 @@ msgid "Linked accounts"
 msgstr "લિંક થયેલ ખાતાઓ"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "લિંક્સ"
@@ -2943,6 +3024,7 @@ msgid "Members"
 msgstr "સભ્યો"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "મેનૂ"
 
@@ -3013,6 +3095,11 @@ msgstr "સોમવાર"
 msgid "Month"
 msgstr "મહિનો"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "વધુ ક્રિયાઓ"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "વધુ વિકલ્પો"
@@ -3027,6 +3114,17 @@ msgstr "Bluesky એકાઉન્ટ અહીં ખસેડો"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
+msgid "Move here"
+msgstr "અહીં ખસેડો"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "આમાં ખસેડો"
+
+#: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Move to another account"
 msgstr "બીજા ખાતામાં ખસેડો"
 
@@ -3038,6 +3136,10 @@ msgstr "ખસેડ્યું"
 #: src/features/user/networks.tsx
 msgid "Moved to {0}"
 msgstr "{0} પર ખસેડ્યું"
+
+#: src/features/user/networks.tsx
+msgid "Moving here"
+msgstr "અહીં ખસી રહ્યું છે"
 
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
@@ -3059,6 +3161,7 @@ msgstr "મારી પાસકી"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 #: src/features/system/handles.tsx
 #: src/features/user/connected-accounts.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3067,6 +3170,7 @@ msgstr "મારી પાસકી"
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/notifications.tsx
+#: src/features/user/sessions.tsx
 msgid "Name"
 msgstr "નામ"
 
@@ -3124,6 +3228,8 @@ msgstr "નેટવર્ક્સ"
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
 #: src/features/user/login.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
@@ -3310,10 +3416,6 @@ msgstr "કોઈ રિપોર્ટ ઉકેલાયો નથી."
 msgid "No results found"
 msgstr "કોઈ પરિણામ મળ્યું નથી"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "કોઈ પરિણામો મળ્યા નથી."
-
 #: src/features/domains/index.tsx
 msgid "No routes configured"
 msgstr "કોઈ રૂટ્સ કન્ફિગર કર્યા નથી"
@@ -3356,6 +3458,7 @@ msgstr "કોઈ વ્યૂ નથી"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3404,6 +3507,10 @@ msgstr "જોડાયેલ નથી"
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Not found"
 msgstr "મળ્યું નથી"
+
+#: src/features/user/networks.tsx
+msgid "Not moved here yet"
+msgstr "હજી અહીં ખસેડ્યું નથી"
 
 #: ../../../lib/web/src/components/ui/editable-field-row.tsx
 msgid "Not set"
@@ -3465,10 +3572,6 @@ msgstr "સંખ્યા ફૉર્મેટ"
 msgid "Oldest queued message"
 msgstr "કતારમાં સૌથી જૂનો સંદેશ"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "ચાલુ"
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
 msgstr "ઓહ! પેજ મળ્યું નથી!"
@@ -3487,7 +3590,6 @@ msgid "Open menu"
 msgstr "મેનૂ ખોલો"
 
 #: ../../../lib/web/src/components/layout/top-bar.tsx
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "નેવિગેશન ખોલો"
 
@@ -3498,6 +3600,10 @@ msgstr "વિકલ્પ ક્રિયાઓ ખોલો"
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Open selected card"
 msgstr "પસંદ કરેલ કાર્ડ ખોલો"
+
+#: src/features/domains/index.tsx
+msgid "Open to everyone"
+msgstr "બધા માટે ખોલો"
 
 #: src/features/system/users.tsx
 msgid "Open user actions"
@@ -3537,6 +3643,11 @@ msgstr "વિકલ્પ નામ"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Options"
 msgstr "વિકલ્પો"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "નારંગી"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
@@ -3686,6 +3797,11 @@ msgctxt "block kind"
 msgid "Person"
 msgstr "વ્યક્તિ"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "ગુલાબી"
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -3724,6 +3840,10 @@ msgstr "પસંદગીઓ"
 #: src/features/user/preferences.tsx
 msgid "Preferences reset to defaults"
 msgstr "પ્રેફરન્સ ડિફૉલ્ટ પર રીસેટ થયા"
+
+#: src/features/user/data.tsx
+msgid "Preparing your data"
+msgstr "તમારો ડેટા તૈયાર કરી રહ્યાં છીએ"
 
 #: src/features/system/handles.tsx
 #: src/features/system/users.tsx
@@ -3771,6 +3891,10 @@ msgstr "પ્રક્રિયા થઈ રહી છે…"
 #: src/features/user/networks.tsx
 msgid "Profile"
 msgstr "પ્રોફાઇલ"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "પ્રોમ્પ્ટ ડિફૉલ્ટ પર રીસેટ થયો"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
@@ -3863,10 +3987,24 @@ msgstr "રેકોર્ડિંગમાં કોઈ અવાજ નથી
 msgid "Recovery codes"
 msgstr "રિકવરી કોડ્સ"
 
+#: src/features/user/login.tsx
+msgid "Recovery codes are turned off by the server administrator."
+msgstr "રિકવરી કોડ્સ સર્વર સંચાલક દ્વારા બંધ કરવામાં આવ્યા છે."
+
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Recovery key"
 msgstr "રિકવરી કી"
+
+#: src/features/user/networks.tsx
+msgid "Recovery key (unconfirmed)"
+msgstr "રિકવરી કી (અપુષ્ટ)"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "લાલ"
 
 #: src/features/domains/index.tsx
 msgid "Redirect"
@@ -3982,6 +4120,7 @@ msgstr "રિમાઇન્ડર"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/user/connected-accounts.tsx
@@ -3996,12 +4135,6 @@ msgstr "દૂર કરો"
 msgid "Remove (re-create on next notification)"
 msgstr "દૂર કરો (પછીની સૂચના પર ફરી બનાવો)"
 
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "{0} ફિલ્ટર દૂર કરો"
-
 #: src/features/user/networks.tsx
 msgid "Remove {alias}"
 msgstr "{alias} દૂર કરો"
@@ -4011,7 +4144,6 @@ msgid "Remove {labeler}"
 msgstr "{labeler} દૂર કરો"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -4050,6 +4182,10 @@ msgstr "આઇટમ દૂર કરો"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Remove link"
 msgstr "લિંક દૂર કરો"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "સભ્ય દૂર કરો"
 
 #: src/features/system/users.tsx
 msgid "Remove suspension"
@@ -4103,10 +4239,11 @@ msgstr "{replacing} માટે Matrix સર્વર કી બદલવી �
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "જવાબ આપો"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "{0} ને જવાબ આપો"
@@ -4145,9 +4282,11 @@ msgstr "ઇમેઇલ ફરી મોકલો"
 
 #: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
+#: src/features/user/networks.tsx
 msgid "Reserve"
 msgstr "આરક્ષિત કરો"
 
+#: src/features/user/networks.tsx
 #: src/features/user/networks.tsx
 msgid "Reserve this handle?"
 msgstr "આ હેન્ડલ આરક્ષિત કરીએ?"
@@ -4221,6 +4360,8 @@ msgstr "ડિફૉલ્ટ પર પાછા ફરો"
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
 #: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
+#: src/features/user/sessions.tsx
 msgid "Revoke"
 msgstr "પાછું ખેંચો"
 
@@ -4266,6 +4407,10 @@ msgstr "આ પાસવર્ડ પાછો ખેંચવો છે?"
 msgid "Revoke this sign-in?"
 msgstr "આ સાઇન-ઇન પાછું ખેંચવું છે?"
 
+#: src/features/user/sessions.tsx
+msgid "Revoke this token?"
+msgstr "આ ટોકન પાછું ખેંચવું છે?"
+
 #: src/features/system/users.tsx
 #: src/features/system/users.tsx
 msgid "Role"
@@ -4275,6 +4420,10 @@ msgstr "ભૂમિકા"
 msgctxt "chat"
 msgid "Room"
 msgstr "રૂમ"
+
+#: src/features/user/networks.tsx
+msgid "Rotation key"
+msgstr "રોટેશન કી"
 
 #: src/features/domains/index.tsx
 msgid "Route created"
@@ -4306,12 +4455,9 @@ msgid "RSS access revoked"
 msgstr "RSS ઍક્સેસ પાછું ખેંચ્યું"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS ફીડ"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS URL ક્લિપબોર્ડ પર કૉપિ થઈ"
 
 #. placeholder {0}: feed.name
 #: src/features/user/notifications.tsx
@@ -4359,12 +4505,10 @@ msgstr "આ કોડ સાચવો"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/combo-select.tsx
 msgid "Search"
 msgstr "શોધો"
@@ -4562,6 +4706,7 @@ msgstr "સેટિંગ્સ"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Share"
 msgstr "શેર કરો"
 
@@ -4619,6 +4764,14 @@ msgstr "સાઇન-ઇન"
 msgid "Sign-in revoked"
 msgstr "સાઇન-ઇન પાછું ખેંચ્યું"
 
+#: src/features/user/networks.tsx
+msgid "Signing key"
+msgstr "સહી કી"
+
+#: src/features/user/networks.tsx
+msgid "Signing key (unconfirmed)"
+msgstr "સહી કી (અપુષ્ટ)"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Signing out..."
 msgstr "સાઇન આઉટ થઈ રહ્યું છે..."
@@ -4627,6 +4780,11 @@ msgstr "સાઇન આઉટ થઈ રહ્યું છે..."
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Single line of text only"
 msgstr "ફક્ત ટેક્સ્ટની એક જ લાઇન"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "સ્લેટ"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
@@ -4803,6 +4961,11 @@ msgstr "ટેકડાઉન થયું"
 msgid "Target"
 msgstr "લક્ષ્ય"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "ટીલ"
+
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
 msgid "Tentative"
@@ -4866,6 +5029,10 @@ msgstr "તે નામ લેવાઈ ગયું છે"
 msgid "That was too large to upload. Remove or shrink files and try again."
 msgstr "અપલોડ કરવા માટે ખૂબ મોટું હતું. ફાઇલો દૂર કરો કે નાની કરો અને ફરી પ્રયાસ કરો."
 
+#: src/features/user/login.tsx
+msgid "The authenticator app is turned off by the server administrator."
+msgstr "ઑથેન્ટિકેટર એપ્લિકેશન સર્વર સંચાલક દ્વારા બંધ કરવામાં આવી છે."
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The camera is already in use"
 msgstr "કૅમેરા પહેલેથી ઉપયોગમાં છે"
@@ -4889,6 +5056,10 @@ msgstr "હોમ ફીડ કાઢી નાખવામાં આવી છ�
 #: src/features/user/networks.tsx
 msgid "The home feed is private"
 msgstr "હોમ ફીડ ખાનગી છે"
+
+#: src/features/user/networks.tsx
+msgid "The identity directory did not confirm this key, but may be using it. Keep it, and make another later if the account still shows no recovery key."
+msgstr "ઓળખ ડિરેક્ટરીએ આ કીની પુષ્ટિ કરી નથી, પરંતુ તે કદાચ તેનો ઉપયોગ કરી રહી છે. તેને સાચવી રાખો, અને જો ખાતું હજુ પણ કોઈ રિકવરી કી ન બતાવે તો પછીથી બીજી બનાવો."
 
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "The microphone request was not answered"
@@ -5050,13 +5221,6 @@ msgstr "પ્રતિ"
 msgid "Toggle section"
 msgstr "વિભાગ ટૉગલ કરો"
 
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "સાઇડબાર ટૉગલ કરો"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
 msgstr "દૃશ્ય વિકલ્પો ટૉગલ કરો"
@@ -5064,6 +5228,14 @@ msgstr "દૃશ્ય વિકલ્પો ટૉગલ કરો"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 msgid "Toggle watched filter"
 msgstr "વૉચ કરેલ ફિલ્ટર ટૉગલ કરો"
+
+#: src/features/user/sessions.tsx
+msgid "Token revoked"
+msgstr "ટોકન પાછું ખેંચ્યું"
+
+#: src/features/user/sessions.tsx
+msgid "Tokens"
+msgstr "ટોકન્સ"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "Too many requests"
@@ -5123,10 +5295,6 @@ msgstr "TXT રેકોર્ડ મળ્યો નથી"
 #: src/features/user/connected-accounts.tsx
 msgid "Type"
 msgstr "પ્રકાર"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "કમાન્ડ ટાઇપ કરો અથવા શોધો"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5194,9 +5362,10 @@ msgstr "એકમો"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5406,6 +5575,11 @@ msgstr "આઇટમ વિગતો જુઓ અને સંપાદિત �
 msgid "View controls"
 msgstr "નિયંત્રણો જુઓ"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "જાંબલી"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "આ બ્રાઉઝરમાં વૉઇસ રેકોર્ડિંગ સમર્થિત નથી"
@@ -5422,7 +5596,6 @@ msgid "Watch"
 msgstr "જુઓ"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "વૉચ કરેલ"
 
@@ -5447,6 +5620,11 @@ msgstr "બુધવાર"
 #: src/features/user/preferences.tsx
 msgid "Week starts on"
 msgstr "અઠવાડિયું શરૂ થાય"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "સફેદ"
 
 #: src/features/system/status.tsx
 #: src/features/system/status.tsx
@@ -5498,6 +5676,10 @@ msgstr "તમે હેન્ડલની તમારી મર્યાદા
 msgid "You won't be able to sign in with {0} anymore. Make sure you still have another way to log in."
 msgstr "તમે હવે {0} સાથે સાઇન ઇન કરી શકશો નહીં. ખાતરી કરો કે તમારી પાસે હજી પણ લોગ ઇન કરવાનો બીજો માર્ગ છે."
 
+#: src/features/user/login.tsx
+msgid "You won't be able to sign in with {account} anymore. The account stays linked. Make sure you still have another way to log in."
+msgstr "તમે હવે {account} સાથે સાઇન ઇન કરી શકશો નહીં. એકાઉન્ટ લિંક થયેલું રહેશે. ખાતરી કરો કે તમારી પાસે હજી પણ લોગ ઇન કરવાનો બીજો માર્ગ છે."
+
 #: ../../../lib/web/src/components/restore-banner.tsx
 msgid "Your account was moved here from {source}. Until you delete it there, messages and notifications may reach both servers, some of your content keeps being served from the old server, and followers may take a few minutes to find you here."
 msgstr "તમારું ખાતું {source} પરથી અહીં ખસેડવામાં આવ્યું. જ્યાં સુધી તમે ત્યાં તેને કાઢી ન નાખો, સંદેશા અને સૂચનાઓ બંને સર્વર સુધી પહોંચી શકે, કેટલીક સામગ્રી જૂના સર્વરથી પ્રદાન કરાતી રહે, અને ફૉલોઅર્સ ને તમને અહીં શોધવામાં થોડી મિનિટ લાગી શકે."
@@ -5521,6 +5703,10 @@ msgstr "તમારો ડેટા"
 #: src/features/user/data.tsx
 msgid "Your data is downloading"
 msgstr "તમારો ડેટા ડાઉનલોડ થઈ રહ્યો છે"
+
+#: src/features/user/data.tsx
+msgid "Your data is ready to download"
+msgstr "તમારો ડેટા ડાઉનલોડ કરવા માટે તૈયાર છે"
 
 #: src/features/user/data.tsx
 msgid "Your private keys are included, encrypted with this passphrase. Store it safely. You'll need it to restore."

@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // This file is part of Mochi, licensed under the GNU AGPL v3 with the
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import { useLingui, Trans } from '@lingui/react/macro'
 import {
   Button,
@@ -18,7 +19,12 @@ import {
 } from '@mochi/web'
 import { Download, RefreshCw } from 'lucide-react'
 import { stepUpClient } from '@/lib/step-up-client'
-import { useExportData } from '@/hooks/use-account'
+import {
+  type ExportStatus,
+  exportStatusQuery,
+  useExportData,
+  useExportStatus,
+} from '@/hooks/use-account'
 import WORDS from './data-words'
 
 // ============================================================================
@@ -95,9 +101,12 @@ function startDownload(filename: string): void {
 function DownloadDialog({
   open,
   onOpenChange,
+  onStatus,
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
+  // Told how the export stands once the server has answered.
+  onStatus: (status: ExportStatus) => void
 }) {
   const { t } = useLingui()
   const exportData = useExportData()
@@ -112,16 +121,22 @@ function DownloadDialog({
 
   // The StepUpDialog hands back a proof token once the user has re-verified
   // their login factor(s); combine it with the passphrase to build the
-  // bundle and stream it down.
+  // bundle. A small one is ready at once and streams down; a larger one goes
+  // on being built after the dialog closes.
   const onVerified = async (token: string) => {
     try {
-      const { filename } = await exportData.run({
+      const status = await exportData.run({
         passphrase: passphrase.trim(),
         token,
       })
-      startDownload(filename)
       handleOpenChange(false)
-      toast.success(t`Your data is downloading`)
+      if (status.state === 'ready') {
+        startDownload(status.file)
+        onStatus({ state: 'none', file: '' })
+        toast.success(t`Your data is downloading`)
+      } else {
+        onStatus(status)
+      }
     } catch (err) {
       toast.error(getErrorMessage(err, t`Export failed`))
     }
@@ -144,13 +159,44 @@ function DownloadDialog({
         </Label>
         {/* A ten-word phrase does not fit one line, and this is the one string
             the user has to copy down before the bundle becomes unrecoverable,
-            so it wraps rather than scrolling its tail out of view. */}
+            so it wraps rather than scrolling its tail out of view. Wrapping is
+            all the lines are for: the restore form is one line, where a line
+            break (any character drawn as one) or a tab cannot be typed, so the
+            phrase sealed holds none. Enter types nothing here, and a pasted
+            one, or a tab, becomes a space (one for one, so the caret stays
+            where it was; the Android client's set is the same). Every other
+            character stays as typed, as the restore takes it but for the
+            phrase's ends, which both trim. Spelling, correction and capitals
+            are off, as in the restore form: a phrase restyled here would not
+            be typed the same way there, and a spelling service would be sent
+            it. */}
         <div className='flex items-start gap-2'>
           <Textarea
             id='export-passphrase'
             rows={2}
             value={passphrase}
-            onChange={(e) => setPassphrase(e.target.value)}
+            spellCheck={false}
+            autoCorrect='off'
+            autoCapitalize='off'
+            data-gramm='false'
+            onKeyDown={(e) => {
+              // Not the Enter that confirms an IME's composition.
+              if (e.key === 'Enter' && !e.nativeEvent.isComposing)
+                e.preventDefault()
+            }}
+            onChange={(e) => {
+              const field = e.target
+              const spaced = field.value.replace(
+                /[\t\n\v\f\r\u0085\u2028\u2029]/g,
+                ' '
+              )
+              if (spaced !== field.value) {
+                const { selectionStart, selectionEnd } = field
+                field.value = spaced
+                field.setSelectionRange(selectionStart, selectionEnd)
+              }
+              setPassphrase(spaced)
+            }}
             placeholder={t`Enter or generate a passphrase`}
             className='resize-none font-mono'
             autoComplete='off'
@@ -165,9 +211,11 @@ function DownloadDialog({
             >
               <RefreshCw className='h-4 w-4' />
             </Button>
+            {/* The phrase the bundle is sealed with, trimmed as the export
+                trims it. */}
             <CopyButton
-              value={passphrase}
-              disabled={!passphrase}
+              value={passphrase.trim()}
+              disabled={!passphrase.trim()}
               variant='outline'
             />
           </div>
@@ -189,24 +237,65 @@ function DownloadDialog({
 
 export function DataSection() {
   const { t } = useLingui()
+  const queryClient = useQueryClient()
   const [dialogOpen, setDialogOpen] = useState(false)
+  // The status query asks again every few seconds while the bundle is built,
+  // and a bundle built while the page was closed is offered when it opens.
+  const { data } = useExportStatus()
+  const state = data?.state
+  const setStatus = (status: ExportStatus) =>
+    queryClient.setQueryData(exportStatusQuery().queryKey, status)
+
+  // Said only for a build this page saw under way: a failure held from an
+  // earlier visit was already told by its notification.
+  const watching = useRef(false)
+  useEffect(() => {
+    if (state === 'building') {
+      watching.current = true
+      return
+    }
+    if (!watching.current) return
+    watching.current = false
+    if (state === 'ready') {
+      toast.success(t`Your data is ready to download`)
+    } else if (state === 'failed') {
+      toast.error(data?.error || t`Export failed`)
+    }
+  }, [state, data?.error, t])
+
+  const action =
+    state === 'building' ? (
+      <Button variant='outline' size='sm' loading>
+        <Trans>Preparing your data</Trans>
+      </Button>
+    ) : state === 'ready' && data?.file ? (
+      <Button
+        variant='outline'
+        size='sm'
+        onClick={() => {
+          // The download consumes the bundle.
+          startDownload(data.file)
+          setStatus({ state: 'none', file: '' })
+        }}
+      >
+        <Download className='me-2 h-4 w-4' />
+        <Trans>Download</Trans>
+      </Button>
+    ) : (
+      <Button variant='outline' size='sm' onClick={() => setDialogOpen(true)}>
+        <Download className='me-2 h-4 w-4' />
+        <Trans>Download</Trans>
+      </Button>
+    )
 
   return (
     <>
-      <Section
-        title={t`Your data`}
-        action={
-          <Button
-            variant='outline'
-            size='sm'
-            onClick={() => setDialogOpen(true)}
-          >
-            <Download className='me-2 h-4 w-4' />
-            <Trans>Download</Trans>
-          </Button>
-        }
+      <Section title={t`Your data`} action={action} />
+      <DownloadDialog
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+        onStatus={setStatus}
       />
-      <DownloadDialog open={dialogOpen} onOpenChange={setDialogOpen} />
     </>
   )
 }
