@@ -614,12 +614,26 @@ export function ConnectedAccounts() {
     })
   }
 
-  const handleRemove = async (id: string) => {
+  const removal = async (id: string, token?: string) => {
     // Per row, not the mutation's own isPending: that is shared, so removing
     // one account disabled and spun the menu on every other row too.
     setRemovingId(id)
     try {
-      await remove(id)
+      if (token) {
+        const form = new URLSearchParams({ id, token })
+        await requestHelpers.post(
+          `${APP_BASE}/-/accounts/remove`, // path-ok: the app's own base, as useAccounts builds its own removal
+          form.toString(),
+          {
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          }
+        )
+        void queryClient.invalidateQueries({
+          queryKey: ['accounts', 'list', APP_BASE],
+        })
+      } else {
+        await remove(id)
+      }
       toast.success(t`Account removed`)
     } catch (error) {
       const message = getErrorMessage(error, t`Failed to remove account`)
@@ -627,6 +641,17 @@ export function ConnectedAccounts() {
     } finally {
       setRemovingId(null)
     }
+  }
+
+  // A hosted account goes with what it published and its followers, which
+  // signing in again does not bring back, so the user confirms it is them
+  // first, as on the Networks page.
+  const handleRemove = (id: string) => {
+    if (accounts.find((a) => a.id === id)?.hosted === true) {
+      stepUp.request((token) => void removal(id, token))
+      return
+    }
+    void removal(id)
   }
 
   const handleVerify = async (id: string, code: string) => {

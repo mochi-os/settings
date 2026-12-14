@@ -61,7 +61,9 @@ describe('useUpdateDomain', () => {
         'a.example',
       ])?.domain
 
-    act(() => result.current.mutate({ domain: 'a.example', verified: true }))
+    act(() =>
+      result.current.mutate({ domain: 'a.example', verified: true, token: 't' })
+    )
     await waitFor(() => expect(listed('a.example')?.verified).toBe(1))
     expect(detail()?.verified).toBe(1)
     expect(listed('a.example')?.tls).toBe(1)
@@ -84,7 +86,9 @@ describe('useUpdateDomain', () => {
         <QueryClientProvider client={client}>{children}</QueryClientProvider>
       ),
     })
-    act(() => result.current.mutate({ domain: 'a.example', tls: false }))
+    act(() =>
+      result.current.mutate({ domain: 'a.example', tls: false, token: 't' })
+    )
     await waitFor(() =>
       expect(
         client.getQueryData<{ domains: { tls: number; verified: number }[] }>([
@@ -110,7 +114,9 @@ describe('useUpdateDomain', () => {
         <QueryClientProvider client={client}>{children}</QueryClientProvider>
       ),
     })
-    act(() => result.current.mutate({ domain: 'a.example', automatic: false }))
+    act(() =>
+      result.current.mutate({ domain: 'a.example', automatic: false, token: 't' })
+    )
     await waitFor(() =>
       expect(
         client.getQueryData<{
@@ -122,9 +128,12 @@ describe('useUpdateDomain', () => {
     expect(post.mock.calls[0][1]).toEqual({
       domain: 'a.example',
       automatic: false,
+      token: 't',
     })
     // A switch's change leaves the field out.
-    act(() => result.current.mutate({ domain: 'a.example', tls: false }))
+    act(() =>
+      result.current.mutate({ domain: 'a.example', tls: false, token: 't' })
+    )
     await waitFor(() => expect(post).toHaveBeenCalledTimes(2))
     expect(post.mock.calls[1][1]).not.toHaveProperty('automatic')
   })

@@ -26,6 +26,8 @@ const state = vi.hoisted(() => ({
   added: null as Promise<void> | null,
   providers: null as unknown[] | null,
   accounts: null as unknown[] | null,
+  remove: vi.fn(),
+  stepUp: vi.fn(),
 }))
 
 const claude = {
@@ -58,7 +60,7 @@ vi.mock('@mochi/web', async (original) => {
       providersError: null,
       accountsError: null,
       add: state.add,
-      remove: vi.fn(),
+      remove: state.remove,
       update: state.update,
       verify: vi.fn(),
       test: vi.fn(),
@@ -85,7 +87,7 @@ vi.mock('@/hooks/use-account', () => ({
 }))
 
 vi.mock('@/lib/use-step-up', () => ({
-  useStepUp: () => ({ request: vi.fn(), dialog: null }),
+  useStepUp: () => ({ request: state.stepUp, dialog: null }),
 }))
 
 function show() {
@@ -268,5 +270,35 @@ describe('Removing an account', () => {
   it('keeps the plain wording for any other account', () => {
     remove(claude)
     expect(screen.getByText('This will remove the connected account "Work Claude".')).toBeTruthy()
+  })
+
+  // A hosted account goes for good, so its removal asks for the step-up, as
+  // the Networks page's does, and carries the proof.
+  it('asks for the step-up before removing a hosted account, and sends its proof', async () => {
+    state.post.mockReset()
+    state.post.mockResolvedValue(true)
+    state.remove.mockReset()
+    state.stepUp.mockReset()
+    state.stepUp.mockImplementation((run: (token: string) => void) => run('proof'))
+    remove({ ...claude, id: 'h1', type: 'fediverse', identifier: '@me@here.example', hosted: true })
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /^Remove$/ }))
+    })
+    expect(state.stepUp).toHaveBeenCalled()
+    expect(state.remove).not.toHaveBeenCalled()
+    const call = state.post.mock.calls.find(([url]) => String(url).endsWith('/-/accounts/remove'))
+    expect(call?.[1]).toBe('id=h1&token=proof')
+  })
+
+  it('removes any other account with no step-up', async () => {
+    state.remove.mockReset()
+    state.remove.mockResolvedValue(true)
+    state.stepUp.mockReset()
+    remove(claude)
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /^Remove$/ }))
+    })
+    expect(state.stepUp).not.toHaveBeenCalled()
+    expect(state.remove).toHaveBeenCalledWith('a1')
   })
 })
