@@ -98,7 +98,6 @@ describe('Status: other networks', () => {
 
   it('shows each network as working, unavailable with the reason, or disabled', () => {
     show({
-      development: true,
       networks: {
         fediverse: { state: 'working', reason: '' },
         bluesky: {
@@ -148,7 +147,6 @@ describe('Status: other networks', () => {
 
   it('says a listener could not open its port', () => {
     show({
-      development: true,
       networks: {
         fediverse: { state: 'working', reason: '' },
         bluesky: { state: 'disabled', reason: '' },
@@ -165,7 +163,6 @@ describe('Status: other networks', () => {
 
   it('says when the relay does not know the server, or gave no answer', () => {
     show({
-      development: true,
       networks: {
         bluesky: {
           state: 'working',
@@ -180,7 +177,6 @@ describe('Status: other networks', () => {
 
   it("lists each host's standing with the relay, by host, from a server that sends them all", () => {
     show({
-      development: true,
       networks: {
         bluesky: {
           state: 'working',
@@ -204,7 +200,6 @@ describe('Status: other networks', () => {
   })
 
   const older = (state: 'working' | 'disabled') => ({
-    development: true,
     networks: {
       bluesky: {
         state,
@@ -228,7 +223,7 @@ describe('Status: other networks', () => {
   })
 
   it('shows nothing of the networks where the server does not offer them', () => {
-    show({ development: false, networks: {} })
+    show({ networks: {} })
     expect(screen.queryByText('Other networks')).toBeNull()
   })
 })
@@ -241,7 +236,6 @@ describe('Status: Matrix server keys', () => {
   })
 
   const matrix = (keys: { domain: string; key: string }[]) => ({
-    development: true,
     networks: { matrix: { state: 'working' as const, reason: '', keys } },
   })
 
@@ -284,7 +278,6 @@ describe('Status: XMPP rooms', () => {
 
   it('shows each room service working, or unavailable with the reason, in order', () => {
     show({
-      development: true,
       networks: {
         xmpp: {
           state: 'working' as const,
@@ -306,22 +299,7 @@ describe('Status: XMPP rooms', () => {
 
   it('shows no section where XMPP has no room services', () => {
     show({
-      development: true,
       networks: { xmpp: { state: 'working' as const, reason: '', rooms: [] } },
-    })
-    expect(screen.queryByText('XMPP rooms')).toBeNull()
-  })
-
-  it('shows no section outside development, as the other networks', () => {
-    show({
-      development: false,
-      networks: {
-        xmpp: {
-          state: 'working' as const,
-          reason: '',
-          rooms: [{ host: 'rooms.a.example', state: 'working' as const, reason: '' as const }],
-        },
-      },
     })
     expect(screen.queryByText('XMPP rooms')).toBeNull()
   })
