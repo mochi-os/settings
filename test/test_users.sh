@@ -63,6 +63,52 @@ else
 fi
 
 # ============================================================================
+# HANDLE RELEASE CHECKS BEFORE THE STEP-UP
+# ============================================================================
+
+echo ""
+echo "--- Handle release checks before the step-up ---"
+
+# A release with no domain, or of a name nobody holds there, is refused for
+# what it is before any proof is asked for, since the step-up spends one.
+HELD=$("$CURL_HELPER" -a admin "/settings/-/user/networks/data" | python3 -c "import json,sys; h=[x for x in (json.load(sys.stdin).get('handles') or {}).get('handles') or [] if x.get('domain')]; print(h[0]['name'] + ' ' + h[0]['domain'] if h else '')")
+HELD_NAME="${HELD%% *}"
+HELD_DOMAIN="${HELD#* }"
+
+if [ -n "$HELD_NAME" ]; then
+    RESULT=$(settings_curl POST "/-/system/handles/release" -d "name=$HELD_NAME")
+    if echo "$RESULT" | grep -qi 'missing domain'; then
+        pass "An administrator's release with no domain is refused before the step-up"
+    else
+        fail "An administrator's release with no domain is refused before the step-up" "$RESULT"
+    fi
+
+    RESULT=$(settings_curl POST "/-/user/networks/handle/release" -d "name=$HELD_NAME")
+    if echo "$RESULT" | grep -qi 'missing domain'; then
+        pass "A user's release with no domain is refused before the step-up"
+    else
+        fail "A user's release with no domain is refused before the step-up" "$RESULT"
+    fi
+
+    RESULT=$(settings_curl POST "/-/system/handles/release" -d "name=nobody$$x&domain=$HELD_DOMAIN")
+    if echo "$RESULT" | grep -qi 'not found'; then
+        pass "An administrator's release of a name nobody holds is refused before the step-up"
+    else
+        fail "An administrator's release of a name nobody holds is refused before the step-up" "$RESULT"
+    fi
+
+    # The name held, with no proof: the checks pass and the step-up is asked for.
+    RESULT=$(settings_curl POST "/-/system/handles/release" -d "name=$HELD_NAME&domain=$HELD_DOMAIN")
+    if echo "$RESULT" | grep -qi 're-\?authentication'; then
+        pass "An administrator's release of a held name goes on to the step-up"
+    else
+        fail "An administrator's release of a held name goes on to the step-up" "$RESULT"
+    fi
+else
+    echo "[SKIP] The administrator holds no handle to release"
+fi
+
+# ============================================================================
 # SUMMARY
 # ============================================================================
 

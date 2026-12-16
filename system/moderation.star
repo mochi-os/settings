@@ -110,7 +110,9 @@ def block_add(target, name=""):
     # A report names a person by their id where it has no name for them.
     if name == target or name == target.removeprefix("xmpp:"):
         name = ""
-    mochi.server.block.add(target, name=name[:200], address=address[:300])
+    # Cut by characters: a byte slice can end inside a character, and core
+    # would keep the broken tail for good.
+    mochi.server.block.add(target, name=mochi.text.cut(name, 200), address=mochi.text.cut(address, 300))
 
 def blocks_split(blocks):
     """The owner's blocks as domains and people, each person with the name and

@@ -91,6 +91,16 @@ describe('the data export', () => {
       'user/account/export/download?file=' + BUNDLE
     )
     expect(state.success).toHaveBeenCalledWith('Your data is downloading')
+    // The download does not use the bundle up: it stays offered, with a new
+    // export beside it.
+    await settle()
+    expect(client.getQueryData(exportStatusQuery().queryKey)).toEqual({
+      state: 'ready',
+      file: BUNDLE,
+    })
+    expect(
+      screen.getByRole('button', { name: /New export/ })
+    ).toBeInTheDocument()
   })
 
   it('shows a build in progress, and offers the bundle once it is ready', async () => {
@@ -116,11 +126,17 @@ describe('the data export', () => {
     )
     fireEvent.click(screen.getByRole('button', { name: /Download/ }))
     expect(state.navigate.mock.calls[0][0]).toContain('file=' + BUNDLE)
-    // The download consumes the bundle; the next one starts from the dialog.
+    // The server keeps the bundle for its day: read again, it is still
+    // offered, and so is a new export beside it.
+    await act(() =>
+      client.refetchQueries({ queryKey: exportStatusQuery().queryKey })
+    )
     await settle()
     fireEvent.click(screen.getByRole('button', { name: /Download/ }))
+    expect(state.navigate).toHaveBeenCalledTimes(2)
+    expect(state.navigate.mock.calls[1][0]).toContain('file=' + BUNDLE)
+    fireEvent.click(screen.getByRole('button', { name: /New export/ }))
     expect(screen.getByRole('button', { name: 'Verify' })).toBeInTheDocument()
-    expect(state.navigate).toHaveBeenCalledTimes(1)
   })
 
   it('says why a build it was watching failed', async () => {

@@ -659,6 +659,47 @@ describe('Networks', () => {
     await waitFor(() => expect(toggle).toHaveAttribute('aria-checked', 'false'))
   })
 
+  // A name is reserved once per domain, so one held on two domains is two
+  // switches: making the account on one leaves the other where it was.
+  it('moves and holds only the switch clicked, not the same name on another domain', async () => {
+    let finish: (value: unknown) => void = () => {}
+    state.post.mockReturnValue(new Promise((resolve) => (finish = resolve)))
+    const elsewhere = {
+      ...alice,
+      domain: 'other.example',
+      addresses: {
+        fediverse: '@alice@other.example',
+        bluesky: 'alice.other.example',
+      },
+    }
+    show({
+      ...data,
+      domains: ['example.com', 'other.example'],
+      handles: {
+        handles: [alice, elsewhere],
+        limit: 2,
+        counted: 2,
+        unlimited: false,
+      },
+      accounts: [],
+    })
+    await screen.findByText('Handle on other.example')
+    const clicked = document.getElementById(
+      'network-other.example-alice-fediverse'
+    )!
+    const twin = document.getElementById('network-example.com-alice-fediverse')!
+    await act(async () => {
+      fireEvent.click(clicked)
+    })
+    expect(clicked).toHaveAttribute('aria-checked', 'true')
+    expect(clicked).toHaveAttribute('aria-busy', 'true')
+    expect(twin).toHaveAttribute('aria-checked', 'false')
+    expect(twin).not.toHaveAttribute('aria-busy')
+    await act(async () => {
+      finish({ id: 'f2', type: 'fediverse', identifier: '@alice@other.example' })
+    })
+  })
+
   it('moves a network switch off once its removal is confirmed', async () => {
     let finish: (value: unknown) => void = () => {}
     state.post.mockReturnValue(new Promise((resolve) => (finish = resolve)))
@@ -876,6 +917,20 @@ describe('Networks', () => {
       )
     )
     expect(await screen.findByText('Available')).toBeTruthy()
+  })
+
+  // A server whose domains are all automatic or routed to an owner offers a
+  // user none to reserve on, and there is no default one.
+  it('offers no chooser where the user has no domain to reserve on', async () => {
+    show({
+      ...data,
+      domains: [],
+      handles: { handles: [], limit: 1, counted: 0, unlimited: false },
+      accounts: [],
+    })
+    await screen.findByText('spam.example')
+    expect(screen.queryByText('Choose a handle')).toBeNull()
+    expect(state.post).not.toHaveBeenCalled()
   })
 
   // An app's Set up button opens the page at a network, with the app's page

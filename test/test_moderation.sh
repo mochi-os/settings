@@ -48,8 +48,9 @@ FIRST="$PREFIX-1"
 SECOND="$PREFIX-2"
 THIRD="$PREFIX-3"
 FOURTH="$PREFIX-4"
+FIFTH="$PREFIX-5"
 cleanup() {
-    sqlite3 "$NETWORKS" "delete from reports where id like '$PREFIX-%'; delete from blocks where domain in ('spam.test', 'elsewhere.test'); delete from blocked where actor in ('xmpp:troll@chat.test', 'https://spam.test/users/bot')"
+    sqlite3 "$NETWORKS" "delete from reports where id like '$PREFIX-%'; delete from blocks where domain in ('spam.test', 'elsewhere.test'); delete from blocked where actor in ('xmpp:troll@chat.test', 'https://spam.test/users/bot', 'https://spam.test/users/long')"
     if [ -n "$OWN" ]; then
         sqlite3 "$NETWORKS" "delete from blocks where domain='$OWN'"
     fi
@@ -63,6 +64,10 @@ NOW=$(date +%s)
 sqlite3 "$NETWORKS" "insert into reports (id, network, reporter, person, user, objects, category, comment, names, host, created) values ('$FIRST', 'fediverse', 'https://spam.test/actor', 'https://spam.test/users/bot', '', '[\"https://spam.test/notes/1\"]', 'spam', 'Selling things', '{\"https://spam.test/actor\":\"spam.test\",\"https://spam.test/users/bot\":\"@bot@spam.test\"}', 'spam.test', $NOW)"
 sqlite3 "$NETWORKS" "insert into reports (id, network, reporter, person, user, category, comment, created) values ('$SECOND', 'xmpp', 'xmpp:reporter@chat.test', 'xmpp:local@chat.test', '$PERSON', 'abuse', 'Rude', $((NOW + 1)))"
 sqlite3 "$NETWORKS" "insert into reports (id, network, reporter, person, created) values ('$FOURTH', 'fediverse', 'https://example.test/~local', 'https://spam.test/users/bot', $((NOW + 3)))"
+# A person whose name runs past the 200 a block keeps in bytes but not in
+# characters: 70 characters of three bytes each.
+LONG_NAME=$(python3 -c "print('名' * 70)")
+sqlite3 "$NETWORKS" "insert into reports (id, network, reporter, person, names, created) values ('$FIFTH', 'fediverse', 'https://example.test/~local', 'https://spam.test/users/long', '{\"https://spam.test/users/long\":\"$LONG_NAME\"}', $((NOW + 4)))"
 # A report about a user id no account holds: its suspension is refused as
 # that user not found, before any step-up proof is asked, so none is spent.
 sqlite3 "$NETWORKS" "insert into reports (id, network, reporter, person, user, created) values ('$THIRD', 'xmpp', 'xmpp:reporter@chat.test', 'xmpp:gone@chat.test', 'u-nobody-$$', $((NOW + 2)))"
@@ -126,6 +131,14 @@ if echo "$RESULT" | grep -q '"resolved":true' && echo "$BLOCKS" | grep -q '"acto
     pass "A report is resolved by blocking the person it is about"
 else
     fail "A report is resolved by blocking the person it is about" "$RESULT $BLOCKS"
+fi
+
+RESULT=$(settings_curl POST "/-/system/reports/resolve" -d "id=$FIFTH&outcome=blocked&target=https://spam.test/users/long")
+BLOCKS=$(settings_curl GET "/-/system/blocks/list")
+if echo "$BLOCKS" | python3 -c "import json,sys; p=[x for x in json.load(sys.stdin)['people'] if x['actor']=='https://spam.test/users/long']; sys.exit(0 if p and p[0]['name']=='名' * 70 else 1)"; then
+    pass "A blocked person's name is kept whole, never cut inside a character"
+else
+    fail "A blocked person's name is kept whole, never cut inside a character" "$RESULT $BLOCKS"
 fi
 
 RESULT=$(settings_curl GET "/-/system/reports/list?state=resolved")
