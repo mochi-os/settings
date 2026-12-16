@@ -437,11 +437,11 @@ def action_domains_apps(a):
 
 def action_domains_entities(a):
     """List entities owned by the current user for route targets: those whose
-    app serves a page on a domain, which it declares by class. A core from
-    before the declaration cannot say, and none is declared until the apps
-    that serve one ship it, so every entity is offered until then."""
+    app serves a page on a domain, which it declares by class. None is
+    declared until the apps that serve one ship it, so every entity is
+    offered until then."""
     entities = mochi.entity.owned()
-    classes = mochi.domain.classes() if hasattr(mochi.domain, "classes") else []
+    classes = mochi.domain.classes()
     if classes:
         entities = [entity for entity in entities if entity.get("class") in classes]
     a.json({"entities": entities})

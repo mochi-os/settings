@@ -399,16 +399,14 @@ def moderation_people(rows):
     beside their id, from what core's lookup cache already holds, so the page
     seldom shows the id alone and never waits on a person's server - most
     likely a dead one, for someone blocked. A person the cache does not hold
-    is looked up in the background, for the next load. A core without the
-    cache read looks each person up as before. A domain block is left as it
-    is."""
-    known = mochi.account.known if hasattr(mochi.account, "known") else mochi.account.resolve
+    is looked up in the background, for the next load. A domain block is left
+    as it is."""
     out = []
     for row in rows:
         row = dict(row)
         actor = row.get("actor", "") or ""
         if actor:
-            found = known(actor) or {}
+            found = mochi.account.known(actor) or {}
             row["name"] = mochi.text.cut(str(found.get("name", "") or ""), 200)
             row["address"] = mochi.text.cut(str(found.get("address", "") or ""), 300)
         out.append(row)

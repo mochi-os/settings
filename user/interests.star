@@ -5,10 +5,9 @@
 # Mochi Application Interface Exception - see license.txt and license-exception.md.
 
 # development(name, default) -> value: what a test sets for name on a
-# development server (mochi.development.value); default everywhere else, and
-# on a core from before it.
+# development server (mochi.development.value); default everywhere else.
 def development(name, default):
-    return mochi.development.value(name, default) if hasattr(mochi, "development") else default
+    return mochi.development.value(name, default)
 
 # qid_search(label, language) -> list or None: mochi.qid.search, or None, as
 # Wikidata not answering, for a label a test names in "fail/wikidata" on a

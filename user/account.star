@@ -90,12 +90,6 @@ def action_user_account_export(a):
         a.error.label(400, "errors.reauthentication_required")
         return
 
-    # A core without background exports builds inside this action.
-    if not hasattr(mochi.user.export, "start"):
-        file = mochi.user.export(passphrase).split("/")[-1]
-        a.json({"state": "ready", "file": file, "filename": file})
-        return
-
     status = mochi.user.export.start(passphrase, "schedule_export_finished", wait=_EXPORT_WAIT)
     if status.get("state") == "failed":
         a.error.label(500, "errors.export_failed", reason=status.get("error", ""))
@@ -105,9 +99,6 @@ def action_user_account_export(a):
 def action_user_account_export_status(a):
     """How the user's export stands: building, ready (with the bundle's file),
     failed (with the reason) or none."""
-    if not hasattr(mochi.user.export, "status"):
-        a.json({"state": "none", "file": ""})
-        return
     a.json(export_answer(mochi.user.export.status()))
 
 def schedule_export_finished(e):
@@ -223,29 +214,17 @@ def action_user_account_identity_update(a):
     mochi.user.identity.update(**kwargs)
     a.json({"ok": True})
 
-def tokens_every():
-    """The tokens every app minted for the user, each with its app, or None on
-    a core that cannot list them: mochi.token.list's all keyword raises on
-    such a core, which Starlark cannot catch, and ships in the same core
-    release as mochi.domain.classes."""
-    if not hasattr(mochi.domain, "classes"):
-        return None
-    return mochi.token.list(all=True) or []
-
 def action_user_account_sessions(a):
     """List active sessions for current user, with the sign-ins by other
-    networks' apps, the minted passwords and every app's tokens, which can
-    still act as the user after the sessions go, and which the same page
-    revokes."""
-    answer = {
+    networks' apps, the minted passwords and every app's tokens (each with its
+    app), which can still act as the user after the sessions go, and which the
+    same page revokes."""
+    a.json({
         "sessions": mochi.user.session.list(),
         "signins": mochi.token.list(kind="signin"),
         "passwords": mochi.token.list(kind="password"),
-    }
-    tokens = tokens_every()
-    if tokens != None:
-        answer["tokens"] = tokens
-    a.json(answer)
+        "tokens": mochi.token.list(all=True) or [],
+    })
 
 def action_user_account_token_revoke(a):
     """Revoke a sign-in by another app, a minted password or another app's
@@ -261,7 +240,7 @@ def action_user_account_token_revoke(a):
         for token in mochi.token.list(kind=kind) or []:
             if token.get("hash") == hash:
                 known = True
-    for token in tokens_every() or []:
+    for token in mochi.token.list(all=True) or []:
         if token.get("hash") == hash:
             known = True
     if not known:
@@ -299,10 +278,7 @@ def action_user_account_methods(a):
     """Get the user's per-method login state (disabled/allowed/required), and
     the factors a step-up must re-verify, which a run of wrong authenticator
     codes can raise above what the states say."""
-    answer = {"methods": mochi.user.methods.states()}
-    if hasattr(mochi.user.methods, "required"):
-        answer["required"] = mochi.user.methods.required()
-    a.json(answer)
+    a.json({"methods": mochi.user.methods.states(), "required": mochi.user.methods.required()})
 
 def action_user_account_methods_set(a):
     """Set one login method's state (disabled/allowed/required). Step-up gated,
