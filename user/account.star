@@ -305,6 +305,9 @@ def action_user_account_methods_set(a):
     if error == "last":
         a.error.label(400, "errors.method_last_factor")
         return
+    if error == "opener":
+        a.error.label(400, "errors.method_opener")
+        return
     if error == "blocked":
         a.error.label(400, "errors.method_blocked")
         return

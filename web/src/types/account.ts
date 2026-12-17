@@ -115,6 +115,9 @@ export interface TotpSetupResponse {
 
 export interface TotpVerifyResponse {
   ok: boolean
+  // Recovery codes the enrolment made, where nothing else would open the
+  // account once wrong codes lock it. Shown this once.
+  codes?: string[]
 }
 
 // Recovery codes

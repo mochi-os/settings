@@ -107,6 +107,7 @@ const endpoints = {
     usersDelete: '-/system/users/delete',
     usersSuspend: '-/system/users/suspend',
     usersActivate: '-/system/users/activate',
+    usersUnlock: '-/system/users/unlock',
     usersSessions: '-/system/users/sessions',
     usersSessionsRevoke: '-/system/users/sessions/revoke',
     update: '-/system/update',
