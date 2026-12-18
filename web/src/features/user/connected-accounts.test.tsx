@@ -243,6 +243,26 @@ describe('Sign-in accounts', () => {
     state.providers = null
     state.accounts = null
   })
+
+  // The server lists no provider whose sign-in the administrator has turned
+  // off, yet the account it linked still signs the user in.
+  it('offer no actions when the server no longer lists their provider', () => {
+    state.providers = []
+    state.accounts = [
+      {
+        ...claude,
+        id: 'g1',
+        type: 'github',
+        label: 'Code sign-in',
+        granted: ['login'],
+      },
+    ]
+    show()
+    expect(screen.getByText('Code sign-in')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Actions' })).toBeNull()
+    state.providers = null
+    state.accounts = null
+  })
 })
 
 describe('Notify by default', () => {

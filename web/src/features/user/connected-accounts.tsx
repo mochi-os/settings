@@ -331,7 +331,10 @@ function AccountRow({
   // holds whatever the user consented to, and the Login page ends the sign-in.
   const isOauth = provider?.flow === 'oauth'
   const granted = account.granted ?? []
-  const signInOnly = isOauth && granted.length === 1 && granted[0] === 'login'
+  // Only a sign-in provider grants the sign-in, so the grants decide alone:
+  // the server leaves a provider out of its list once its sign-in is turned
+  // off, while the account it linked still signs the user in.
+  const signInOnly = granted.length === 1 && granted[0] === 'login'
 
   const handleDelete = () => {
     onRemove(account.id)
