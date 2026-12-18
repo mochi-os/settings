@@ -263,6 +263,31 @@ describe('Sign-in accounts', () => {
     state.providers = null
     state.accounts = null
   })
+
+  // Such an account read "Connected", and one holding a calendar offered a
+  // plain removal, though removing it only revokes the calendar.
+  it('say what they were granted and are revoked when the server no longer lists their provider', () => {
+    state.providers = []
+    state.accounts = [
+      {
+        ...claude,
+        id: 'o1',
+        type: 'google',
+        label: 'Google calendar',
+        granted: ['login', 'calendar'],
+      },
+    ]
+    show()
+    const row = screen.getByText('Google calendar').closest('tr')!
+    expect(within(row).getByText('Sign-in and Calendar')).toBeInTheDocument()
+    fireEvent.keyDown(within(row).getByRole('button', { name: 'Actions' }), {
+      key: 'Enter',
+    })
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Revoke access' }))
+    expect(screen.getByText('Revoke access?')).toBeInTheDocument()
+    state.providers = null
+    state.accounts = null
+  })
 })
 
 describe('Notify by default', () => {

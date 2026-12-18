@@ -327,10 +327,12 @@ function AccountRow({
   const provider = providersList.find((p) => p.type === account.type)
   const needsVerification = provider?.verify && !isVerified
   const isAi = account.type === 'claude' || account.type === 'openai'
+  const granted = account.granted ?? []
   // An account a provider's sign-in owns: it is not added or removed here, it
   // holds whatever the user consented to, and the Login page ends the sign-in.
-  const isOauth = provider?.flow === 'oauth'
-  const granted = account.granted ?? []
+  // Its grants say so as well as its listing, since the server stops listing a
+  // provider whose sign-in is turned off and only such a provider grants it.
+  const isOauth = provider?.flow === 'oauth' || granted.includes('login')
   // Only a sign-in provider grants the sign-in, so the grants decide alone:
   // the server leaves a provider out of its list once its sign-in is turned
   // off, while the account it linked still signs the user in.
