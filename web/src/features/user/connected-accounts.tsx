@@ -414,44 +414,46 @@ function AccountRow({
         {formatTimestamp(account.created)}
       </TableCell>
 
-      {/* Actions */}
+      {/* Actions: none for an account that only signs the user in, which has
+          nothing to test, carries the provider's address and is ended on the
+          Login page. */}
       <TableCell className='text-end'>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant='ghost'
-              size='sm'
-              loading={isRemoving || testingId === account.id}
-              icon={<MoreHorizontal className='h-4 w-4' />}
-            >
-              <span className='sr-only'>
-                <Trans>Actions</Trans>
-              </span>
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align='end'>
-            {needsVerification && (
-              <DropdownMenuItem onClick={() => onVerify(account)}>
-                <Mail className='me-2 h-4 w-4' />
-                <Trans>Verify</Trans>
+        {!signInOnly && (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant='ghost'
+                size='sm'
+                loading={isRemoving || testingId === account.id}
+                icon={<MoreHorizontal className='h-4 w-4' />}
+              >
+                <span className='sr-only'>
+                  <Trans>Actions</Trans>
+                </span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align='end'>
+              {needsVerification && (
+                <DropdownMenuItem onClick={() => onVerify(account)}>
+                  <Mail className='me-2 h-4 w-4' />
+                  <Trans>Verify</Trans>
+                </DropdownMenuItem>
+              )}
+              <DropdownMenuItem onClick={() => onTest(account.id)}>
+                <Zap className='me-2 h-4 w-4' />
+                <Trans>Test</Trans>
               </DropdownMenuItem>
-            )}
-            <DropdownMenuItem onClick={() => onTest(account.id)}>
-              <Zap className='me-2 h-4 w-4' />
-              <Trans>Test</Trans>
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => onSettings(account)}>
-              <Pencil className='me-2 h-4 w-4' />
-              <Trans>Settings</Trans>
-            </DropdownMenuItem>
-            {!signInOnly && (
+              <DropdownMenuItem onClick={() => onSettings(account)}>
+                <Pencil className='me-2 h-4 w-4' />
+                <Trans>Settings</Trans>
+              </DropdownMenuItem>
               <DropdownMenuItem onClick={() => setShowDeleteDialog(true)}>
                 <Trash2 className='me-2 h-4 w-4' />
                 {isOauth ? <Trans>Revoke access</Trans> : <Trans>Remove</Trans>}
               </DropdownMenuItem>
-            )}
-          </DropdownMenuContent>
-        </DropdownMenu>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
 
         {/* An account on another network says what removing it does, as the
             Networks page does: a hosted one goes from its network with

@@ -5,7 +5,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { i18n } from '@lingui/core'
 import { I18nProvider } from '@lingui/react'
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ConnectedAccounts } from './connected-accounts'
 
@@ -194,6 +194,54 @@ describe('Account settings', () => {
     })
     expect(state.update).toHaveBeenCalledTimes(1)
     await act(async () => finish())
+  })
+})
+
+// Test and Settings used to be offered on an account that only signs the user
+// in: core has no test for GitHub's ("Unknown account type"), a Google one with
+// no calendar answered "No calendar access has been granted", and its name was
+// the provider's address.
+describe('Sign-in accounts', () => {
+  it('offer no actions, and one holding a calendar keeps them', () => {
+    state.providers = [
+      { type: 'github', capabilities: ['login'], flow: 'oauth', fields: [] },
+      {
+        type: 'google',
+        capabilities: ['login', 'calendar'],
+        flow: 'oauth',
+        fields: [],
+      },
+    ]
+    state.accounts = [
+      {
+        ...claude,
+        id: 'g1',
+        type: 'github',
+        label: 'Code sign-in',
+        granted: ['login'],
+      },
+      {
+        ...claude,
+        id: 'o1',
+        type: 'google',
+        label: 'Google calendar',
+        granted: ['login', 'calendar'],
+      },
+    ]
+    show()
+    const row = (name: string) => screen.getByText(name).closest('tr')!
+    expect(
+      within(row('Code sign-in')).queryByRole('button', { name: 'Actions' })
+    ).toBeNull()
+    fireEvent.keyDown(
+      within(row('Google calendar')).getByRole('button', { name: 'Actions' }),
+      { key: 'Enter' }
+    )
+    expect(
+      screen.getAllByRole('menuitem').map((item) => item.textContent)
+    ).toEqual(['Test', 'Settings', 'Revoke access'])
+    state.providers = null
+    state.accounts = null
   })
 })
 
