@@ -273,6 +273,10 @@ describe('Networks', () => {
         'signed_out',
         "The server no longer accepts this account's sign-in; link it again",
       ],
+      [
+        'encryption',
+        "Encrypted messages can't be read until this account is linked again",
+      ],
       ['failed', 'The connection to the server failed'],
       ['unknown', 'The connection to the server failed'],
     ]

@@ -1730,6 +1730,9 @@ function AccountFailure({ account }: { account: NetworkAccount }) {
     case 'signed_out':
       reason = t`The server no longer accepts this account's sign-in; link it again`
       break
+    case 'encryption':
+      reason = t`Encrypted messages can't be read until this account is linked again`
+      break
     default:
       reason = t`The connection to the server failed`
   }
