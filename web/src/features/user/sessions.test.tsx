@@ -108,7 +108,7 @@ describe('Revoking a session', () => {
   it('leaves for the sign-in page when the session is this one', () => {
     revoke('Firefox')
     // Every request after this is refused, so staying would strand the page.
-    expect(state.navigate).toHaveBeenCalledWith('/')
+    expect(state.navigate).toHaveBeenCalledWith('/?signedout=1')
   })
 
   it('stays when another session is revoked', () => {

@@ -94,28 +94,25 @@ def block_add(target, name=""):
     """Block a domain or a person for the whole server. A person is kept with
     their name and address, as the reports or core's lookup cache know them,
     so the Blocks page names them rather than showing their id alone; they
-    are not looked up again when the list is read. A core from before blocks
-    kept them takes the target alone."""
-    if not hasattr(mochi.domain, "classes"):  # ships in the same core release as block.add's name and address
-        mochi.server.block.add(target)
-        return
+    are not looked up again when the list is read."""
     # A person's id always holds a colon (a URL, a did, @name:server,
     # xmpp:name@host) and a domain never does, which is not looked up: that
     # would ask the blocked server.
     found = {}
-    if ":" in target and hasattr(mochi.account, "known"):
+    if ":" in target:
         found = mochi.account.known(target) or {}
     name = block_line(name) or block_line(found.get("name"))
     address = block_line(found.get("address"))
     # A report names a person by their id where it has no name for them.
     if name == target or name == target.removeprefix("xmpp:"):
         name = ""
-    mochi.server.block.add(target, name=name[:200], address=address[:300])
+    # Cut by characters: a byte slice can end inside a character, and core
+    # would keep the broken tail for good.
+    mochi.server.block.add(target, name=mochi.text.cut(name, 200), address=mochi.text.cut(address, 300))
 
 def blocks_split(blocks):
     """The owner's blocks as domains and people, each person with the name and
-    address kept with the block (a core from before it kept them answers
-    none)."""
+    address kept with the block."""
     domains = []
     people = []
     for block in blocks:

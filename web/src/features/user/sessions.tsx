@@ -54,9 +54,11 @@ function SessionRow({
     revokeSession.mutate(session.id, {
       onSuccess: () => {
         // This page was signed in with that session, so every later request
-        // is refused: go where signing in again starts.
+        // is refused: go where signing in again starts, marked as a
+        // deliberate sign-out so the sign-in page forgets what this browser
+        // remembers of network sign-ins, which this frame cannot reach.
         if (isCurrent) {
-          shellNavigateTop('/')
+          shellNavigateTop('/?signedout=1')
           return
         }
         toast.success(t`Session revoked`)

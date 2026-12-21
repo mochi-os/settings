@@ -6,7 +6,9 @@ import type { Session, UsersData } from '@/types/users'
 import { requestHelpers } from '@mochi/web'
 import endpoints from '@/api/endpoints'
 
-export type SystemUsersResponse = UsersData
+// unlock: whether the server's core can lift a user's sign-in lock, which a
+// core before it cannot.
+export type SystemUsersResponse = UsersData & { unlock?: boolean }
 
 interface SystemUserSessionsResponse {
   sessions: Session[]

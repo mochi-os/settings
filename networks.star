@@ -79,11 +79,11 @@ def action_networks_handle_reserve(a):
 def handle_held(name, domain):
     """Whether the user holds the handle, or the name under one, that a
     release names: core aborts on one it does not know. Compared as core
-    stores names; no domain is the server's own, which the list names."""
+    stores names, on the domain named: there is no default one."""
     name = name.strip().lower().replace("-", "_")
     domain = domain.strip().lower()
     for handle in (mochi.handle.list() or {}).get("handles") or []:
-        if handle.get("name") == name and (not domain or handle.get("domain") == domain):
+        if handle.get("name") == name and handle.get("domain") == domain:
             return True
     return False
 
@@ -94,7 +94,9 @@ def action_networks_handle_release(a):
     name = a.input("name")
     if not name:
         return a.error.label(400, "errors.handle_is_required")
-    domain = a.input("domain", "")
+    domain = a.input("domain", "").strip()
+    if not domain:
+        return a.error.label(400, "errors.missing_domain")
     # Checked before the step-up, which spends the proof.
     if not handle_held(name, domain):
         return a.error.label(404, "errors.not_found")
@@ -397,18 +399,16 @@ def moderation_people(rows):
     beside their id, from what core's lookup cache already holds, so the page
     seldom shows the id alone and never waits on a person's server - most
     likely a dead one, for someone blocked. A person the cache does not hold
-    is looked up in the background, for the next load. A core without the
-    cache read looks each person up as before. A domain block is left as it
-    is."""
-    known = mochi.account.known if hasattr(mochi.account, "known") else mochi.account.resolve
+    is looked up in the background, for the next load. A domain block is left
+    as it is."""
     out = []
     for row in rows:
         row = dict(row)
         actor = row.get("actor", "") or ""
         if actor:
-            found = known(actor) or {}
-            row["name"] = str(found.get("name", "") or "")[:200]
-            row["address"] = str(found.get("address", "") or "")[:300]
+            found = mochi.account.known(actor) or {}
+            row["name"] = mochi.text.cut(str(found.get("name", "") or ""), 200)
+            row["address"] = mochi.text.cut(str(found.get("address", "") or ""), 300)
         out.append(row)
     return out
 

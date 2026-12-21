@@ -159,11 +159,10 @@ function OtherNetworks() {
       </Section>
     )
   }
-  if (!data.development) return null
-
   const names = Object.keys(data.networks).sort(
     (a, b) => NETWORK_ORDER.indexOf(a) - NETWORK_ORDER.indexOf(b)
   )
+  if (names.length === 0) return null
   return (
     <Section title={t`Other networks`}>
       <div className='divide-y-0'>
@@ -211,7 +210,7 @@ function BlueskyRelays() {
   const { t } = useLingui()
   const { formatNumber } = useFormat()
   const { data } = useSystemNetworks()
-  const bluesky = data?.development ? data.networks.bluesky : undefined
+  const bluesky = data?.networks.bluesky
   if (!bluesky || bluesky.state === 'disabled') return null
   const relays = bluesky.relays ?? (bluesky.relay ? [bluesky.relay] : [])
   if (relays.length === 0) return null
@@ -240,7 +239,7 @@ function BlueskyRelays() {
 function XmppRooms() {
   const { t } = useLingui()
   const { data } = useSystemNetworks()
-  const rooms = data?.development ? (data.networks.xmpp?.rooms ?? []) : []
+  const rooms = data?.networks.xmpp?.rooms ?? []
   if (rooms.length === 0) return null
   const sorted = [...rooms].sort((a, b) => naturalCompare(a.host, b.host))
   return (
@@ -269,7 +268,7 @@ function MatrixKeys() {
   const replace = useSystemKeyReplace()
   const stepUp = useStepUp()
   const [replacing, setReplacing] = useState<string | null>(null)
-  const keys = data?.development ? (data.networks.matrix?.keys ?? []) : []
+  const keys = data?.networks.matrix?.keys ?? []
   if (keys.length === 0) return null
 
   const sorted = [...keys].sort((a, b) => naturalCompare(a.domain, b.domain))

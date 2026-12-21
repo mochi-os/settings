@@ -81,7 +81,7 @@ def action_system_users_list(a):
         users = mochi.user.list(limit, offset, sort, order)
         count = mochi.user.count()
 
-    a.json({"users": users, "count": count})
+    a.json({"users": users, "count": count, "unlock": hasattr(mochi.user, "failures")})
 
 def action_system_users_create(a):
     """Create a new user"""
@@ -195,6 +195,25 @@ def action_system_users_activate(a):
         a.error.label(400, "errors.reauthentication_required")
         return
     mochi.user.activate(uid)
+    a.json({"ok": True})
+
+def action_system_users_unlock(a):
+    """Forget a user's run of wrong sign-in codes and lift their
+    authenticator's lock, so someone others' guesses have locked out can sign
+    in again. Step-up gated, after the checks."""
+    if not require_admin(a):
+        return
+    if not hasattr(mochi.user, "failures"):
+        return a.error.label(501, "errors.unlocking_unavailable")
+    uid = a.input("uid")
+    if not user_identifier(a, uid):
+        return
+    if not user_target(a, uid):
+        return
+    if not mochi.user.session.reauthenticate(a.input("token", "")):
+        a.error.label(400, "errors.reauthentication_required")
+        return
+    mochi.user.failures.clear(uid)
     a.json({"ok": True})
 
 def action_system_users_sessions(a):

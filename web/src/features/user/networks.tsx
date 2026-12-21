@@ -84,7 +84,12 @@ import {
   Zap,
 } from 'lucide-react'
 import { normaliseHandle, suggestHandle } from '@/lib/handles'
-import { arrival, networkLabel, networkSwitchId } from '@/lib/networks'
+import {
+  arrival,
+  networkKey,
+  networkLabel,
+  networkSwitchId,
+} from '@/lib/networks'
 import { useStepUp } from '@/lib/use-step-up'
 import {
   useAccountAliases,
@@ -519,7 +524,7 @@ function HandleCard({
       {rows.map((row) =>
         handleNetworks(networks, accounts, rows).map((type) => {
           const account = hosted(row, type)
-          const key = `${row.name}/${type}`
+          const key = networkKey(row, type)
           const { name } = row
           const network = networkLabel(type)
           return (
@@ -1725,6 +1730,9 @@ function AccountFailure({ account }: { account: NetworkAccount }) {
     case 'signed_out':
       reason = t`The server no longer accepts this account's sign-in; link it again`
       break
+    case 'encryption':
+      reason = t`Encrypted messages can't be read until this account is linked again`
+      break
     default:
       reason = t`The connection to the server failed`
   }
@@ -2226,8 +2234,13 @@ export function Networks() {
           h.domain === parent.domain
       )
       .sort((a, b) => naturalCompare(a.name, b.name))
+  // Only where there is a domain to reserve on: a server whose domains are
+  // all automatic or routed to an owner offers a user none, and there is no
+  // default one. Names under a handle are judged by the handle, so a card's
+  // "Add a name" stays.
   const mayReserve =
     networks.length > 0 &&
+    (data?.domains.length ?? 0) > 0 &&
     (data?.handles.unlimited ||
       (data?.handles.counted ?? 0) < (data?.handles.limit ?? 0))
 
@@ -2240,7 +2253,7 @@ export function Networks() {
       setRemoving(account)
       return
     }
-    const key = `${handle.name}/${network}`
+    const key = networkKey(handle, network)
     setBusy(key)
     setMoving({ key, on: true })
     try {
@@ -2267,7 +2280,7 @@ export function Networks() {
   // A Bluesky account moving here from another server: the account waits
   // for it, and the moving app is given a password minted for it.
   const handleArrive = async (handle: Handle) => {
-    const key = `${handle.name}/bluesky`
+    const key = networkKey(handle, 'bluesky')
     setBusy(key)
     try {
       const made = await create.mutateAsync({

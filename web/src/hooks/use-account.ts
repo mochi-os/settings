@@ -350,6 +350,8 @@ export function useTotpVerify() {
       // Adding or removing a credential changes which factors are available,
       // which is what the login-methods grid renders.
       queryClient.invalidateQueries({ queryKey: ['account', 'methods'] })
+      // An enrolment can make recovery codes too.
+      queryClient.invalidateQueries({ queryKey: ['account', 'recovery'] })
     },
   })
 }

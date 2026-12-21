@@ -43,13 +43,14 @@ export function useDomainsData() {
   return useQuery(domainsQuery())
 }
 
+// Step-up gated: token is the proof, spent by this one call.
 export function useCreateDomain() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (domain: string) =>
+    mutationFn: (data: { domain: string; token: string }) =>
       requestHelpers.post(
         endpoints.domains.create,
-        { domain },
+        data,
         NO_GLOBAL_ERROR_TOAST_CONFIG
       ),
     onSuccess: () => {
@@ -69,11 +70,13 @@ export function useDomainDetails(domain: string) {
   })
 }
 
+// Step-up gated: token is the proof, spent by this one call.
 interface DomainUpdate {
   domain: string
   verified?: boolean
   tls?: boolean
   automatic?: boolean
+  token: string
 }
 
 // A domain shows the change on the click, so its Verified and TLS switches
@@ -157,6 +160,9 @@ export function useVerifyDomain() {
   })
 }
 
+// An administrator's route changes are step-up gated, outside a path
+// delegated to them: token is the proof, spent by this one call. A
+// delegate's changes to their own routes send none.
 export function useCreateRoute() {
   const queryClient = useQueryClient()
   return useMutation({
@@ -166,6 +172,7 @@ export function useCreateRoute() {
       method: string
       target: string
       priority?: number
+      token?: string
     }) =>
       requestHelpers.post(
         endpoints.domains.routeCreate,
@@ -188,6 +195,7 @@ export function useUpdateRoute() {
       target?: string
       priority?: number
       enabled?: boolean
+      token?: string
     }) =>
       requestHelpers.post(
         endpoints.domains.routeUpdate,
@@ -203,7 +211,7 @@ export function useUpdateRoute() {
 export function useDeleteRoute() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (data: { domain: string; path: string }) =>
+    mutationFn: (data: { domain: string; path: string; token?: string }) =>
       requestHelpers.post(
         endpoints.domains.routeDelete,
         data,
@@ -236,10 +244,16 @@ export function useCreateDelegation() {
   })
 }
 
+// Step-up gated: token is the proof, spent by this one call.
 export function useDeleteDelegation() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (data: { domain: string; path: string; owner: string }) =>
+    mutationFn: (data: {
+      domain: string
+      path: string
+      owner: string
+      token: string
+    }) =>
       requestHelpers.post(
         endpoints.domains.delegationDelete,
         data,

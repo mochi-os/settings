@@ -5,7 +5,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { i18n } from '@lingui/core'
 import { I18nProvider } from '@lingui/react'
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ConnectedAccounts } from './connected-accounts'
 
@@ -26,6 +26,8 @@ const state = vi.hoisted(() => ({
   added: null as Promise<void> | null,
   providers: null as unknown[] | null,
   accounts: null as unknown[] | null,
+  remove: vi.fn(),
+  stepUp: vi.fn(),
 }))
 
 const claude = {
@@ -58,7 +60,7 @@ vi.mock('@mochi/web', async (original) => {
       providersError: null,
       accountsError: null,
       add: state.add,
-      remove: vi.fn(),
+      remove: state.remove,
       update: state.update,
       verify: vi.fn(),
       test: vi.fn(),
@@ -85,7 +87,7 @@ vi.mock('@/hooks/use-account', () => ({
 }))
 
 vi.mock('@/lib/use-step-up', () => ({
-  useStepUp: () => ({ request: vi.fn(), dialog: null }),
+  useStepUp: () => ({ request: state.stepUp, dialog: null }),
 }))
 
 function show() {
@@ -195,6 +197,99 @@ describe('Account settings', () => {
   })
 })
 
+// Test and Settings used to be offered on an account that only signs the user
+// in: core has no test for GitHub's ("Unknown account type"), a Google one with
+// no calendar answered "No calendar access has been granted", and its name was
+// the provider's address.
+describe('Sign-in accounts', () => {
+  it('offer no actions, and one holding a calendar keeps them', () => {
+    state.providers = [
+      { type: 'github', capabilities: ['login'], flow: 'oauth', fields: [] },
+      {
+        type: 'google',
+        capabilities: ['login', 'calendar'],
+        flow: 'oauth',
+        fields: [],
+      },
+    ]
+    state.accounts = [
+      {
+        ...claude,
+        id: 'g1',
+        type: 'github',
+        label: 'Code sign-in',
+        granted: ['login'],
+      },
+      {
+        ...claude,
+        id: 'o1',
+        type: 'google',
+        label: 'Google calendar',
+        granted: ['login', 'calendar'],
+      },
+    ]
+    show()
+    const row = (name: string) => screen.getByText(name).closest('tr')!
+    expect(
+      within(row('Code sign-in')).queryByRole('button', { name: 'Actions' })
+    ).toBeNull()
+    fireEvent.keyDown(
+      within(row('Google calendar')).getByRole('button', { name: 'Actions' }),
+      { key: 'Enter' }
+    )
+    expect(
+      screen.getAllByRole('menuitem').map((item) => item.textContent)
+    ).toEqual(['Test', 'Settings', 'Revoke access'])
+    state.providers = null
+    state.accounts = null
+  })
+
+  // The server lists no provider whose sign-in the administrator has turned
+  // off, yet the account it linked still signs the user in.
+  it('offer no actions when the server no longer lists their provider', () => {
+    state.providers = []
+    state.accounts = [
+      {
+        ...claude,
+        id: 'g1',
+        type: 'github',
+        label: 'Code sign-in',
+        granted: ['login'],
+      },
+    ]
+    show()
+    expect(screen.getByText('Code sign-in')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Actions' })).toBeNull()
+    state.providers = null
+    state.accounts = null
+  })
+
+  // Such an account read "Connected", and one holding a calendar offered a
+  // plain removal, though removing it only revokes the calendar.
+  it('say what they were granted and are revoked when the server no longer lists their provider', () => {
+    state.providers = []
+    state.accounts = [
+      {
+        ...claude,
+        id: 'o1',
+        type: 'google',
+        label: 'Google calendar',
+        granted: ['login', 'calendar'],
+      },
+    ]
+    show()
+    const row = screen.getByText('Google calendar').closest('tr')!
+    expect(within(row).getByText('Sign-in and Calendar')).toBeInTheDocument()
+    fireEvent.keyDown(within(row).getByRole('button', { name: 'Actions' }), {
+      key: 'Enter',
+    })
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Revoke access' }))
+    expect(screen.getByText('Revoke access?')).toBeInTheDocument()
+    state.providers = null
+    state.accounts = null
+  })
+})
+
 describe('Notify by default', () => {
   it("is never offered on a network's account, whose switch turns it off", () => {
     state.providers = [
@@ -268,5 +363,35 @@ describe('Removing an account', () => {
   it('keeps the plain wording for any other account', () => {
     remove(claude)
     expect(screen.getByText('This will remove the connected account "Work Claude".')).toBeTruthy()
+  })
+
+  // A hosted account goes for good, so its removal asks for the step-up, as
+  // the Networks page's does, and carries the proof.
+  it('asks for the step-up before removing a hosted account, and sends its proof', async () => {
+    state.post.mockReset()
+    state.post.mockResolvedValue(true)
+    state.remove.mockReset()
+    state.stepUp.mockReset()
+    state.stepUp.mockImplementation((run: (token: string) => void) => run('proof'))
+    remove({ ...claude, id: 'h1', type: 'fediverse', identifier: '@me@here.example', hosted: true })
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /^Remove$/ }))
+    })
+    expect(state.stepUp).toHaveBeenCalled()
+    expect(state.remove).not.toHaveBeenCalled()
+    const call = state.post.mock.calls.find(([url]) => String(url).endsWith('/-/accounts/remove'))
+    expect(call?.[1]).toBe('id=h1&token=proof')
+  })
+
+  it('removes any other account with no step-up', async () => {
+    state.remove.mockReset()
+    state.remove.mockResolvedValue(true)
+    state.stepUp.mockReset()
+    remove(claude)
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /^Remove$/ }))
+    })
+    expect(state.stepUp).not.toHaveBeenCalled()
+    expect(state.remove).toHaveBeenCalledWith('a1')
   })
 })

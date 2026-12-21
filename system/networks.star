@@ -61,11 +61,30 @@ def action_system_handles_release(a):
     if not name:
         a.error.label(400, "errors.handle_is_required")
         return
+    domain = a.input("domain", "").strip()
+    if not domain:
+        a.error.label(400, "errors.missing_domain")
+        return
+    # Checked before the step-up, which spends the proof: core aborts on a
+    # name it does not hold, one released since the page was read too.
+    if not handle_registered(name, domain):
+        a.error.label(404, "errors.not_found")
+        return
     if not mochi.user.session.reauthenticate(a.input("token", "")):
         a.error.label(400, "errors.reauthentication_required")
         return
-    mochi.handle.release(name, domain=a.input("domain", ""))
+    mochi.handle.release(name, domain=domain)
     a.json({"released": True})
+
+def handle_registered(name, domain):
+    """Whether a handle, or a name under one, is reserved on a domain, for
+    whoever holds it. Compared as core stores names."""
+    name = name.strip().lower().replace("-", "_")
+    domain = domain.strip().lower()
+    for handle in mochi.handle.registry(search=name) or []:
+        if handle.get("name") == name and handle.get("domain") == domain:
+            return True
+    return False
 
 # The label each reason core gives for refusing a gift answers with.
 HANDLE_GIVE_REFUSALS = {

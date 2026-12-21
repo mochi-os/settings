@@ -156,6 +156,17 @@ export function useActivateUser() {
   })
 }
 
+export function useUnlockUser() {
+  return useMutation({
+    mutationFn: (data: { uid: string; token: string }) =>
+      requestHelpers.post(
+        endpoints.system.usersUnlock,
+        data,
+        NO_GLOBAL_ERROR_TOAST_CONFIG
+      ),
+  })
+}
+
 export function useUserSessions(uid: string, enabled: boolean) {
   return useQueryWithError<SessionsData, Error>({
     queryKey: systemUserKeys.sessions(uid),

@@ -164,7 +164,6 @@ export interface NetworkState {
 }
 
 export interface SystemNetworks {
-  development: boolean
   networks: Record<string, NetworkState>
 }
 

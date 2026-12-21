@@ -26,9 +26,11 @@ import { useCloseAccount } from '@/hooks/use-account'
 
 // Closing revokes every session, so the shell loses auth: bounce to the
 // top-level URL, where the user lands on login and the reactivation
-// interstitial.
+// interstitial, marked as a deliberate sign-out so the sign-in page forgets
+// what this browser remembers of network sign-ins, which this frame cannot
+// reach.
 function goToLogin() {
-  shellNavigateTop('/')
+  shellNavigateTop('/?signedout=1')
 }
 
 export function CloseAccountSection() {

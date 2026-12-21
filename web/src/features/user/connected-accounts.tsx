@@ -327,11 +327,16 @@ function AccountRow({
   const provider = providersList.find((p) => p.type === account.type)
   const needsVerification = provider?.verify && !isVerified
   const isAi = account.type === 'claude' || account.type === 'openai'
+  const granted = account.granted ?? []
   // An account a provider's sign-in owns: it is not added or removed here, it
   // holds whatever the user consented to, and the Login page ends the sign-in.
-  const isOauth = provider?.flow === 'oauth'
-  const granted = account.granted ?? []
-  const signInOnly = isOauth && granted.length === 1 && granted[0] === 'login'
+  // Its grants say so as well as its listing, since the server stops listing a
+  // provider whose sign-in is turned off and only such a provider grants it.
+  const isOauth = provider?.flow === 'oauth' || granted.includes('login')
+  // Only a sign-in provider grants the sign-in, so the grants decide alone:
+  // the server leaves a provider out of its list once its sign-in is turned
+  // off, while the account it linked still signs the user in.
+  const signInOnly = granted.length === 1 && granted[0] === 'login'
 
   const handleDelete = () => {
     onRemove(account.id)
@@ -414,44 +419,46 @@ function AccountRow({
         {formatTimestamp(account.created)}
       </TableCell>
 
-      {/* Actions */}
+      {/* Actions: none for an account that only signs the user in, which has
+          nothing to test, carries the provider's address and is ended on the
+          Login page. */}
       <TableCell className='text-end'>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant='ghost'
-              size='sm'
-              loading={isRemoving || testingId === account.id}
-              icon={<MoreHorizontal className='h-4 w-4' />}
-            >
-              <span className='sr-only'>
-                <Trans>Actions</Trans>
-              </span>
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align='end'>
-            {needsVerification && (
-              <DropdownMenuItem onClick={() => onVerify(account)}>
-                <Mail className='me-2 h-4 w-4' />
-                <Trans>Verify</Trans>
+        {!signInOnly && (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant='ghost'
+                size='sm'
+                loading={isRemoving || testingId === account.id}
+                icon={<MoreHorizontal className='h-4 w-4' />}
+              >
+                <span className='sr-only'>
+                  <Trans>Actions</Trans>
+                </span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align='end'>
+              {needsVerification && (
+                <DropdownMenuItem onClick={() => onVerify(account)}>
+                  <Mail className='me-2 h-4 w-4' />
+                  <Trans>Verify</Trans>
+                </DropdownMenuItem>
+              )}
+              <DropdownMenuItem onClick={() => onTest(account.id)}>
+                <Zap className='me-2 h-4 w-4' />
+                <Trans>Test</Trans>
               </DropdownMenuItem>
-            )}
-            <DropdownMenuItem onClick={() => onTest(account.id)}>
-              <Zap className='me-2 h-4 w-4' />
-              <Trans>Test</Trans>
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => onSettings(account)}>
-              <Pencil className='me-2 h-4 w-4' />
-              <Trans>Settings</Trans>
-            </DropdownMenuItem>
-            {!signInOnly && (
+              <DropdownMenuItem onClick={() => onSettings(account)}>
+                <Pencil className='me-2 h-4 w-4' />
+                <Trans>Settings</Trans>
+              </DropdownMenuItem>
               <DropdownMenuItem onClick={() => setShowDeleteDialog(true)}>
                 <Trash2 className='me-2 h-4 w-4' />
                 {isOauth ? <Trans>Revoke access</Trans> : <Trans>Remove</Trans>}
               </DropdownMenuItem>
-            )}
-          </DropdownMenuContent>
-        </DropdownMenu>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
 
         {/* An account on another network says what removing it does, as the
             Networks page does: a hosted one goes from its network with
@@ -614,12 +621,26 @@ export function ConnectedAccounts() {
     })
   }
 
-  const handleRemove = async (id: string) => {
+  const removal = async (id: string, token?: string) => {
     // Per row, not the mutation's own isPending: that is shared, so removing
     // one account disabled and spun the menu on every other row too.
     setRemovingId(id)
     try {
-      await remove(id)
+      if (token) {
+        const form = new URLSearchParams({ id, token })
+        await requestHelpers.post(
+          `${APP_BASE}/-/accounts/remove`, // path-ok: the app's own base, as useAccounts builds its own removal
+          form.toString(),
+          {
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          }
+        )
+        void queryClient.invalidateQueries({
+          queryKey: ['accounts', 'list', APP_BASE],
+        })
+      } else {
+        await remove(id)
+      }
       toast.success(t`Account removed`)
     } catch (error) {
       const message = getErrorMessage(error, t`Failed to remove account`)
@@ -627,6 +648,17 @@ export function ConnectedAccounts() {
     } finally {
       setRemovingId(null)
     }
+  }
+
+  // A hosted account goes with what it published and its followers, which
+  // signing in again does not bring back, so the user confirms it is them
+  // first, as on the Networks page.
+  const handleRemove = (id: string) => {
+    if (accounts.find((a) => a.id === id)?.hosted === true) {
+      stepUp.request((token) => void removal(id, token))
+      return
+    }
+    void removal(id)
   }
 
   const handleVerify = async (id: string, code: string) => {

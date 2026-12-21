@@ -23,6 +23,16 @@ export function networkSwitchId(
   return `network-${handle.domain}-${handle.name}-${network}`
 }
 
+// What a change to a handle's account on a network is tracked by while it
+// runs. A name is reserved once per domain, so the domain is part of it: the
+// same name held on another domain is another switch.
+export function networkKey(
+  handle: { domain: string; name: string },
+  network: string
+): string {
+  return `${handle.domain}/${handle.name}/${network}`
+}
+
 // Where the page takes someone an app sent to set up a network: to the switch
 // that makes the account on their first handle, to the handle field when
 // they have none yet, or to the link form of the provider an account there

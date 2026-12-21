@@ -199,11 +199,17 @@ def account_remove(id):
     return removed
 
 def action_accounts_remove(a):
-    """Remove a connected account, and what the notifications hold of it."""
+    """Remove a connected account, and what the notifications hold of it.
+    Step-up gated for a hosted account, as on the Networks page: it goes
+    with what it published and its followers, which signing in again does
+    not bring back."""
     id = a.input("id")
     if not id:
         a.error.label(400, "errors.id_is_required")
         return
+    account = mochi.account.get(id)
+    if account and account.get("hosted") and not mochi.user.session.reauthenticate(a.input("token", "")):
+        return a.error.label(400, "errors.reauthentication_required")
 
     a.json(account_remove(id))
 

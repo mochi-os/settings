@@ -88,20 +88,28 @@ function AddDomainDialog({ onSuccess }: { onSuccess: () => void }) {
   const [open, setOpen] = useState(false)
   const [domain, setDomain] = useState('')
   const createDomain = useCreateDomain()
+  const stepUp = useStepUp()
 
+  // The server starts answering for the hostname, so registering it takes a
+  // step-up, whose proof the request spends.
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    createDomain.mutate(domain, {
-      onSuccess: () => {
-        toast.success(t`Domain created`)
-        setOpen(false)
-        setDomain('')
-        onSuccess()
-      },
-      onError: (error: unknown) => {
-        toast.error(getErrorMessage(error, t`Failed to create domain`))
-      },
-    })
+    stepUp.request((token) =>
+      createDomain.mutate(
+        { domain, token },
+        {
+          onSuccess: () => {
+            toast.success(t`Domain created`)
+            setOpen(false)
+            setDomain('')
+            onSuccess()
+          },
+          onError: (error: unknown) => {
+            toast.error(getErrorMessage(error, t`Failed to create domain`))
+          },
+        }
+      )
+    )
   }
 
   return (
@@ -153,6 +161,7 @@ function AddDomainDialog({ onSuccess }: { onSuccess: () => void }) {
             </Button>
           </ResponsiveDialogFooter>
         </form>
+        {stepUp.dialog}
       </ResponsiveDialogContent>
     </ResponsiveDialog>
   )
@@ -178,6 +187,7 @@ function AddRouteDialog({
   const [target, setTarget] = useState('')
   const [priority, setPriority] = useState('0')
   const createRoute = useCreateRoute()
+  const stepUp = useStepUp()
   const { data: apps, error: appsError } = useApps()
   const { data: entities, error: entitiesError } = useEntities()
 
@@ -201,23 +211,35 @@ function AddRouteDialog({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    createRoute.mutate(
-      { domain, path, method, target, priority: parseInt(priority, 10) },
-      {
-        onSuccess: () => {
-          toast.success(t`Route created`)
-          setOpen(false)
-          setPath('')
-          setMethod('app')
-          setTarget('')
-          setPriority('0')
-          onSuccess()
+    const create = (token?: string) =>
+      createRoute.mutate(
+        {
+          domain,
+          path,
+          method,
+          target,
+          priority: parseInt(priority, 10),
+          ...(token ? { token } : {}),
         },
-        onError: (error: unknown) => {
-          toast.error(getErrorMessage(error, t`Failed to create route`))
-        },
-      }
-    )
+        {
+          onSuccess: () => {
+            toast.success(t`Route created`)
+            setOpen(false)
+            setPath('')
+            setMethod('app')
+            setTarget('')
+            setPriority('0')
+            onSuccess()
+          },
+          onError: (error: unknown) => {
+            toast.error(getErrorMessage(error, t`Failed to create route`))
+          },
+        }
+      )
+    // A route decides what a hostname serves, so an administrator's takes a
+    // step-up; a delegate's under their own paths does not.
+    if (admin) stepUp.request(create)
+    else create()
   }
 
   return (
@@ -361,6 +383,7 @@ function AddRouteDialog({
             </Button>
           </ResponsiveDialogFooter>
         </form>
+        {stepUp.dialog}
       </ResponsiveDialogContent>
     </ResponsiveDialog>
   )
@@ -369,9 +392,11 @@ function AddRouteDialog({
 function EditRouteDialog({
   route,
   onSuccess,
+  admin,
 }: {
   route: RouteType
   onSuccess: () => void
+  admin: boolean
 }) {
   const { t } = useLingui()
   const methodLabels = useMethodLabels()
@@ -381,6 +406,7 @@ function EditRouteDialog({
   const [priority, setPriority] = useState(String(route.priority))
   const [enabled, setEnabled] = useState(route.enabled === 1)
   const updateRoute = useUpdateRoute()
+  const stepUp = useStepUp()
   const { data: apps, error: appsError } = useApps()
   const { data: entities, error: entitiesError } = useEntities()
 
@@ -414,26 +440,31 @@ function EditRouteDialog({
     // The method and target go only when changed, so a target left alone is
     // never part of the save.
     const moved = method !== route.method || target !== route.target
-    updateRoute.mutate(
-      {
-        domain: route.domain,
-        path: route.path,
-        ...(method !== route.method ? { method } : {}),
-        ...(moved ? { target } : {}),
-        priority: parseInt(priority, 10),
-        enabled,
-      },
-      {
-        onSuccess: () => {
-          toast.success(t`Route updated`)
-          setOpen(false)
-          onSuccess()
+    const save = (token?: string) =>
+      updateRoute.mutate(
+        {
+          domain: route.domain,
+          path: route.path,
+          ...(method !== route.method ? { method } : {}),
+          ...(moved ? { target } : {}),
+          priority: parseInt(priority, 10),
+          enabled,
+          ...(token ? { token } : {}),
         },
-        onError: (error: unknown) => {
-          toast.error(getErrorMessage(error, t`Failed to update route`))
-        },
-      }
-    )
+        {
+          onSuccess: () => {
+            toast.success(t`Route updated`)
+            setOpen(false)
+            onSuccess()
+          },
+          onError: (error: unknown) => {
+            toast.error(getErrorMessage(error, t`Failed to update route`))
+          },
+        }
+      )
+    // As a route's creation: an administrator's change takes a step-up.
+    if (admin) stepUp.request(save)
+    else save()
   }
 
   const handleOpenChange = (isOpen: boolean) => {
@@ -590,6 +621,7 @@ function EditRouteDialog({
             </Button>
           </ResponsiveDialogFooter>
         </form>
+        {stepUp.dialog}
       </ResponsiveDialogContent>
     </ResponsiveDialog>
   )
@@ -757,11 +789,13 @@ function RouteRow({
   onDelete,
   onUpdate,
   isDeleting,
+  admin,
 }: {
   route: RouteType
   onDelete: () => void
   onUpdate: () => void
   isDeleting: boolean
+  admin: boolean
 }) {
   const { t } = useLingui()
   const methodLabels = useMethodLabels()
@@ -781,7 +815,7 @@ function RouteRow({
       <TableCell className='text-end'>
         {route.manageable && (
           <div className='flex justify-end gap-1'>
-            <EditRouteDialog route={route} onSuccess={onUpdate} />
+            <EditRouteDialog route={route} onSuccess={onUpdate} admin={admin} />
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
@@ -896,28 +930,32 @@ function DomainDetails({
   )
   const [showDeleteDialog, setShowDeleteDialog] = useState(false)
   const [showTlsDialog, setShowTlsDialog] = useState(false)
+  const stepUp = useStepUp()
+  const admin = data?.admin ?? false
 
-  const handleToggleVerified = (checked: boolean) => {
-    updateDomain.mutate(
-      { domain: domain.domain, verified: checked },
-      {
-        onSuccess: () => toast.success(t`Domain updated`),
-        onError: (error) =>
-          toast.error(getErrorMessage(error, t`Failed to update domain`)),
-      }
+  // A domain's settings decide whether its hostname routes at all, how it is
+  // served and whose handles it offers, so each change takes a step-up, whose
+  // proof the request spends; the switch moves once it is proven.
+  const update = (change: {
+    verified?: boolean
+    tls?: boolean
+    automatic?: boolean
+  }) =>
+    stepUp.request((token) =>
+      updateDomain.mutate(
+        { domain: domain.domain, ...change, token },
+        {
+          onSuccess: () => toast.success(t`Domain updated`),
+          onError: (error) =>
+            toast.error(getErrorMessage(error, t`Failed to update domain`)),
+        }
+      )
     )
-  }
 
-  const setTls = (checked: boolean) => {
-    updateDomain.mutate(
-      { domain: domain.domain, tls: checked },
-      {
-        onSuccess: () => toast.success(t`Domain updated`),
-        onError: (error) =>
-          toast.error(getErrorMessage(error, t`Failed to update domain`)),
-      }
-    )
-  }
+  const handleToggleVerified = (checked: boolean) =>
+    update({ verified: checked })
+
+  const setTls = (checked: boolean) => update({ tls: checked })
 
   // Turning automatic certificates off is destructive only when no certificate
   // was installed by hand (the domain then stops answering), so confirm only
@@ -938,51 +976,52 @@ function DomainDetails({
     !!data &&
     !data.routes.some((route) => route.path === '/' || route.path === '')
 
-  const handleOpen = () => {
-    updateDomain.mutate(
-      { domain: domain.domain, automatic: false },
-      {
-        onSuccess: () => toast.success(t`Domain updated`),
-        onError: (error) =>
-          toast.error(getErrorMessage(error, t`Failed to update domain`)),
-      }
-    )
-  }
+  const handleOpen = () => update({ automatic: false })
 
   const handleDeleteRoute = (path: string) => {
-    setDeletingRoute(path)
-    deleteRoute.mutate(
-      { domain: domain.domain, path },
-      {
-        onSuccess: () => {
-          toast.success(t`Route deleted`)
-          setDeletingRoute(null)
-        },
-        onError: (error) => {
-          toast.error(getErrorMessage(error, t`Failed to delete route`))
-          setDeletingRoute(null)
-        },
-      }
-    )
+    const remove = (token?: string) => {
+      setDeletingRoute(path)
+      deleteRoute.mutate(
+        { domain: domain.domain, path, ...(token ? { token } : {}) },
+        {
+          onSuccess: () => {
+            toast.success(t`Route deleted`)
+            setDeletingRoute(null)
+          },
+          onError: (error) => {
+            toast.error(getErrorMessage(error, t`Failed to delete route`))
+            setDeletingRoute(null)
+          },
+        }
+      )
+    }
+    // As a route's creation: an administrator's removal takes a step-up.
+    if (admin) stepUp.request(remove)
+    else remove()
   }
 
-  const handleDeleteDelegation = (d: Delegation) => {
-    const key = `${d.domain}:${d.path}:${d.owner}`
-    setDeletingDelegation(key)
-    deleteDelegation.mutate(
-      { domain: d.domain, path: d.path, owner: d.owner },
-      {
-        onSuccess: () => {
-          toast.success(t`Delegation deleted`)
-          setDeletingDelegation(null)
-        },
-        onError: (error) => {
-          toast.error(getErrorMessage(error, t`Failed to delete delegation`))
-          setDeletingDelegation(null)
-        },
-      }
-    )
-  }
+  // Taking a path from the account it was delegated to takes a step-up, as
+  // handing it over does.
+  const handleDeleteDelegation = (d: Delegation) =>
+    stepUp.request((token) => {
+      const key = `${d.domain}:${d.path}:${d.owner}`
+      setDeletingDelegation(key)
+      deleteDelegation.mutate(
+        { domain: d.domain, path: d.path, owner: d.owner, token },
+        {
+          onSuccess: () => {
+            toast.success(t`Delegation deleted`)
+            setDeletingDelegation(null)
+          },
+          onError: (error) => {
+            toast.error(
+              getErrorMessage(error, t`Failed to delete delegation`)
+            )
+            setDeletingDelegation(null)
+          },
+        }
+      )
+    })
 
   return (
     <Card className='gap-0 py-0 shadow-md'>
@@ -1165,6 +1204,7 @@ function DomainDetails({
                       onDelete={() => handleDeleteRoute(route.path)}
                       onUpdate={() => refetch()}
                       isDeleting={deletingRoute === route.path}
+                      admin={admin}
                     />
                   ))}
                 </TableBody>
@@ -1279,6 +1319,7 @@ function DomainDetails({
         }}
         isLoading={updateDomain.isPending}
       />
+      {stepUp.dialog}
     </Card>
   )
 }

@@ -34,6 +34,10 @@ const state = vi.hoisted(() => ({
   update: vi.fn(),
   remove: vi.fn(),
   delegate: vi.fn(),
+  register: vi.fn(),
+  route: vi.fn(),
+  unroute: vi.fn(),
+  undelegate: vi.fn(),
   stepUp: vi.fn((run: (token: string) => void) => run('proof')),
 }))
 
@@ -75,20 +79,29 @@ vi.mock('@/hooks/use-domains', () => ({
         ? {
             domain: { domain },
             routes: state.routes,
-            delegations: [],
+            delegations: state.admin
+              ? [
+                  {
+                    domain: 'example.com',
+                    path: '/docs',
+                    owner: 'u3',
+                    username: 'carol@example.com',
+                  },
+                ]
+              : [{ domain: 'example.com', path: '/blog', owner: 'me' }],
             admin: state.admin,
           }
         : undefined
     ),
-  useCreateDomain: () => idle,
+  useCreateDomain: () => ({ mutate: state.register, isPending: false }),
   useUpdateDomain: () => ({ mutate: state.change, isPending: false }),
   useDeleteDomain: () => ({ mutate: state.remove, isPending: false }),
   useVerifyDomain: () => idle,
-  useCreateRoute: () => idle,
+  useCreateRoute: () => ({ mutate: state.route, isPending: false }),
   useUpdateRoute: () => ({ mutate: state.update, isPending: false }),
-  useDeleteRoute: () => idle,
+  useDeleteRoute: () => ({ mutate: state.unroute, isPending: false }),
   useCreateDelegation: () => ({ mutate: state.delegate, isPending: false }),
-  useDeleteDelegation: () => idle,
+  useDeleteDelegation: () => ({ mutate: state.undelegate, isPending: false }),
   useUserSearch: (search: string) =>
     query(
       search.length >= 2
@@ -131,6 +144,10 @@ describe('Domains', () => {
     state.update.mockReset()
     state.remove.mockReset()
     state.delegate.mockReset()
+    state.register.mockReset()
+    state.route.mockReset()
+    state.unroute.mockReset()
+    state.undelegate.mockReset()
     state.stepUp.mockReset()
     state.stepUp.mockImplementation((run: (token: string) => void) =>
       run('proof')
@@ -218,6 +235,7 @@ describe('Domains', () => {
       path: '/blog',
       priority: 5,
       enabled: true,
+      token: 'proof',
     })
   })
 
@@ -286,6 +304,170 @@ describe('Domains', () => {
     expect(state.change.mock.calls[0][0]).toEqual({
       domain: 'example.com',
       automatic: false,
+      token: 'proof',
+    })
+  })
+
+  // #416: what decides which account a hostname serves, or whether it is
+  // served at all, takes a step-up whose proof the request spends.
+  it('registers a domain only with a step-up, whose proof the request carries', async () => {
+    show()
+    fireEvent.click(screen.getAllByRole('button', { name: 'Add domain' })[0])
+    fireEvent.change(screen.getByLabelText('Domain'), {
+      target: { value: 'new.example.com' },
+    })
+    const submit = screen
+      .getAllByRole('button', { name: 'Add domain' })
+      .find((button) => button.getAttribute('type') === 'submit')!
+    state.stepUp.mockImplementationOnce(() => {})
+    await act(async () => {
+      fireEvent.click(submit)
+    })
+    expect(state.register).not.toHaveBeenCalled()
+    await act(async () => {
+      fireEvent.click(submit)
+    })
+    expect(state.register.mock.calls[0][0]).toEqual({
+      domain: 'new.example.com',
+      token: 'proof',
+    })
+  })
+
+  it("changes a domain's settings only with a step-up, whose proof the request carries", () => {
+    show()
+    expand()
+    const [verified] = screen.getAllByRole('switch')
+    state.stepUp.mockImplementationOnce(() => {})
+    fireEvent.click(verified)
+    expect(state.change).not.toHaveBeenCalled()
+    fireEvent.click(verified)
+    expect(state.change.mock.calls[0][0]).toEqual({
+      domain: 'example.com',
+      verified: false,
+      token: 'proof',
+    })
+  })
+
+  // Fills the Add route dialog with a redirect from path and submits it,
+  // answering the dialog's submit button.
+  function addRoute(path: string) {
+    fireEvent.click(screen.getByRole('button', { name: 'Add route' }))
+    fireEvent.change(screen.getByLabelText('Path'), {
+      target: { value: path },
+    })
+    fireEvent.change(screen.getByLabelText('Method'), {
+      target: { value: 'redirect' },
+    })
+    fireEvent.change(screen.getByLabelText('Target'), {
+      target: { value: 'https://example.org/' },
+    })
+    return screen
+      .getAllByRole('button', { name: 'Add route' })
+      .find((button) => button.getAttribute('type') === 'submit')!
+  }
+
+  // Confirms the deletion of the route at /blog.
+  async function deleteRoute() {
+    const row = screen.getByText('/blog').closest('tr') as HTMLElement
+    await act(async () => {
+      fireEvent.click(within(row).getByRole('button', { name: 'Delete route' }))
+    })
+    await act(async () => {
+      fireEvent.click(await screen.findByRole('button', { name: 'Delete' }))
+    })
+  }
+
+  it("adds an administrator's route only with a step-up, whose proof the request carries", async () => {
+    show()
+    expand()
+    const add = addRoute('/shop')
+    state.stepUp.mockImplementationOnce(() => {})
+    await act(async () => {
+      fireEvent.click(add)
+    })
+    expect(state.route).not.toHaveBeenCalled()
+    await act(async () => {
+      fireEvent.click(add)
+    })
+    expect(state.route.mock.calls[0][0]).toEqual({
+      domain: 'example.com',
+      path: '/shop',
+      method: 'redirect',
+      target: 'https://example.org/',
+      priority: 0,
+      token: 'proof',
+    })
+  })
+
+  it("deletes an administrator's route only with a step-up, whose proof the request carries", async () => {
+    show()
+    expand()
+    state.stepUp.mockImplementationOnce(() => {})
+    await deleteRoute()
+    expect(state.unroute).not.toHaveBeenCalled()
+    await deleteRoute()
+    expect(state.unroute.mock.calls[0][0]).toEqual({
+      domain: 'example.com',
+      path: '/blog',
+      token: 'proof',
+    })
+  })
+
+  it("adds a delegate's own route with no step-up", async () => {
+    state.admin = false
+    show()
+    expand()
+    const add = addRoute('/blog/new')
+    await act(async () => {
+      fireEvent.click(add)
+    })
+    expect(state.route.mock.calls[0][0]).toEqual({
+      domain: 'example.com',
+      path: '/blog/new',
+      method: 'redirect',
+      target: 'https://example.org/',
+      priority: 0,
+    })
+    expect(state.stepUp).not.toHaveBeenCalled()
+  })
+
+  it("deletes a delegate's own route with no step-up", async () => {
+    state.admin = false
+    show()
+    expand()
+    await deleteRoute()
+    expect(state.unroute.mock.calls[0][0]).toEqual({
+      domain: 'example.com',
+      path: '/blog',
+    })
+    expect(state.stepUp).not.toHaveBeenCalled()
+  })
+
+  it('removes a delegation only with a step-up, whose proof the request carries', async () => {
+    show()
+    expand()
+    const row = screen
+      .getByText('carol@example.com')
+      .closest('tr') as HTMLElement
+    const remove = async () => {
+      await act(async () => {
+        fireEvent.click(
+          within(row).getByRole('button', { name: 'Delete delegation' })
+        )
+      })
+      await act(async () => {
+        fireEvent.click(await screen.findByRole('button', { name: 'Delete' }))
+      })
+    }
+    state.stepUp.mockImplementationOnce(() => {})
+    await remove()
+    expect(state.undelegate).not.toHaveBeenCalled()
+    await remove()
+    expect(state.undelegate.mock.calls[0][0]).toEqual({
+      domain: 'example.com',
+      path: '/docs',
+      owner: 'u3',
+      token: 'proof',
     })
   })
 

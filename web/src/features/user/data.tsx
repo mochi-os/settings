@@ -17,7 +17,7 @@ import {
   shellNavigateTop,
   toast,
 } from '@mochi/web'
-import { Download, RefreshCw } from 'lucide-react'
+import { Download, Plus, RefreshCw } from 'lucide-react'
 import { stepUpClient } from '@/lib/step-up-client'
 import {
   type ExportStatus,
@@ -130,12 +130,12 @@ function DownloadDialog({
         token,
       })
       handleOpenChange(false)
+      // The server keeps a bundle for a day after it is built, so it stays
+      // offered after its download: an interrupted one is fetched again.
+      onStatus(status)
       if (status.state === 'ready') {
         startDownload(status.file)
-        onStatus({ state: 'none', file: '' })
         toast.success(t`Your data is downloading`)
-      } else {
-        onStatus(status)
       }
     } catch (err) {
       toast.error(getErrorMessage(err, t`Export failed`))
@@ -269,18 +269,22 @@ export function DataSection() {
         <Trans>Preparing your data</Trans>
       </Button>
     ) : state === 'ready' && data?.file ? (
-      <Button
-        variant='outline'
-        size='sm'
-        onClick={() => {
-          // The download consumes the bundle.
-          startDownload(data.file)
-          setStatus({ state: 'none', file: '' })
-        }}
-      >
-        <Download className='me-2 h-4 w-4' />
-        <Trans>Download</Trans>
-      </Button>
+      // The bundle stays on the server for its day, downloaded or not; a new
+      // export replaces it once built.
+      <div className='flex gap-2'>
+        <Button
+          variant='outline'
+          size='sm'
+          onClick={() => startDownload(data.file)}
+        >
+          <Download className='me-2 h-4 w-4' />
+          <Trans>Download</Trans>
+        </Button>
+        <Button variant='outline' size='sm' onClick={() => setDialogOpen(true)}>
+          <Plus className='me-2 h-4 w-4' />
+          <Trans>New export</Trans>
+        </Button>
+      </div>
     ) : (
       <Button variant='outline' size='sm' onClick={() => setDialogOpen(true)}>
         <Download className='me-2 h-4 w-4' />

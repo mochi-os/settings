@@ -508,6 +508,9 @@ function AuthenticatorSection() {
   const [showDisableDialog, setShowDisableDialog] = useState(false)
   const [verifyCode, setVerifyCode] = useState('')
   const [isVerifying, setIsVerifying] = useState(false)
+  // Recovery codes the enrolment made, where nothing else would open the
+  // account once wrong codes lock it.
+  const [freshCodes, setFreshCodes] = useState<string[] | null>(null)
 
   const handleSetup = () => {
     if (totpDisabled) return
@@ -531,6 +534,7 @@ function AuthenticatorSection() {
         toast.success(t`Authenticator app enabled`)
         setSetupData(null)
         setVerifyCode('')
+        if (result.codes?.length) setFreshCodes(result.codes)
       } else {
         toast.error(t`Invalid code`)
       }
@@ -593,6 +597,8 @@ function AuthenticatorSection() {
           <div className='py-2'>
             <Skeleton className='h-20 w-full' />
           </div>
+        ) : freshCodes ? (
+          <FreshCodes codes={freshCodes} onDone={() => setFreshCodes(null)} />
         ) : setupData ? (
           <div className='space-y-6 py-4'>
             <div className='space-y-3'>
@@ -679,6 +685,65 @@ function AuthenticatorSection() {
 // Recovery codes section
 // ============================================================================
 
+// FreshCodes shows recovery codes just made, which can be read only this once.
+function FreshCodes({
+  codes,
+  onDone,
+}: {
+  codes: string[]
+  onDone: () => void
+}) {
+  const { t } = useLingui()
+  return (
+    <div className='space-y-5 py-4'>
+      <Alert className='border-warning/50 bg-warning/10'>
+        <Shield className='text-warning h-4 w-4' />
+        <AlertTitle>
+          <Trans>Save these codes</Trans>
+        </AlertTitle>
+        <AlertDescription>
+          <Trans>Each code can only be used once.</Trans>
+        </AlertDescription>
+      </Alert>
+      <div className='bg-muted/30 rounded-xl border p-5'>
+        <div className='grid grid-cols-2 gap-3 font-mono text-sm'>
+          {codes.map((code, i) => (
+            <div
+              key={i}
+              className='bg-background flex items-center justify-center rounded-md border py-2.5 font-semibold'
+            >
+              {code}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className='flex gap-2'>
+        <Button
+          variant='outline'
+          size='sm'
+          onClick={() => {
+            void shellClipboardWrite(codes.join('\n')).then((ok) => {
+              // Say so on failure too. Recovery codes are shown once, and a
+              // silent no-op left the user believing they had them saved.
+              if (ok) toast.success(t`Codes copied`)
+              else
+                toast.error(
+                  t`Could not copy the codes. Select and copy them manually.`
+                )
+            })
+          }}
+        >
+          <Copy className='size-3.5' />
+          <Trans>Copy all</Trans>
+        </Button>
+        <Button variant='ghost' size='sm' onClick={onDone}>
+          <Trans>Done</Trans>
+        </Button>
+      </div>
+    </div>
+  )
+}
+
 function RecoveryCodesSection() {
   const { t } = useLingui()
   const { data, isLoading, error, refetch } = useRecoveryStatus()
@@ -737,56 +802,7 @@ function RecoveryCodesSection() {
             <Skeleton className='h-20 w-full' />
           </div>
         ) : showCodes ? (
-          <div className='space-y-5 py-4'>
-            <Alert className='border-warning/50 bg-warning/10'>
-              <Shield className='text-warning h-4 w-4' />
-              <AlertTitle>
-                <Trans>Save these codes</Trans>
-              </AlertTitle>
-              <AlertDescription>
-                <Trans>Each code can only be used once.</Trans>
-              </AlertDescription>
-            </Alert>
-            <div className='bg-muted/30 rounded-xl border p-5'>
-              <div className='grid grid-cols-2 gap-3 font-mono text-sm'>
-                {showCodes.map((code, i) => (
-                  <div
-                    key={i}
-                    className='bg-background flex items-center justify-center rounded-md border py-2.5 font-semibold'
-                  >
-                    {code}
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className='flex gap-2'>
-              <Button
-                variant='outline'
-                size='sm'
-                onClick={() => {
-                  void shellClipboardWrite(showCodes.join('\n')).then((ok) => {
-                    // Say so on failure too. Recovery codes are shown once, and a
-                    // silent no-op left the user believing they had them saved.
-                    if (ok) toast.success(t`Codes copied`)
-                    else
-                      toast.error(
-                        t`Could not copy the codes. Select and copy them manually.`
-                      )
-                  })
-                }}
-              >
-                <Copy className='size-3.5' />
-                <Trans>Copy all</Trans>
-              </Button>
-              <Button
-                variant='ghost'
-                size='sm'
-                onClick={() => setShowCodes(null)}
-              >
-                <Trans>Done</Trans>
-              </Button>
-            </div>
-          </div>
+          <FreshCodes codes={showCodes} onDone={() => setShowCodes(null)} />
         ) : count > 0 ? (
           <div className='flex items-center gap-3 py-4'>
             <div className='bg-primary/10 dark:bg-primary/20 flex h-10 w-10 items-center justify-center rounded-full'>

@@ -65,6 +65,37 @@ def can_manage_path(a, domain, path):
             return True
     return False
 
+def reauthenticated(a):
+    """Spend the request's step-up proof, answering 400 when it has none: an
+    administrator's change that decides which account a hostname serves, or
+    whether it serves at all, is made only with a re-verified factor, so a
+    stolen session alone cannot make it."""
+    if mochi.user.session.reauthenticate(a.input("token", "")):
+        return True
+    a.error.label(400, "errors.reauthentication_required")
+    return False
+
+def route_reauthenticated(a, domain, path, owner, method="", target=""):
+    """Whether a route change may go ahead. A delegate's change to their own
+    routes under the paths delegated to them needs no proof, nor does an
+    administrator's change any delegate could make there: to their own route,
+    on a path delegated to them, serving no other account's entity (core lets
+    an administrator, and no delegate, route to one). Any other
+    administrator's change takes a proof, which it spends. owner is the
+    route's owner, the caller's own id for a route being made; method and
+    target are what the route serves once changed."""
+    if not is_admin(a):
+        return True
+    if owner == a.user.id and can_manage_path(a, domain, path) and (method != "entity" or route_entity_own(target)):
+        return True
+    return reauthenticated(a)
+
+def route_entity_own(target):
+    """Whether the caller holds the entity a route's target names"""
+    if not mochi.text.valid(target, "entity") and not mochi.text.valid(target, "fingerprint"):
+        return False
+    return mochi.entity.owns(target)
+
 def enrich_delegations(delegations):
     """Add username to delegation records"""
     # One delegate usually holds several paths on a domain, so the same owner
@@ -81,7 +112,8 @@ def enrich_delegations(delegations):
     return result
 
 def action_domains_create(a):
-    """Create a new domain (admin only)"""
+    """Create a new domain (admin only). Step-up gated: the server starts
+    answering for the hostname."""
     if not require_admin(a):
         return
     domain = (a.input("domain") or "").strip().lower()
@@ -93,6 +125,9 @@ def action_domains_create(a):
         return
     if mochi.domain.get(domain):
         a.error.label(400, "errors.domain_exists")
+        return
+    # After the checks, so a mistyped name does not use up the proof.
+    if not reauthenticated(a):
         return
     result = mochi.domain.register(domain)
     a.json(result)
@@ -180,7 +215,9 @@ def action_domains_get(a):
         a.json({"domain": info, "routes": routes, "delegations": delegations, "admin": False})
 
 def action_domains_update(a):
-    """Update domain settings (admin only)"""
+    """Update domain settings (admin only). Step-up gated: verification
+    decides whether the hostname routes at all, and opening an automatic
+    domain hands its handles to everyone."""
     if not require_admin(a):
         return
     domain = a.input("domain")
@@ -216,6 +253,8 @@ def action_domains_update(a):
         changes["automatic"] = automatic == "true"
     if not domain_known(a, domain):
         return
+    if not reauthenticated(a):
+        return
     mochi.domain.update(domain, verified=verified_bool, tls=tls_bool, **changes)
     a.json({"ok": True})
 
@@ -232,8 +271,7 @@ def action_domains_delete(a):
     # Checked before the step-up, which spends the proof.
     if not domain_known(a, domain):
         return
-    if not mochi.user.session.reauthenticate(a.input("token", "")):
-        a.error.label(400, "errors.reauthentication_required")
+    if not reauthenticated(a):
         return
     mochi.domain.delete(domain)
     a.json({"ok": True})
@@ -254,7 +292,8 @@ def action_domains_verify(a):
 # Route management
 
 def action_domains_route_create(a):
-    """Create a route"""
+    """Create a route. Step-up gated for an administrator outside the paths
+    delegated to them: it decides what a hostname serves."""
     domain = a.input("domain")
     path = a.input("path")
     method = a.input("method")
@@ -279,11 +318,13 @@ def action_domains_route_create(a):
     if mochi.domain.route.get(domain, path):
         a.error.label(400, "errors.route_exists")
         return
+    if not route_reauthenticated(a, domain, path, a.user.id, method, target):
+        return
     result = mochi.domain.route.create(domain, path, method, target, priority, context=context)
     a.json(result)
 
 def action_domains_route_update(a):
-    """Update a route"""
+    """Update a route. Step-up gated as a route's creation is."""
     domain = a.input("domain")
     path = a.input("path")
     if not domain or path == None:
@@ -293,7 +334,8 @@ def action_domains_route_update(a):
         if not can_manage_path(a, domain, path):
             a.error.label(403, "errors.no_permission_to_manage_this_path")
             return
-    if not route_existing(a, domain, path):
+    route = route_existing(a, domain, path)
+    if not route:
         return
     method = a.input("method")
     target = a.input("target")
@@ -313,11 +355,13 @@ def action_domains_route_update(a):
             kwargs["priority"] = parsed
     if enabled:
         kwargs["enabled"] = enabled == "true"
+    if not route_reauthenticated(a, domain, path, route["owner"], kwargs.get("method", route["method"]), kwargs.get("target", route["target"])):
+        return
     mochi.domain.route.update(domain, path, **kwargs)
     a.json({"ok": True})
 
 def action_domains_route_delete(a):
-    """Delete a route"""
+    """Delete a route. Step-up gated as a route's creation is."""
     domain = a.input("domain")
     path = a.input("path")
     if not domain or path == None:
@@ -327,7 +371,10 @@ def action_domains_route_delete(a):
         if not can_manage_path(a, domain, path):
             a.error.label(403, "errors.no_permission_to_manage_this_path")
             return
-    if not route_existing(a, domain, path):
+    route = route_existing(a, domain, path)
+    if not route:
+        return
+    if not route_reauthenticated(a, domain, path, route["owner"]):
         return
     mochi.domain.route.delete(domain, path)
     a.json({"ok": True})
@@ -351,14 +398,14 @@ def action_domains_delegation_create(a):
         a.error.label(404, "errors.user_not_found")
         return
     # After the checks, so a mistyped owner does not use up the proof.
-    if not mochi.user.session.reauthenticate(a.input("token", "")):
-        a.error.label(400, "errors.reauthentication_required")
+    if not reauthenticated(a):
         return
     mochi.domain.delegation.create(domain, path, owner)
     a.json({"ok": True})
 
 def action_domains_delegation_delete(a):
-    """Delete a delegation (admin only)"""
+    """Delete a delegation (admin only). Step-up gated: it takes a path of a
+    hostname from the account that serves it."""
     if not require_admin(a):
         return
     domain = a.input("domain")
@@ -366,6 +413,8 @@ def action_domains_delegation_delete(a):
     owner = a.input("owner")
     if not domain or path == None or not owner:
         a.error.label(400, "errors.missing_required_fields_domain_path_owner")
+        return
+    if not reauthenticated(a):
         return
     mochi.domain.delegation.delete(domain, path, owner)
     a.json({"ok": True})
@@ -388,11 +437,11 @@ def action_domains_apps(a):
 
 def action_domains_entities(a):
     """List entities owned by the current user for route targets: those whose
-    app serves a page on a domain, which it declares by class. A core from
-    before the declaration cannot say, and none is declared until the apps
-    that serve one ship it, so every entity is offered until then."""
+    app serves a page on a domain, which it declares by class. None is
+    declared until the apps that serve one ship it, so every entity is
+    offered until then."""
     entities = mochi.entity.owned()
-    classes = mochi.domain.classes() if hasattr(mochi.domain, "classes") else []
+    classes = mochi.domain.classes()
     if classes:
         entities = [entity for entity in entities if entity.get("class") in classes]
     a.json({"entities": entities})

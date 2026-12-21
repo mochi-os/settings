@@ -51,6 +51,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Key,
+  LockOpen,
   LogOut,
   MoreHorizontal,
   Pencil,
@@ -70,6 +71,7 @@ import {
   useDeleteUser,
   useSuspendUser,
   useActivateUser,
+  useUnlockUser,
   useUserSessions,
   useRevokeUserSessions,
   systemUsersOpening,
@@ -439,10 +441,12 @@ function UserRow({
   user,
   onUpdate,
   isSelf,
+  unlockable,
 }: {
   user: User
   onUpdate: () => void
   isSelf: boolean
+  unlockable: boolean
 }) {
   const { t } = useLingui()
   const { formatTimestamp } = useFormat()
@@ -453,6 +457,7 @@ function UserRow({
   const deleteUser = useDeleteUser()
   const suspendUser = useSuspendUser()
   const activateUser = useActivateUser()
+  const unlockUser = useUnlockUser()
   const stepUp = useStepUp()
 
   const isAdmin = user.role === 'administrator'
@@ -470,6 +475,20 @@ function UserRow({
           },
           onError: (error) => {
             toast.error(getErrorMessage(error, t`Failed to delete user`))
+          },
+        }
+      )
+    )
+  }
+
+  const handleUnlock = () => {
+    stepUp.request((token) =>
+      unlockUser.mutate(
+        { uid: user.uid, token },
+        {
+          onSuccess: () => toast.success(t`Sign-in unlocked`),
+          onError: (error) => {
+            toast.error(getErrorMessage(error, t`Failed to unlock sign-in`))
           },
         }
       )
@@ -540,6 +559,12 @@ function UserRow({
               <Key className='me-2 h-4 w-4' />
               <Trans>Manage sessions</Trans>
             </DropdownMenuItem>
+            {unlockable && (
+              <DropdownMenuItem onClick={handleUnlock}>
+                <LockOpen className='me-2 h-4 w-4' />
+                <Trans>Unlock sign-in</Trans>
+              </DropdownMenuItem>
+            )}
             {!isSelf && (
               <DropdownMenuItem
                 onClick={
@@ -773,6 +798,7 @@ export function SystemUsers() {
                     user={user}
                     onUpdate={() => refetch()}
                     isSelf={user.username === currentUsername}
+                    unlockable={data?.unlock ?? false}
                   />
                 ))}
               </TableBody>
