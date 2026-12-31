@@ -406,10 +406,7 @@ function SessionsDialog({
               </TableBody>
             </Table>
           ) : (
-            <EmptyState
-              icon={Key}
-              title={t`No active sessions`}
-            />
+            <EmptyState icon={Key} title={t`No active sessions`} />
           )}
         </div>
         <ResponsiveDialogFooter>
