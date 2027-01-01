@@ -19,7 +19,19 @@ const state = vi.hoisted(() => ({
   reset: vi.fn(),
   blocked: false,
   block: null as Block | null,
+  indexError: null as Error | null,
+  document: undefined as object | undefined,
+  documentError: null as Error | null,
+  refetchDocument: vi.fn(),
 }))
+
+const rules = {
+  name: 'rules',
+  language: 'en',
+  body: 'Be kind.',
+  default: 'Be kind.',
+  updated: 0,
+}
 
 vi.mock('@tanstack/react-router', () => ({
   useNavigate: () => state.navigate,
@@ -48,28 +60,26 @@ vi.mock('@/hooks/use-system-documents', () => ({
       })),
     },
     isLoading: false,
-    error: null,
+    error: state.indexError,
     refetch: vi.fn(),
   }),
   useSystemDocument: () => ({
-    data: {
-      name: 'rules',
-      language: 'en',
-      body: 'Be kind.',
-      default: 'Be kind.',
-      updated: 0,
-    },
+    data: state.document,
     isLoading: false,
+    error: state.documentError,
+    refetch: state.refetchDocument,
   }),
   useSetSystemDocument: () => ({ mutate: vi.fn(), isPending: false }),
 }))
 
 function show() {
-  render(
+  const page = () => (
     <I18nProvider i18n={i18n}>
       <SystemDocuments />
     </I18nProvider>
   )
+  const { rerender } = render(page())
+  return () => rerender(page())
 }
 
 // Radix tabs switch on mouse down, not click.
@@ -84,13 +94,17 @@ const away = {
   next: { pathname: '/user/account' },
 }
 
-describe('Document editor', () => {
-  beforeEach(() => {
-    state.navigate.mockReset()
-    state.proceed.mockReset()
-    state.blocked = false
-  })
+beforeEach(() => {
+  state.navigate.mockReset()
+  state.proceed.mockReset()
+  state.refetchDocument.mockReset()
+  state.blocked = false
+  state.indexError = null
+  state.document = rules
+  state.documentError = null
+})
 
+describe('Document editor', () => {
   it('switches document at once when nothing is edited', () => {
     show()
     openTab('Terms and conditions')
@@ -129,5 +143,39 @@ describe('Document editor', () => {
     expect(screen.getByText('Discard changes?')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Discard' }))
     expect(state.proceed).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('Documents after a failed load', () => {
+  it('says a document failed to load and offers to try again, rather than that there is none', () => {
+    state.document = undefined
+    state.documentError = new Error('documents are down')
+    show()
+    expect(screen.getByText('documents are down')).toBeInTheDocument()
+    expect(
+      screen.queryByText('No document available for this language.')
+    ).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
+    expect(state.refetchDocument).toHaveBeenCalledTimes(1)
+  })
+
+  it('still says there is none where the load worked', () => {
+    state.document = undefined
+    show()
+    expect(
+      screen.getByText('No document available for this language.')
+    ).toBeInTheDocument()
+  })
+
+  // The editor holds the text, so an error in its place threw it away.
+  it('keeps an unsaved edit when a refresh fails', () => {
+    const redraw = show()
+    fireEvent.change(screen.getByRole('textbox'), {
+      target: { value: 'Be kind. Be brief.' },
+    })
+    state.indexError = new Error('list is down')
+    state.documentError = new Error('documents are down')
+    redraw()
+    expect(screen.getByRole('textbox')).toHaveValue('Be kind. Be brief.')
   })
 })

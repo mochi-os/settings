@@ -42,6 +42,7 @@ import {
   toast,
   ListSkeleton,
   EmptyState,
+  GeneralError,
   useDebounce,
   useFormat,
 } from '@mochi/web'
@@ -314,7 +315,7 @@ function SessionsDialog({
   const { t } = useLingui()
   const { formatTimestamp } = useFormat()
   const agentName = useAgentName()
-  const { data, isLoading, refetch } = useUserSessions(user.uid, open)
+  const { data, isLoading, error, refetch } = useUserSessions(user.uid, open)
   const revokeSession = useRevokeUserSessions()
   const [revokeAllOpen, setRevokeAllOpen] = useState(false)
 
@@ -354,6 +355,14 @@ function SessionsDialog({
         <div className='py-4'>
           {isLoading ? (
             <ListSkeleton count={2} height='h-12' variant='simple' />
+          ) : error && !data ? (
+            // A failed load is not a user without sessions.
+            <GeneralError
+              error={error}
+              minimal
+              mode='inline'
+              reset={() => void refetch()}
+            />
           ) : data?.sessions && data.sessions.length > 0 ? (
             <Table stickyFirstColumn>
               <TableHeader>
@@ -397,10 +406,7 @@ function SessionsDialog({
               </TableBody>
             </Table>
           ) : (
-            <EmptyState
-              icon={Key}
-              title={t`No active sessions`}
-            />
+            <EmptyState icon={Key} title={t`No active sessions`} />
           )}
         </div>
         <ResponsiveDialogFooter>

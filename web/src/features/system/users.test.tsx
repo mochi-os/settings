@@ -11,7 +11,12 @@ import { SystemUsers } from './users'
 const create = vi.fn()
 const request = vi.fn()
 const idle = { mutate: vi.fn(), isPending: false }
-const listed = vi.hoisted(() => ({ count: 0 }))
+const listed = vi.hoisted(() => ({ count: 0, users: [] as object[] }))
+const sessions = vi.hoisted(() => ({
+  data: undefined as { sessions: [] } | undefined,
+  error: null as Error | null,
+  refetch: vi.fn(),
+}))
 
 vi.mock('@/hooks/use-system-users', () => ({
   systemUsersOpening: {
@@ -22,7 +27,7 @@ vi.mock('@/hooks/use-system-users', () => ({
     order: 'asc',
   },
   useSystemUsersData: () => ({
-    data: { users: [], count: listed.count },
+    data: { users: listed.users, count: listed.count },
     isLoading: false,
     ErrorComponent: null,
     refetch: vi.fn(),
@@ -32,11 +37,8 @@ vi.mock('@/hooks/use-system-users', () => ({
   useDeleteUser: () => idle,
   useSuspendUser: () => idle,
   useActivateUser: () => idle,
-  useUserSessions: () => ({
-    data: undefined,
-    isLoading: false,
-    refetch: vi.fn(),
-  }),
+  useUnlockUser: () => idle,
+  useUserSessions: () => ({ ...sessions, isLoading: false }),
   useRevokeUserSessions: () => idle,
 }))
 
@@ -115,5 +117,58 @@ describe('Users header', () => {
     } finally {
       listed.count = 0
     }
+  })
+})
+
+describe('Sessions of a user', () => {
+  beforeEach(() => {
+    i18n.load('en', {})
+    i18n.activate('en')
+    listed.users = [
+      {
+        uid: 'u1',
+        username: 'ann@example.com',
+        role: 'user',
+        status: 'active',
+      },
+    ]
+    listed.count = 1
+    sessions.data = undefined
+    sessions.error = null
+    sessions.refetch.mockReset()
+    return () => {
+      listed.users = []
+      listed.count = 0
+      sessions.data = undefined
+      sessions.error = null
+    }
+  })
+
+  function manage() {
+    render(
+      <I18nProvider i18n={i18n}>
+        <SystemUsers />
+      </I18nProvider>
+    )
+    fireEvent.keyDown(
+      screen.getByRole('button', { name: 'Open user actions' }),
+      { key: 'Enter' }
+    )
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Manage sessions' }))
+  }
+
+  it('says a load failed and offers to try again, rather than that there are none', () => {
+    sessions.error = new Error('sessions are down')
+    manage()
+    expect(screen.getByText('sessions are down')).toBeTruthy()
+    expect(screen.queryByText('No active sessions')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
+    expect(sessions.refetch).toHaveBeenCalled()
+  })
+
+  it('says there are none once the list says so', () => {
+    sessions.data = { sessions: [] }
+    manage()
+    expect(screen.getByText('No active sessions')).toBeTruthy()
   })
 })

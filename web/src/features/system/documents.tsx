@@ -185,10 +185,12 @@ export function SystemDocuments() {
   // The index says which pairs exist; the body of the one on screen is its own
   // query, so switching tab or language fetches ~7 KB rather than re-reading
   // every document in every language.
-  const { data: current, isLoading: currentLoading } = useSystemDocument(
-    tab,
-    language ?? ''
-  )
+  const {
+    data: current,
+    isLoading: currentLoading,
+    error: currentError,
+    refetch: refetchCurrent,
+  } = useSystemDocument(tab, language ?? '')
 
   // Switching document or language replaces the editor, and leaving the page
   // drops it, so unsaved edits are confirmed first rather than lost.
@@ -238,7 +240,8 @@ export function SystemDocuments() {
         icon={<FileText className='size-4 md:size-5' />}
       />
       <Main className='space-y-6'>
-        {error ? (
+        {/* A failed refresh keeps the editor, which holds unsaved edits. */}
+        {error && !data ? (
           <GeneralError error={error} minimal mode='inline' reset={refetch} />
         ) : isLoading ? (
           <ListSkeleton variant='simple' height='h-12' count={4} />
@@ -273,6 +276,14 @@ export function SystemDocuments() {
                   </div>
                   {currentLoading ? (
                     <ListSkeleton variant='simple' height='h-12' count={3} />
+                  ) : currentError && !current ? (
+                    // A failed load is not a missing document.
+                    <GeneralError
+                      error={currentError}
+                      minimal
+                      mode='inline'
+                      reset={() => void refetchCurrent()}
+                    />
                   ) : current && current.name === name ? (
                     <DocumentEditor
                       document={current}
